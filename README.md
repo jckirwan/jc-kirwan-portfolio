@@ -1,6 +1,6 @@
 # JC Kirwan Portfolio
 
-This is the code repository for my portfolio at [https://jc-kirwan.com](https://jc-kirwan.com). It was built to showcase some recent, relevent work samples using [NextJS](https://nextjs.org/), [TailwindCSS](https://tailwindcss.com/) and the [Contentful](https://www.contentful.com/) content management system.
+This is the code repository for my portfolio at [https://jc-kirwan.com](https://jc-kirwan.com). It was built to showcase some recent, relevent work samples using [NextJS](https://nextjs.org/), [InRegisterAi](https://github.com/jckirwan/inregisterai) and the [Contentful](https://www.contentful.com/) content management system.
 
 ## Features
 

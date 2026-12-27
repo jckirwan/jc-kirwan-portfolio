@@ -1,0 +1,27 @@
+{
+  "name": "jc-kirwan",
+  "brands": [
+    "jc"
+  ],
+  "defaultBrand": "jc",
+  "brandNames": {
+    "jc": "Ink and crimson"
+  },
+  "languages": [
+    "en"
+  ],
+  "defaultLanguage": "en",
+  "rightToLeft": [],
+  "targets": [
+    "web"
+  ],
+  "library": "../../node_modules/@inregister/release/library",
+  "pictureHosts": [
+    "images.ctfassets.net"
+  ],
+  "registerFrom": [
+    "../../node_modules/@inregister/release/recipes/dialog/blocks",
+    "../../node_modules/@inregister/release/recipes/drawer/blocks",
+    "../../node_modules/@inregister/release/recipes/tabs/blocks"
+  ]
+}

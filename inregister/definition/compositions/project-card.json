@@ -1,0 +1,252 @@
+{
+  "name": "project-card",
+  "level": "block",
+  "kind": "composition",
+  "purpose": "A case study or side quest: its logo, name and summary, and a window with the challenge, the solution and the results.",
+  "props": {
+    "entry": {
+      "id": "string",
+      "title": "string",
+      "summary": "string",
+      "logo?": "picture",
+      "technologies": [
+        "string"
+      ],
+      "link?": "string",
+      "challenge?": "rich-text",
+      "solution?": "rich-text",
+      "results?": "rich-text",
+      "repository?": "string",
+      "tabs": [
+        {
+          "key": "string",
+          "label": "string"
+        }
+      ]
+    }
+  },
+  "composition": [
+    {
+      "card": {
+        "react": "lift",
+        "padding": 4,
+        "gap": 5,
+        "children": [
+          {
+            "row": {
+              "spread": "end",
+              "narrow": "wrap",
+              "children": [
+                {
+                  "image": {
+                    "width": "logo",
+                    "fit": "contain",
+                    "padding": 2,
+                    "ratio": "logo",
+                    "place": "end",
+                    "picture": "@props.entry.logo",
+                    "when": "@props.entry.logo",
+                    "otherwise": [
+                      {
+                        "icon": {
+                          "name": "briefcase",
+                          "label": "#card.logo"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "stack": {
+              "paddinginline": 2,
+              "paddingblock": 1,
+              "gap": 5,
+              "push": "last-down",
+              "children": [
+                {
+                  "heading": {
+                    "rank": 3,
+                    "size": "lede md:lede-plus",
+                    "leading": "normal-plus md:snug-plus",
+                    "weight": "heavy",
+                    "text": "@props.entry.title"
+                  }
+                },
+                {
+                  "text": {
+                    "size": "small-plus",
+                    "leading": "loose",
+                    "tone": "secondary",
+                    "measure": "none",
+                    "text": "@props.entry.summary"
+                  }
+                },
+                {
+                  "button": {
+                    "emphasis": "text",
+                    "density": "compact",
+                    "size": "small",
+                    "face": "code",
+                    "case": "upper",
+                    "tracking": "wide-plus",
+                    "icon": "arrow-right",
+                    "iconplace": "end",
+                    "cardhover": "nudge",
+                    "label": "#card.viewDetails",
+                    "on press": {
+                      "open": "details"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "dialog": {
+              "handle": "details",
+              "width": "half",
+              "height": "tall",
+              "backdropblur": "soft",
+              "titlesize": "title md:title-plus",
+              "titlecase": "upper",
+              "titleface": "heading",
+              "title": "@props.entry.title",
+              "closelabel": "#modal.close",
+              "closeemphasis": "text",
+              "padding": 7,
+              "round": "none-5",
+              "edge": "line",
+              "scrolling": "body",
+              "resettabs": true,
+              "body": [
+                {
+                  "row": {
+                    "narrow": "wrap",
+                    "gap": 3,
+                    "children": [
+                      {
+                        "outside-link": {
+                          "href": "@props.entry.link",
+                          "look": "button",
+                          "emphasis": "danger",
+                          "icon": "arrow-right",
+                          "iconplace": "end",
+                          "label": "#modal.live",
+                          "when": "@props.entry.link",
+                          "opens": "new",
+                          "newwindowlabel": "#links.newWindow"
+                        }
+                      },
+                      {
+                        "outside-link": {
+                          "href": "@props.entry.repository",
+                          "look": "button",
+                          "emphasis": "secondary",
+                          "icon": "arrow-right",
+                          "iconplace": "end",
+                          "label": "#modal.source",
+                          "when": "@props.entry.repository",
+                          "opens": "new",
+                          "newwindowlabel": "#links.newWindow"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "tabs": {
+                    "look": "underline",
+                    "overflow": "scroll",
+                    "labels": "numbered",
+                    "face": "code",
+                    "case": "upper",
+                    "tracking": "wide-plus",
+                    "size": "small",
+                    "gap": 5,
+                    "numbergap": 0,
+                    "numbertone": "action",
+                    "tabpadding": 0,
+                    "label": "#modal.sections",
+                    "tabs": "@props.entry.tabs",
+                    "panels": [
+                      {
+                        "stack": {
+                          "key": "challenge",
+                          "children": [
+                            {
+                              "rich-text": {
+                                "value": "@props.entry.challenge",
+                                "picturebacking": "overlay",
+                                "picturepadding": 3,
+                                "pictureround": "none-4",
+                                "pictureedge": true,
+                                "when": "@props.entry.challenge"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "stack": {
+                          "key": "solution",
+                          "children": [
+                            {
+                              "rich-text": {
+                                "value": "@props.entry.solution",
+                                "picturebacking": "overlay",
+                                "picturepadding": 3,
+                                "pictureround": "none-4",
+                                "pictureedge": true,
+                                "when": "@props.entry.solution"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "stack": {
+                          "key": "results",
+                          "children": [
+                            {
+                              "rich-text": {
+                                "value": "@props.entry.results",
+                                "picturebacking": "overlay",
+                                "picturepadding": 3,
+                                "pictureround": "none-4",
+                                "pictureedge": true,
+                                "when": "@props.entry.results"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "panelgap": 5
+                  }
+                },
+                {
+                  "stack": {
+                    "paddingblock": 4,
+                    "children": [
+                      {
+                        "tech-tags": {
+                          "names": "@props.entry.technologies"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "titleleading": "snug",
+              "close.icontone": "action",
+              "close.iconsize": "large"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

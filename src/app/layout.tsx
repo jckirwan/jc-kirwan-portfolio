@@ -1,17 +1,17 @@
-'use client';
+import '@inregister/release/ir-atoms.css';
+import '../inregister/web/brands.css';
 import './globals.css';
-import ContentState from './contexts/content/ContentState';
 import { Fraunces, Instrument_Sans, JetBrains_Mono } from 'next/font/google';
 
 import { ReactNode } from 'react';
 
 const display = Fraunces({
   subsets: ['latin'],
-  variable: '--font-display',
+  variable: '--face-display',
   axes: ['opsz'],
 });
-const body = Instrument_Sans({ subsets: ['latin'], variable: '--font-body' });
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
+const body = Instrument_Sans({ subsets: ['latin'], variable: '--face-body' });
+const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--face-mono' });
 
 interface RootLayoutProps {
   children: ReactNode;
@@ -23,10 +23,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
       lang="en"
       className={`${display.variable} ${body.variable} ${mono.variable}`}
     >
-      <body className="bg-page font-sans text-secondary antialiased print:bg-white">
-        <div className="atmosphere print:hidden" aria-hidden="true" />
-        <ContentState>{children}</ContentState>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

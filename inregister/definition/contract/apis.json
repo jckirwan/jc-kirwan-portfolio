@@ -1,0 +1,14 @@
+{
+  "contentful": {
+    "purpose": "The content delivery API of the content system.",
+    "base": {
+      "$setting": "contentful.url"
+    },
+    "headers": {
+      "Authorization": {
+        "$secret": "contentful.token",
+        "prefix": "Bearer "
+      }
+    }
+  }
+}

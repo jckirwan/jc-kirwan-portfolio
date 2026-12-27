@@ -1,0 +1,15 @@
+{
+  "owners": {},
+  "names": {},
+  "always": [],
+  "pages": {
+    "home-page": {
+      "activates": [],
+      "warms": []
+    },
+    "not-found-page": {
+      "activates": [],
+      "warms": []
+    }
+  }
+}

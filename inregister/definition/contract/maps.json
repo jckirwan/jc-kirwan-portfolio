@@ -1,0 +1,115 @@
+{
+  "content.caseStudyCards": {
+    "purpose": "Case studies as their cards and dialogs draw them.",
+    "from": "content.caseStudies",
+    "shape": [
+      {
+        "id": "string",
+        "title": "string",
+        "summary": "string",
+        "logo?": "picture",
+        "technologies": [
+          "string"
+        ],
+        "link?": "string",
+        "challenge?": "rich-text",
+        "solution?": "rich-text",
+        "results?": "rich-text",
+        "repository?": "string",
+        "tabs": [
+          {
+            "key": "string",
+            "label": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "content.sideQuestCards": {
+    "purpose": "Side quests as their cards and dialogs draw them.",
+    "from": "content.sideQuests",
+    "shape": [
+      {
+        "id": "string",
+        "title": "string",
+        "summary": "string",
+        "logo?": "picture",
+        "technologies": [
+          "string"
+        ],
+        "link?": "string",
+        "challenge?": "rich-text",
+        "solution?": "rich-text",
+        "results?": "rich-text",
+        "repository?": "string",
+        "tabs": [
+          {
+            "key": "string",
+            "label": "string"
+          }
+        ]
+      }
+    ]
+  },
+  "content.workSampleCards": {
+    "purpose": "Work samples as their cards and dialogs draw them.",
+    "from": "content.workSamples",
+    "shape": [
+      {
+        "id": "string",
+        "title": "string",
+        "summary": "string",
+        "logo?": "picture",
+        "technologies": [
+          "string"
+        ],
+        "link?": "string",
+        "description?": "rich-text",
+        "primary?": "picture",
+        "secondary?": "picture"
+      }
+    ]
+  },
+  "content.skillLists": {
+    "purpose": "The two skill lists.",
+    "from": "content.skills",
+    "shape": {
+      "technology": [
+        "string"
+      ],
+      "soft": [
+        "string"
+      ]
+    }
+  },
+  "content.jobList": {
+    "purpose": "The jobs, newest first, with their dates written out.",
+    "from": "content.workExperience",
+    "shape": [
+      {
+        "id": "string",
+        "title": "string",
+        "organization": "string",
+        "start": "string",
+        "end?": "string",
+        "skills": [
+          "string"
+        ],
+        "duties?": "rich-text"
+      }
+    ]
+  },
+  "content.referenceList": {
+    "purpose": "The references.",
+    "from": "content.references",
+    "shape": [
+      {
+        "id": "string",
+        "name": "string",
+        "title": "string",
+        "organization": "string",
+        "linkedIn": "string"
+      }
+    ]
+  }
+}

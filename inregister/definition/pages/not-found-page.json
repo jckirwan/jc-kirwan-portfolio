@@ -1,0 +1,19 @@
+{
+  "name": "not-found-page",
+  "level": "page",
+  "purpose": "What a visitor sees at an address this site does not have.",
+  "kind": "composition",
+  "route": "/404",
+  "composition": [
+    {
+      "heading": {
+        "rank": 1,
+        "size": "title",
+        "weight": "regular",
+        "face": "body",
+        "tone": "secondary",
+        "text": "#notFound.title"
+      }
+    }
+  ]
+}

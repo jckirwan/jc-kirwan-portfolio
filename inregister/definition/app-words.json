@@ -1,0 +1,9 @@
+{
+  "keys": [
+    "site.title",
+    "card.logo",
+    "modal.challenge",
+    "modal.solution",
+    "modal.results"
+  ]
+}

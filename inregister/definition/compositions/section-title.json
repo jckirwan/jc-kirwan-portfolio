@@ -1,0 +1,49 @@
+{
+  "name": "section-title",
+  "level": "block",
+  "kind": "composition",
+  "purpose": "A section's number, its name as a heading, and a line to the edge.",
+  "text": {
+    "number": {
+      "shape": "plain",
+      "purpose": "The section's number, such as 01."
+    },
+    "title": {
+      "shape": "plain",
+      "purpose": "The section's name."
+    }
+  },
+  "composition": [
+    {
+      "row": {
+        "grow": "third",
+        "align": "baseline",
+        "gap": 4,
+        "narrow": "wrap",
+        "children": [
+          {
+            "text": {
+              "size": "small",
+              "face": "code",
+              "tone": "action",
+              "text": "@text.number"
+            }
+          },
+          {
+            "heading": {
+              "rank": 2,
+              "size": "title",
+              "case": "upper",
+              "tracking": "wide",
+              "leading": "snug",
+              "text": "@text.title"
+            }
+          },
+          {
+            "divider": {}
+          }
+        ]
+      }
+    }
+  ]
+}

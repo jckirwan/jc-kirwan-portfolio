@@ -1,0 +1,3658 @@
+{
+  "note": "Written out by InRegisterAi from the definition. Do not edit. Change the definition and run generate again.",
+  "targets": [
+    "web"
+  ],
+  "entries": [
+    {
+      "name": "amount",
+      "aliases": [
+        "money",
+        "price",
+        "currency"
+      ],
+      "level": "atom",
+      "purpose": "A number or a sum of money, written the way the page's language writes it.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "data",
+      "print": "prints",
+      "text": [],
+      "props": [
+        "value",
+        "kind",
+        "currency",
+        "size",
+        "weight",
+        "face",
+        "tone",
+        "align",
+        "numbers"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "announce",
+      "aliases": [
+        "live-region",
+        "status-message"
+      ],
+      "level": "atom",
+      "purpose": "Tells a screen reader about a change it cannot see.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "output",
+      "print": "prints",
+      "text": [
+        "text"
+      ],
+      "props": [
+        "urgency",
+        "says"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "audio",
+      "aliases": [
+        "audio-player"
+      ],
+      "level": "atom",
+      "purpose": "A sound recording.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "audio",
+      "print": "prints",
+      "text": [
+        "label"
+      ],
+      "props": [
+        "src"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "avatar",
+      "aliases": [
+        "profile-picture",
+        "avatar-button",
+        "picture-button",
+        "avatar-popover-trigger"
+      ],
+      "level": "atom",
+      "purpose": "A person's picture, or their initials. It takes no press of its own. For an avatar that is a button, or one that opens a menu such as an account menu, or a popover, put it in a card with emphasis bare, in a row beside a button with cover, emphasis text and iconalone, or a menu with trigger.cover: a press on the picture presses it. The button keeps a symbol beside the picture, and its label is its name. Do not use overlap, which draws the picture over the button.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "span",
+      "print": "prints",
+      "text": [
+        "name",
+        "initials"
+      ],
+      "props": [
+        "src",
+        "fill",
+        "round",
+        "width",
+        "size",
+        "weight",
+        "outline"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "badge",
+      "aliases": [
+        "pill"
+      ],
+      "level": "atom",
+      "purpose": "A short label that marks a status or a role.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "span",
+      "print": "prints",
+      "text": [
+        "label",
+        "spokenlabel"
+      ],
+      "props": [
+        "fill",
+        "size",
+        "face",
+        "weight",
+        "round",
+        "paddinginline",
+        "paddingblock",
+        "dashed",
+        "wash",
+        "outline"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "bar",
+      "aliases": [
+        "sticky-header",
+        "sticky-bar",
+        "action-bar",
+        "corner-button",
+        "floating-action-button",
+        "fab",
+        "floating-link",
+        "help-link-at-corner",
+        "fixed-corner"
+      ],
+      "level": "atom",
+      "purpose": "A bar that stays fixed to the top or the bottom of the page while the rest scrolls, such as a header or a row of actions. It is on the page's surface with a line, unless surface names another and edge is none. It sits above the page and below badges, drawers, dialogs and toasts. It tells the page how much room it takes, so a focused control is never hidden under it. A page may have one bar on each edge. With hug it is only as wide as what it holds, at the reading end, with no line: a help or source link, or one button, that stays at a corner of the screen while the page scrolls. Write stick bottom and hug, and put it last on the page, where it is also last to be read and tabbed to. On a page that may be shorter than the screen, put a spacer with size fill before it, so it is at the foot of the screen there too. It takes the bottom edge, so a page has one corner and no other bottom bar beside it. A window over the page covers it, and it is not printed.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "self",
+      "print": "hidden",
+      "text": [],
+      "props": [
+        "stick",
+        "hug",
+        "bare",
+        "edge",
+        "surface",
+        "padding",
+        "paddinginline",
+        "paddingblock"
+      ],
+      "slots": [
+        "body"
+      ],
+      "events": []
+    },
+    {
+      "name": "brand-section",
+      "aliases": [
+        "theme-section"
+      ],
+      "level": "atom",
+      "purpose": "Puts everything inside it in a named brand, so one page can show or switch more than one whole brand. It is never a way to restyle one part: a look for one use is a step on the block's own settings.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "self",
+      "print": "prints",
+      "text": [],
+      "props": [
+        "brand",
+        "padding",
+        "paddinginline",
+        "paddingblock"
+      ],
+      "slots": [
+        "body"
+      ],
+      "events": []
+    },
+    {
+      "name": "busy",
+      "aliases": [
+        "spinner",
+        "loader",
+        "loading"
+      ],
+      "level": "atom",
+      "purpose": "Shows that something is loading.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "div",
+      "print": "hidden",
+      "text": [
+        "label"
+      ],
+      "props": [
+        "size"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "button",
+      "aliases": [
+        "btn",
+        "large-button",
+        "call-to-action-button",
+        "cta-button",
+        "set-width-button",
+        "red-count",
+        "notification-count",
+        "fixed-width-search-button",
+        "search-button-with-key-hint",
+        "grey-button",
+        "secondary-button",
+        "bell-with-a-count",
+        "icon-button-with-a-badge",
+        "round-icon-button"
+      ],
+      "level": "atom",
+      "purpose": "Starts an action when pressed. A search button with a key hint is a card with maxwidth holding a row of an icon, this button with cover, and a key, the card in a row with grow first when it is in a bar. A grey second button, or one filled in any colour but the action colour, is emphasis secondary with the brand's --button-secondary-surface, whose edge must be seen at 3 to 1, or emphasis quiet with --button-quiet-surface, which has no edge. A bell with a number is icon with iconframe, badgecount and badgelabel: the count sits over the corner of the icon.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "button",
+      "print": "hidden",
+      "text": [
+        "label",
+        "donelabel",
+        "badgelabel",
+        "reason"
+      ],
+      "props": [
+        "field",
+        "submits",
+        "cover",
+        "density",
+        "emphasis",
+        "size",
+        "wash",
+        "outline",
+        "weight",
+        "tone",
+        "face",
+        "tracking",
+        "leading",
+        "case",
+        "icon",
+        "iconplace",
+        "done",
+        "iconalone",
+        "iconframe",
+        "round",
+        "move",
+        "fieldheight",
+        "iconsize",
+        "icontone",
+        "cardhover",
+        "reach",
+        "disabled",
+        "dashed",
+        "padded",
+        "badgecount",
+        "badgetone",
+        "tap",
+        "expands",
+        "arrow",
+        "maxwidth",
+        "shadow",
+        "nowrap",
+        "align",
+        "gap",
+        "paddinginline",
+        "paddingblock",
+        "arrowicon"
+      ],
+      "slots": [],
+      "events": [
+        "press"
+      ]
+    },
+    {
+      "name": "card",
+      "aliases": [
+        "panel",
+        "surface",
+        "tile",
+        "clickable-row",
+        "pressable-row",
+        "list-item",
+        "chat-list-item",
+        "clickable-card",
+        "card-corner",
+        "card-radius"
+      ],
+      "level": "atom",
+      "purpose": "A framed surface that holds other blocks, named as a group when it has a label. A row of a list pressed as a whole, such as a chat with an avatar, two lines and a time, is a card holding those blocks and a link or a button set to cover. It is the group its parts react to: a link or an icon in it set with cardhover reacts when the card is hovered or something in it has focus. paddingstart is room above what is inside and paddingend room below it; the sides are paddinginline. round gives one card a corner of its own, in place of the one the brand gives every card.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "self",
+      "print": "prints",
+      "text": [
+        "label"
+      ],
+      "props": [
+        "emphasis",
+        "picked",
+        "react",
+        "tone",
+        "labelledby",
+        "kind",
+        "gap",
+        "padding",
+        "paddinginline",
+        "paddingblock",
+        "paddingstart",
+        "paddingend",
+        "maxwidth",
+        "shadow",
+        "round"
+      ],
+      "slots": [
+        "body"
+      ],
+      "events": []
+    },
+    {
+      "name": "checkbox",
+      "aliases": [
+        "tickbox",
+        "settings-row-tick"
+      ],
+      "level": "atom",
+      "purpose": "One yes or no. With tone its ticked box is filled in that colour.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "input",
+      "print": "hidden",
+      "text": [
+        "label",
+        "reason"
+      ],
+      "props": [
+        "name",
+        "value",
+        "checked",
+        "mixed",
+        "required",
+        "field",
+        "disabled",
+        "tap",
+        "tone",
+        "size",
+        "weight",
+        "leading",
+        "tracking",
+        "gap",
+        "drawn",
+        "controlplace",
+        "icon",
+        "labelunseen"
+      ],
+      "slots": [],
+      "events": [
+        "change"
+      ]
+    },
+    {
+      "name": "code-sample",
+      "aliases": [
+        "code-block",
+        "pre"
+      ],
+      "level": "atom",
+      "purpose": "Shows a piece of code or a file's contents exactly as written.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "pre",
+      "print": "prints",
+      "text": [
+        "code"
+      ],
+      "props": [],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "colour-field",
+      "aliases": [
+        "color-field",
+        "color-picker",
+        "colour-picker"
+      ],
+      "level": "atom",
+      "purpose": "Pick a colour. It uses the browser's own colour control.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "input",
+      "print": "hidden",
+      "text": [],
+      "props": [
+        "field",
+        "name",
+        "value",
+        "tap"
+      ],
+      "slots": [],
+      "events": [
+        "change"
+      ]
+    },
+    {
+      "name": "columns",
+      "aliases": [
+        "grid",
+        "col-span",
+        "twelve-column-grid",
+        "column-span",
+        "main-and-side",
+        "side-column",
+        "settings-layout",
+        "fixed-width-column",
+        "aside-column",
+        "one-fifth"
+      ],
+      "level": "atom",
+      "purpose": "Lays blocks out in columns: equal ones, a set number at each of Tailwind's breakpoints or as many as the space allows, or two side by side in a set proportion, or a side column of a set width beside the rest, from a screen size it names, one of which may stay in view while the other scrolls. Its widest and its space may be steps that change with the screen.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "self",
+      "print": "prints",
+      "text": [],
+      "props": [
+        "min",
+        "columns",
+        "proportions",
+        "sidewidth",
+        "split",
+        "frame",
+        "stick",
+        "gap",
+        "gapinline",
+        "gapblock",
+        "padding",
+        "paddinginline",
+        "paddingblock"
+      ],
+      "slots": [
+        "items"
+      ],
+      "events": []
+    },
+    {
+      "name": "container",
+      "aliases": [
+        "wrapper",
+        "page-width",
+        "max-width"
+      ],
+      "level": "atom",
+      "purpose": "Holds what is inside to a set width, centred: stepping up at Tailwind's breakpoints like Tailwind's container, or to a step of the brand's frame scale, the width a design measures. Its padding may change with the screen.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "self",
+      "print": "prints",
+      "text": [],
+      "props": [
+        "max",
+        "widen",
+        "frame",
+        "padding",
+        "paddinginline",
+        "paddingblock"
+      ],
+      "slots": [
+        "body"
+      ],
+      "events": []
+    },
+    {
+      "name": "date-field",
+      "aliases": [
+        "date-picker",
+        "datepicker",
+        "date-input",
+        "date-of-birth",
+        "birthday",
+        "segmented-date"
+      ],
+      "level": "atom",
+      "purpose": "A field for one date. It is the first choice for a date in a form: the browser's own control, where a person types the day, the month and the year each in its own part, or opens the picker their device shows. For a start and an end, use the date-range recipe. To pick from days where some are closed, use the calendar recipe. An iPhone zooms the page in when a person enters a field whose words are under 16px, so where size is smaller on a wide screen keep 16px on a phone, such as \"lede md:small\"; the check warns (IR535).",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "input",
+      "print": "hidden",
+      "text": [
+        "reason"
+      ],
+      "props": [
+        "field",
+        "name",
+        "value",
+        "min",
+        "max",
+        "required",
+        "disabled",
+        "tap",
+        "maxwidth",
+        "fullwidth",
+        "look",
+        "paddingblock",
+        "size"
+      ],
+      "slots": [],
+      "events": [
+        "change"
+      ]
+    },
+    {
+      "name": "date-time",
+      "aliases": [
+        "timestamp",
+        "time",
+        "short-date",
+        "date-format"
+      ],
+      "level": "atom",
+      "purpose": "A date or time, written the way the page's language writes it, with the month in full. For a short form, such as \"25 Dec 2026\", \"Dec 25\" or \"3:40 PM\", show words with the date, day-month or time formatter; for \"2 hours ago\" the relative-time formatter. For a month and its year as words, such as a heading, use the month formatter.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "time",
+      "print": "prints",
+      "text": [],
+      "props": [
+        "value",
+        "show",
+        "size",
+        "weight",
+        "face",
+        "tone",
+        "align",
+        "clamp",
+        "truncate",
+        "numbers"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "day-grid",
+      "aliases": [
+        "month-grid",
+        "month-view"
+      ],
+      "level": "atom",
+      "purpose": "The days of one month, to pick one day or a first and a last. It is a part, not a whole control: it has no buttons to change the month, so use the calendar recipe, or date-range for a start and an end in a form. For one date in a form, use date-field.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "table",
+      "print": "hidden",
+      "text": [
+        "startprompt",
+        "endprompt"
+      ],
+      "props": [
+        "month",
+        "pick",
+        "start",
+        "end",
+        "min",
+        "max",
+        "unavailable",
+        "tap"
+      ],
+      "slots": [],
+      "events": [
+        "change",
+        "month"
+      ]
+    },
+    {
+      "name": "disclosure",
+      "aliases": [
+        "details",
+        "collapse",
+        "collapsible",
+        "spoiler",
+        "disclosure-icon",
+        "arrow-right-when-closed"
+      ],
+      "level": "atom",
+      "purpose": "Words that open to show more. The browser's own details and summary, so it works with the keyboard and a screen reader and needs no script. How it looks (its words, its room, its arrow and which way it points, and whether a stack of them is raised) is the brand's, in the --disclosure-* settings. For an arrow that points right while closed and down while open, the brand sets --disclosure-arrow-turn to -90deg and --disclosure-arrow-open-turn to 0deg.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "details",
+      "print": "prints",
+      "text": [
+        "summary",
+        "reason"
+      ],
+      "props": [
+        "open",
+        "group",
+        "icon",
+        "disabled",
+        "tap"
+      ],
+      "slots": [
+        "body"
+      ],
+      "events": [
+        "change"
+      ]
+    },
+    {
+      "name": "divider",
+      "aliases": [
+        "separator",
+        "rule",
+        "hr",
+        "dashed-line",
+        "vertical-divider",
+        "vertical-line",
+        "timeline-line",
+        "connector"
+      ],
+      "level": "atom",
+      "purpose": "A line between two sections. It runs the full width unless given a length. Inside a row set to grow it, it fills the rest of the row, such as the space after a title. A solid or dashed line is the brand's line colour, or a step of the brand's tones when given one, such as a coloured rule under a title. For words in the middle of a line, such as \"or continue with\", place a divider, a text and a divider in a row with grow ends and narrow keep. With direction down it runs from top to bottom, such as the line between two markers of a timeline or between two parts of a row.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "hr",
+      "print": "prints",
+      "text": [],
+      "props": [
+        "length",
+        "tone",
+        "line",
+        "direction"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "field-error",
+      "aliases": [
+        "error-message",
+        "validation-message"
+      ],
+      "level": "atom",
+      "purpose": "Says what is wrong with a field. It is read out with the field, and marks the field as not valid. It has a live role, so an error that appears after the page has loaded is spoken. Where a constraint refuses its field, it shows that constraint's words, so it needs no text of its own.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "p",
+      "print": "hidden",
+      "text": [
+        "text"
+      ],
+      "props": [
+        "for"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "field-group",
+      "aliases": [
+        "fieldset"
+      ],
+      "level": "atom",
+      "purpose": "A set of fields that belong together, with a title.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "fieldset",
+      "print": "prints",
+      "text": [
+        "legend"
+      ],
+      "props": [
+        "look",
+        "gap",
+        "padding",
+        "paddinginline",
+        "paddingblock"
+      ],
+      "slots": [
+        "body"
+      ],
+      "events": []
+    },
+    {
+      "name": "field-hint",
+      "aliases": [
+        "help-text",
+        "helper-text"
+      ],
+      "level": "atom",
+      "purpose": "A line of help under a field. It is read out with the field.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "p",
+      "print": "hidden",
+      "text": [
+        "text"
+      ],
+      "props": [
+        "for"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "field-label",
+      "aliases": [
+        "label"
+      ],
+      "level": "atom",
+      "purpose": "Names a field. Read aloud by screen readers.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "label",
+      "print": "hidden",
+      "text": [
+        "text"
+      ],
+      "props": [
+        "for",
+        "required",
+        "size",
+        "weight",
+        "face",
+        "tone",
+        "align",
+        "unseen"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "figure",
+      "aliases": [],
+      "level": "atom",
+      "purpose": "A picture or chart with its caption.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "figure",
+      "print": "prints",
+      "text": [
+        "caption"
+      ],
+      "props": [],
+      "slots": [
+        "body"
+      ],
+      "events": []
+    },
+    {
+      "name": "file-field",
+      "aliases": [
+        "file-upload",
+        "upload",
+        "file-button",
+        "upload-button",
+        "choose-file",
+        "file-chooser",
+        "attach-file",
+        "attachment-button",
+        "upload-icon-button"
+      ],
+      "level": "atom",
+      "purpose": "Choose a file to send. It uses the browser's own file control. With drawn set to button it is a button with your words in place of the browser's field, such as Upload a picture, the chosen file's name after it.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "input",
+      "print": "hidden",
+      "text": [
+        "button"
+      ],
+      "props": [
+        "field",
+        "name",
+        "accept",
+        "required",
+        "drawn",
+        "emphasis",
+        "icon",
+        "iconalone",
+        "tap",
+        "maxwidth"
+      ],
+      "slots": [],
+      "events": [
+        "change"
+      ]
+    },
+    {
+      "name": "form",
+      "aliases": [
+        "form-validation",
+        "validated-form",
+        "save-form",
+        "disabled-submit-button",
+        "submit-until-valid"
+      ],
+      "level": "atom",
+      "purpose": "Gathers fields and sends them. Pressing Enter in a field sends it. It checks its fields first: a required field left empty, or an email that is not one, holds the send and the browser says why, so submit is raised only for a form that passes. A rule across fields or one the backend shares is a constraint: the action names it in \"must\" (find \"validate a field\"). One button with submits is enough to save, and on submit may also set a value or close a window. Never two Save buttons swapped by when, and never a button disabled until the form is valid: it stays on, and a press says what is missing.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "form",
+      "print": "hidden",
+      "text": [],
+      "props": [],
+      "slots": [
+        "body"
+      ],
+      "events": [
+        "submit"
+      ]
+    },
+    {
+      "name": "heading",
+      "aliases": [
+        "title",
+        "header"
+      ],
+      "level": "atom",
+      "purpose": "A heading. Rank 1 is the page's own title, and a page has exactly one. The other ranks are for sections. The rank is where it sits in the outline; size, leading and the other looks are how it is drawn, so any rank can wear any step. With an icon, the icon is drawn before its words, in the same tone, and hidden from a screen reader.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "h2",
+      "remakes": [
+        "rank"
+      ],
+      "print": "prints",
+      "text": [
+        "text"
+      ],
+      "props": [
+        "rank",
+        "size",
+        "weight",
+        "face",
+        "tone",
+        "leading",
+        "tracking",
+        "case",
+        "align",
+        "icon",
+        "unseen"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "highlight",
+      "aliases": [
+        "mark"
+      ],
+      "level": "atom",
+      "purpose": "Marks words as found or important.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "mark",
+      "print": "prints",
+      "text": [
+        "text"
+      ],
+      "props": [],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "icon",
+      "aliases": [
+        "glyph",
+        "svg",
+        "icon-circle",
+        "icon-in-a-circle",
+        "filled-icon",
+        "stat-icon",
+        "solid-icon-tile",
+        "icon-tile"
+      ],
+      "level": "atom",
+      "purpose": "A small symbol, drawn in one colour. For a symbol in several colours, such as a flag or a logo in its own colours, use the image atom at width icon.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "span",
+      "print": "prints",
+      "text": [
+        "label"
+      ],
+      "props": [
+        "name",
+        "tone",
+        "iconsize",
+        "icontone",
+        "framed",
+        "wash",
+        "fill",
+        "cardhover"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "image",
+      "aliases": [
+        "img",
+        "picture",
+        "photo",
+        "product-photo",
+        "flag",
+        "brand-logo",
+        "multicolour-icon",
+        "coloured-icon",
+        "swatch",
+        "colour-swatch",
+        "color-swatch"
+      ],
+      "level": "atom",
+      "purpose": "A registered picture or logo, drawn by its name, or a picture whose address and alt text come from content or from a call's answer: a path on this site such as /assets/product-1.webp, or an https: address on a host the definition lists. The registry holds a registered picture's file, size, alt text and a picture for each brand that has its own. It keeps the file's own colours, so a symbol in several colours, such as a flag or a company's logo, is a registered image drawn at width icon, in place of an icon, which takes one colour. A real colour that comes from data, such as a product's, is a small round picture of it (round full, width icon or avatar) with the colour's name as its alt text. A picture may sit on a backing, one of the brand's surfaces, with room round it, so a dark logo can be read on a dark card. It may be cut to a height and placed in its box. It draws no link of its own: a picture that opens its full size is the linked-image recipe, an outside-link holding an image.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "img",
+      "print": "prints",
+      "text": [],
+      "props": [
+        "name",
+        "picture",
+        "fit",
+        "ratio",
+        "round",
+        "width",
+        "maxheight",
+        "place",
+        "ring",
+        "glow",
+        "backing",
+        "padding",
+        "presses",
+        "loads",
+        "fitscreen"
+      ],
+      "slots": [],
+      "events": [
+        "press",
+        "load",
+        "error"
+      ]
+    },
+    {
+      "name": "inline-code",
+      "aliases": [
+        "code"
+      ],
+      "level": "atom",
+      "purpose": "A word or two of code inside a sentence.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "code",
+      "print": "prints",
+      "text": [
+        "code"
+      ],
+      "props": [
+        "weight"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "key",
+      "aliases": [
+        "kbd",
+        "keyboard-key"
+      ],
+      "level": "atom",
+      "purpose": "A keyboard key, such as Enter.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "kbd",
+      "print": "prints",
+      "text": [
+        "label"
+      ],
+      "props": [],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "layer",
+      "aliases": [
+        "zstack",
+        "picture-fills-layer",
+        "full-screen-picture",
+        "stack-on-top",
+        "stack-over",
+        "badge-on-photo",
+        "sale-badge",
+        "corner-badge",
+        "status-dot-on-avatar",
+        "caption-bar",
+        "full-width-caption",
+        "button-on-cover",
+        "scrim",
+        "overlay-on-image",
+        "text-over-image",
+        "hero-image"
+      ],
+      "level": "atom",
+      "purpose": "Draws blocks on top of each other in one place, such as a Sale badge on the corner of a product photo (the image in fill, a badge in top-start, with hug and inset), a status dot on an avatar (bottom-end) or an edit button on a cover photo. Each slot puts what is in it at one spot: fill, top-start, top, top-end, start, center, end, bottom-start, bottom or bottom-end. Start and end follow the reading direction. Later slots are drawn on top of earlier ones. It may be as wide as what it holds or as a step of the media scale, never wider than its place, so what sits at a corner sits on the corner of a picture, and what sits at a spot other than fill may stand back from the edge by a step of the space scale. A picture in fill with fit cover, and no ratio or maxheight, is as tall as the layer when something else in it is taller, such as a screen-high stack. For words over a picture, such as a hero image or a picture card, put the picture first and over it a stack with wash scrim, push last-down and padding, holding the words: the scrim keeps them readable over any picture. For a caption bar the width of the picture, put that stack in bottom and give stretch.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "self",
+      "print": "prints",
+      "text": [],
+      "props": [
+        "hug",
+        "width",
+        "inset",
+        "stretch",
+        "overhang"
+      ],
+      "slots": [
+        "fill",
+        "top-start",
+        "top",
+        "top-end",
+        "start",
+        "center",
+        "end",
+        "bottom-start",
+        "bottom",
+        "bottom-end"
+      ],
+      "events": []
+    },
+    {
+      "name": "link",
+      "aliases": [
+        "anchor",
+        "hyperlink",
+        "icon-link",
+        "nav-item-count",
+        "link-with-badge",
+        "count-after-words",
+        "nav-badge-colour",
+        "filled-icon-when-current",
+        "active-nav-icon"
+      ],
+      "level": "atom",
+      "purpose": "Goes to another page.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "a",
+      "print": "prints",
+      "text": [
+        "label",
+        "badgelabel",
+        "newwindowlabel"
+      ],
+      "props": [
+        "to",
+        "size",
+        "weight",
+        "face",
+        "tone",
+        "cover",
+        "cardhover",
+        "opens",
+        "tracking",
+        "leading",
+        "case",
+        "icon",
+        "iconplace",
+        "iconalone",
+        "currenticon",
+        "badgecount",
+        "badgeplace",
+        "badgetone",
+        "tap",
+        "reach"
+      ],
+      "slots": [],
+      "events": [
+        "navigate"
+      ]
+    },
+    {
+      "name": "list",
+      "aliases": [
+        "bullet-list",
+        "stepper-list",
+        "step-marker-list"
+      ],
+      "level": "atom",
+      "purpose": "A list of items: bulleted, numbered, bare, or inline, where the items run on in one line with a separator between them and none after the last. The separator is in the muted colour, or a step of the brand's tones. With the trail look it is a trail of links back up from a page, and with the pages look the links to the pages of a long list. With a tap step, everything a person presses in it is at least that size. For the steps of a task a person presses, use the step-marker recipe, and for a long list an API pages, the paged-list recipe.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "self",
+      "print": "prints",
+      "text": [
+        "separator"
+      ],
+      "props": [
+        "kind",
+        "size",
+        "leading",
+        "markertone",
+        "separatortone",
+        "tracking",
+        "look",
+        "edges",
+        "tap",
+        "labelledby",
+        "gap"
+      ],
+      "slots": [
+        "items"
+      ],
+      "events": []
+    },
+    {
+      "name": "masonry",
+      "aliases": [
+        "masonry-grid",
+        "pinterest-grid",
+        "brick-layout"
+      ],
+      "level": "atom",
+      "purpose": "Lays out blocks of different heights in columns, each column packed close with no gaps, like a wall of bricks.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "self",
+      "print": "prints",
+      "text": [],
+      "props": [
+        "columns",
+        "gap",
+        "fill",
+        "padding",
+        "paddinginline",
+        "paddingblock"
+      ],
+      "slots": [
+        "items"
+      ],
+      "events": []
+    },
+    {
+      "name": "meter",
+      "aliases": [
+        "gauge"
+      ],
+      "level": "atom",
+      "purpose": "A reading within a known range, such as storage used.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "meter",
+      "print": "prints",
+      "text": [
+        "label"
+      ],
+      "props": [
+        "value",
+        "min",
+        "max",
+        "low",
+        "high",
+        "optimum",
+        "fill"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "number-field",
+      "aliases": [
+        "number-input",
+        "numeric-stepper-input"
+      ],
+      "level": "atom",
+      "purpose": "A field for a number. An iPhone zooms the page in when a person enters a field whose words are under 16px, so where size is smaller on a wide screen keep 16px on a phone, such as \"lede md:small\"; the check warns (IR535).",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "input",
+      "print": "hidden",
+      "text": [
+        "placeholder",
+        "reason"
+      ],
+      "props": [
+        "field",
+        "name",
+        "value",
+        "min",
+        "max",
+        "step",
+        "required",
+        "disabled",
+        "face",
+        "tap",
+        "maxwidth",
+        "size",
+        "fullwidth",
+        "look",
+        "paddingblock"
+      ],
+      "slots": [],
+      "events": [
+        "change"
+      ]
+    },
+    {
+      "name": "option-group",
+      "aliases": [
+        "choice-group",
+        "options",
+        "listbox-base"
+      ],
+      "level": "atom",
+      "purpose": "A named group of options, such as buttons or ticks, that a listbox, a menu or a pick-one behaviour can sit on. It lays its options out one under another or side by side, and a screen reader says its name when focus enters it. It is a group until a behaviour tells it otherwise: the behaviour sets its role, and the group never takes it back. It holds no choice of its own and moves no focus.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "self",
+      "print": "prints",
+      "text": [
+        "label"
+      ],
+      "props": [
+        "direction",
+        "gap"
+      ],
+      "slots": [
+        "options"
+      ],
+      "events": []
+    },
+    {
+      "name": "option",
+      "aliases": [],
+      "level": "atom",
+      "purpose": "One choice inside a select, a list of suggestions or a combobox. In a select or a list of suggestions it is not shown: the block that holds it draws the choice. In a combobox it is a row: the words typed so far are drawn heavier, and the chosen one has a tick.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "self",
+      "print": "hidden",
+      "text": [
+        "label"
+      ],
+      "props": [
+        "value"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "outside-link",
+      "aliases": [
+        "external-link",
+        "server-route-link",
+        "download-link",
+        "link-button",
+        "iconalone",
+        "icon-only-outside-link",
+        "round-icon-link",
+        "social-link"
+      ],
+      "level": "atom",
+      "purpose": "Goes to an address on another site, or to one this site serves that has no page in the definition, such as a terms page or a sign-out route, or gets a file. It can look like a link or like a button, or be a picture: with an image in its picture slot the picture is the link, named by the picture's alt text, such as a photo that opens its full-size file. For an icon as the whole link, such as a source code mark, write icon and show icon-only, with no picture: the label still names it. A round one is look button with iconframe square, and round set to round where the brand's buttons are not.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "a",
+      "print": "prints",
+      "text": [
+        "label",
+        "newwindowlabel"
+      ],
+      "props": [
+        "href",
+        "look",
+        "emphasis",
+        "density",
+        "gap",
+        "align",
+        "tone",
+        "download",
+        "newwindowmark",
+        "opens",
+        "size",
+        "weight",
+        "face",
+        "case",
+        "underline",
+        "icon",
+        "iconplace",
+        "iconsize",
+        "icontone",
+        "show",
+        "iconframe",
+        "round",
+        "cover",
+        "cardhover",
+        "leading",
+        "reach",
+        "tap"
+      ],
+      "slots": [
+        "picture"
+      ],
+      "events": []
+    },
+    {
+      "name": "overlay",
+      "aliases": [
+        "modal-surface",
+        "top-layer",
+        "dialog-element",
+        "overlay-stack"
+      ],
+      "level": "atom",
+      "purpose": "The browser's own modal window, drawn once and kept, with three parts for what it holds: a top, a body and a footer. It does only what the browser does: while open, the page behind it is out of reach, and Escape closes it. It holds no open state of its own: the overlay stack does. Give it a handle, and it registers into the stack by that handle; the page opens it with { \"open\": \"<handle>\" }, and it asks the stack to close itself when the browser closes it, when it is dismissed, or on { \"close\": \"<handle>\" }. A second overlay opens on top of it only when marked stacking, such as a confirm. It has no title or close button of its own: put them in its top, and name it with a label, or with labelledby pointing at the handle of a heading inside it, and describe it with describedby pointing at the words that say more. It may be an alert window, for a question that must be answered, and may put first focus in its body, in its footer or on itself. When it holds more than fits, either the whole window scrolls with its top and footer stuck to its edges, or only its body scrolls, as a region the keyboard reaches; a fade at the end of what scrolls shows there is more, until it is scrolled to the end. A top or footer with nothing in it takes no room. Each part takes the padding step all round, and less where two parts meet. It may send every set of tabs inside back to its first tab each time it opens. It may stand against one side of the screen, come in by a named motion, and be drawn on a step of the surface scale. Its width is a step of the panel scale, its height a step of the panel height scale, its words a step of the size scale, its padding a step of the space scale, its corners a step of the radius scale, its edge one of a few named edges, and the page behind it may be blurred by a step of the blur scale. It moves in and out with the brand's motion, and stays still for a person who asked for less. A site's code opens and closes it by the same handle: overlayStack().open('<handle>') and .close('<handle>').",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "dialog",
+      "print": "hidden",
+      "text": [
+        "label"
+      ],
+      "props": [
+        "open",
+        "width",
+        "height",
+        "size",
+        "padding",
+        "round",
+        "shadow",
+        "edge",
+        "backdropblur",
+        "labelledby",
+        "describedby",
+        "alert",
+        "firstfocus",
+        "hug",
+        "footerbar",
+        "stacking",
+        "scrolling",
+        "resettabs",
+        "side",
+        "motion",
+        "surface"
+      ],
+      "slots": [
+        "top",
+        "body",
+        "footer"
+      ],
+      "events": [
+        "close"
+      ]
+    },
+    {
+      "name": "placeholder",
+      "aliases": [
+        "skeleton",
+        "shimmer"
+      ],
+      "level": "atom",
+      "purpose": "A grey shape that stands in for content still loading.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "div",
+      "print": "prints",
+      "text": [],
+      "props": [
+        "shape"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "progress",
+      "aliases": [
+        "progress-bar",
+        "progress-height",
+        "thin-progress-bar",
+        "linear-progress"
+      ],
+      "level": "atom",
+      "purpose": "How far along a task is. How tall its bar is comes from the brand setting --meter-height.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "progress",
+      "print": "prints",
+      "text": [
+        "label"
+      ],
+      "props": [
+        "value",
+        "max",
+        "fill"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "quote",
+      "aliases": [
+        "blockquote"
+      ],
+      "level": "atom",
+      "purpose": "A quotation, with its source.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "figure",
+      "print": "prints",
+      "text": [
+        "text",
+        "source"
+      ],
+      "props": [
+        "size",
+        "weight",
+        "face",
+        "tone",
+        "align",
+        "clamp",
+        "truncate"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "radio",
+      "aliases": [
+        "radio-button",
+        "radio-card",
+        "choice-card",
+        "picture-radio",
+        "theme-picker"
+      ],
+      "level": "atom",
+      "purpose": "One choice out of a few. Radios with the same name work as a set. With look card it is a card to pick, such as a theme with a small picture of it above its name. With tone its chosen circle is in that colour (a card draws no circle).",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "input",
+      "print": "hidden",
+      "text": [
+        "label",
+        "reason"
+      ],
+      "props": [
+        "name",
+        "value",
+        "checked",
+        "field",
+        "disabled",
+        "tap",
+        "tone",
+        "size",
+        "weight",
+        "leading",
+        "tracking",
+        "gap",
+        "icon",
+        "look",
+        "padding",
+        "drawn"
+      ],
+      "slots": [
+        "content"
+      ],
+      "events": [
+        "change"
+      ]
+    },
+    {
+      "name": "ratio-box",
+      "aliases": [
+        "aspect-ratio"
+      ],
+      "level": "atom",
+      "purpose": "Keeps a fixed shape, such as 16 by 9.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "self",
+      "print": "prints",
+      "text": [],
+      "props": [
+        "ratio",
+        "cap",
+        "round"
+      ],
+      "slots": [
+        "body"
+      ],
+      "events": []
+    },
+    {
+      "name": "region",
+      "aliases": [
+        "sidebar-nav-links",
+        "current-nav-item",
+        "active-link",
+        "header-links",
+        "line-under-current-page",
+        "landmark",
+        "section"
+      ],
+      "level": "atom",
+      "purpose": "A named part of a page: header, navigation, main, side, footer, search, or a section of its own, such as a panel of filters. With look bar, its links are a header's, the current one with a line under it in the action colour. With look side, its links are rows of a side navigation, the current one with a fill, its words and a mark down its start side, each a brand setting (--nav-current-surface, -text, -mark; in a dark side bar --inverse-nav-current-surface and -mark). A link with no tone takes --side-link-text at rest, and --inverse-side-link-text in a dark side bar. The room inside a row is --side-item-room, and between its icon and words --side-item-gap. A side bar or a drawer of links uses it. paddingstart is room above what is inside and paddingend room below it; the sides are paddinginline.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "main",
+      "remakes": [
+        "kind"
+      ],
+      "print": "prints",
+      "text": [
+        "label"
+      ],
+      "props": [
+        "kind",
+        "anchor",
+        "look",
+        "padding",
+        "paddinginline",
+        "paddingblock",
+        "paddingstart",
+        "paddingend"
+      ],
+      "slots": [
+        "body"
+      ],
+      "events": []
+    },
+    {
+      "name": "rich-text",
+      "aliases": [
+        "rich-text-field",
+        "formatted-text",
+        "prose",
+        "link-among-words",
+        "inline-link",
+        "terms-and-privacy",
+        "muted-rich-text",
+        "note-with-link"
+      ],
+      "level": "atom",
+      "purpose": "Paragraphs, headings, lists and pictures, with bold, emphasis, links and line breaks, drawn from structured content, never from markup. It is also how a link sits among words, such as a line agreeing to terms: one paragraph whose parts carry the links, so each language puts them in its own order, and in a stack with align center it is centred. Its pictures may share one look: a backing, room round them, a corner and an edge. With tone every word takes one step of the brand's tones, such as muted for a note, and a link in it keeps its line, so it still reads as a link.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "self",
+      "print": "prints",
+      "text": [
+        "newwindowlabel"
+      ],
+      "props": [
+        "size",
+        "tone",
+        "leading",
+        "iconsize",
+        "icontone",
+        "value",
+        "picturebacking",
+        "picturepadding",
+        "pictureround",
+        "pictureedge"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "row",
+      "aliases": [
+        "hstack",
+        "truncate-beside-icon",
+        "one-line-ellipsis-row",
+        "inline",
+        "avatar-group",
+        "avatar-stack",
+        "overlapping-pictures",
+        "facepile",
+        "divider-with-words",
+        "labelled-divider",
+        "or-divider",
+        "or-continue-with",
+        "stack-on-phone",
+        "stack-when-narrow"
+      ],
+      "level": "atom",
+      "purpose": "Places blocks side by side when there is room, and stacks them when there is not. A row on a wide screen that is a stack on a phone is narrow stack: below 24rem of its own width each item takes a full line. With overlap small pictures sit partly over each other, such as the people on a task. paddingstart is room above what is inside and paddingend room below it; the sides are paddinginline.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "self",
+      "print": "prints",
+      "text": [],
+      "props": [
+        "spread",
+        "align",
+        "grow",
+        "narrow",
+        "push",
+        "gap",
+        "overlap",
+        "fit",
+        "look",
+        "overflow",
+        "numbers",
+        "tabpadding",
+        "numbergap",
+        "numbertone",
+        "tap",
+        "density",
+        "gapinline",
+        "gapblock",
+        "padding",
+        "paddinginline",
+        "paddingblock",
+        "paddingstart",
+        "paddingend"
+      ],
+      "slots": [
+        "items"
+      ],
+      "events": []
+    },
+    {
+      "name": "scroll-box",
+      "aliases": [
+        "scroll-area",
+        "chat-scroll",
+        "stick-to-bottom",
+        "scroll-to-bottom",
+        "message-list",
+        "scroll-box-without-border",
+        "scroll-box-height",
+        "chat-window",
+        "fill-remaining-height",
+        "horizontal-scroll",
+        "scroll-sideways",
+        "rows-that-scroll-sideways"
+      ],
+      "level": "atom",
+      "purpose": "An area that scrolls inside itself. With follow it starts at its end and stays there as rows are added, unless the person has scrolled up, as a chat or a log does. It may fade its words out above its end, in the colour of the surface it sits on, until it is scrolled to the end. With look bare it has no frame and no padding. How tall it may grow is --scroll-max, set in brands/shared.css or in every brand; it may follow the height of the screen, such as min(60dvh, 32rem). A group of rows in a card that would squeeze on a phone goes in one with look bare, height all and a contentwidth: it scrolls sideways, by touch or with the arrow keys once it has focus, and the page does not.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "self",
+      "print": "prints",
+      "text": [
+        "label"
+      ],
+      "props": [
+        "look",
+        "height",
+        "contentwidth",
+        "fade",
+        "follow"
+      ],
+      "slots": [
+        "body"
+      ],
+      "events": []
+    },
+    {
+      "name": "select",
+      "aliases": [
+        "dropdown",
+        "picker",
+        "empty-select",
+        "blank-select",
+        "nothing-selected",
+        "borderless-select"
+      ],
+      "level": "atom",
+      "purpose": "Pick one from a list. To start with nothing chosen and no words, give value \"\" and no placeholder. An iPhone zooms the page in when a person enters a field whose words are under 16px, so where size is smaller on a wide screen keep 16px on a phone, such as \"lede md:small\"; the check warns (IR535).",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "select",
+      "print": "hidden",
+      "text": [
+        "label",
+        "placeholder",
+        "reason"
+      ],
+      "props": [
+        "field",
+        "name",
+        "value",
+        "required",
+        "density",
+        "disabled",
+        "tap",
+        "maxwidth",
+        "size",
+        "fullwidth",
+        "look",
+        "arrowicon",
+        "labelplace"
+      ],
+      "slots": [
+        "options"
+      ],
+      "events": [
+        "change"
+      ]
+    },
+    {
+      "name": "skip-link",
+      "aliases": [
+        "skip-to-content"
+      ],
+      "level": "atom",
+      "purpose": "Lets a keyboard user jump past the navigation.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "a",
+      "print": "hidden",
+      "text": [
+        "label"
+      ],
+      "props": [
+        "to",
+        "tap"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "slider",
+      "aliases": [
+        "range"
+      ],
+      "level": "atom",
+      "purpose": "A value picked along a line.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "input",
+      "print": "hidden",
+      "text": [
+        "reason"
+      ],
+      "props": [
+        "field",
+        "name",
+        "value",
+        "min",
+        "max",
+        "step",
+        "disabled",
+        "tap",
+        "maxwidth"
+      ],
+      "slots": [],
+      "events": [
+        "change"
+      ]
+    },
+    {
+      "name": "spacer",
+      "aliases": [
+        "gap"
+      ],
+      "level": "atom",
+      "purpose": "Pushes blocks apart. With size fill, or no size, it takes the room left over in a row or a stack. Placed straight in the list of a page with the full frame, it takes the room left of the screen's height: one puts what follows at the foot, two put what is between them in the middle. The size may change by screen, such as \"8 lg:0\" for room on a phone only.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "self",
+      "print": "prints",
+      "text": [],
+      "props": [
+        "size"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "stack",
+      "aliases": [
+        "vstack",
+        "column",
+        "filled-section",
+        "call-to-action",
+        "chat-bubble",
+        "bubble",
+        "chat-message",
+        "side-bar",
+        "dark-sidebar",
+        "sidebar-surface",
+        "sticky-sidebar",
+        "full-height-side",
+        "side-bar-without-line",
+        "gradient-panel",
+        "gradient",
+        "inset-panel",
+        "sidebar-inset",
+        "panel-shadow"
+      ],
+      "level": "atom",
+      "purpose": "Places blocks one under another. With surface it is drawn on a surface of its own, such as a dark side bar with inverse: words, links, lines, icons and buttons inside read on it, as in a drawer with the same surface. With wash set to action it is a section filled with the brand's action colour, such as a call to sign up, and what is in it takes the colour that reads on the fill. A brand with --wash-action-end runs that fill to a second colour, a gradient, as on a hero panel or the side of a sign-in page. With wash set to scrim it is a see-through layer over a picture, placed over it in a layer, and what is in it takes the scrim's words colour. A main part inset beside a side bar is a stack with surface, round, padding and push last-down in a column with height screen and padding, as the blocks guide shows. Its shadow and its corner may be there only from a screen size up, such as shadow \"none lg:low\". A chat bubble is this stack with round and padding, placed in a row so it is only as wide as its words: a row with spread end puts it at the end. paddingstart is room above what is inside and paddingend room below it; the sides are paddinginline.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "self",
+      "print": "prints",
+      "text": [],
+      "props": [
+        "gap",
+        "push",
+        "align",
+        "look",
+        "edge",
+        "height",
+        "padding",
+        "paddinginline",
+        "paddingblock",
+        "paddingstart",
+        "paddingend",
+        "wash",
+        "washwords",
+        "surface",
+        "round",
+        "shadow"
+      ],
+      "slots": [
+        "items"
+      ],
+      "events": []
+    },
+    {
+      "name": "status-dot",
+      "aliases": [
+        "presence",
+        "status-indicator"
+      ],
+      "level": "atom",
+      "purpose": "A small mark for online, away or offline. The marks differ in shape, never in colour alone.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "span",
+      "print": "prints",
+      "text": [
+        "label"
+      ],
+      "props": [
+        "state",
+        "fill"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "suggestions",
+      "aliases": [
+        "autocomplete",
+        "datalist"
+      ],
+      "level": "atom",
+      "purpose": "A list of suggestions a text-field can offer as you type. The browser draws the list, so it is the simple choice for a short list with nothing to style. For a long list, or one that needs a look of its own, use combobox.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "datalist",
+      "print": "hidden",
+      "text": [],
+      "props": [
+        "name"
+      ],
+      "slots": [
+        "options"
+      ],
+      "events": []
+    },
+    {
+      "name": "switch",
+      "aliases": [
+        "toggle",
+        "settings-row",
+        "setting-switch"
+      ],
+      "level": "atom",
+      "purpose": "Something that is on or off, and takes effect at once. Space and Enter both flip it. Enter never submits a form from a switch, as on a switch drawn as a button, and a held or composing Enter does nothing. With tone its track is that colour while on.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "input",
+      "print": "hidden",
+      "text": [
+        "label",
+        "reason"
+      ],
+      "props": [
+        "name",
+        "checked",
+        "field",
+        "disabled",
+        "size",
+        "weight",
+        "leading",
+        "tracking",
+        "gap",
+        "tap",
+        "tone",
+        "track",
+        "controlplace",
+        "icon",
+        "labelunseen"
+      ],
+      "slots": [],
+      "events": [
+        "change"
+      ]
+    },
+    {
+      "name": "table",
+      "aliases": [
+        "table-density",
+        "compact-table",
+        "cell-padding",
+        "select-all-rows",
+        "data-table",
+        "grid-table",
+        "sticky-column",
+        "frozen-column",
+        "pinned-column",
+        "fixed-column-width",
+        "truncated-cell",
+        "ellipsis-cell",
+        "checkbox-column",
+        "table-head-size",
+        "table-min-width",
+        "wide-table-on-a-phone"
+      ],
+      "level": "atom",
+      "purpose": "Facts in rows and columns. It has a caption and a header for every column. It scrolls sideways inside its own box on a narrow screen. Where the columns would squeeze there, such as names that wrap, give minwidth a step of the frame scale: the table is at least that wide, so it scrolls sideways in its box and the page does not. paddingblock is the room of every cell and head; to give only the cells room and leave the head as the brand draws it, set the brand's --table-cell-padding-block; the sides of every cell and head are --table-cell-padding-inline. One table takes its own room with padding, paddinginline or paddingblock, so no second brand is needed; headfit keeps a head that holds a tick box as tall as a head of words. A column of tick boxes is fit in widths, so it is no wider than a box. A column of long names has a step in widths and is listed in cut, so its words end in an ellipsis.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "table",
+      "print": "prints",
+      "text": [
+        "caption"
+      ],
+      "props": [
+        "numeric",
+        "captionunseen",
+        "captionplace",
+        "padding",
+        "paddinginline",
+        "paddingblock",
+        "rowtones",
+        "rowheadercolumn",
+        "sortcolumn",
+        "direction",
+        "pagescroll",
+        "rowhover",
+        "stickycolumns",
+        "stickyheads",
+        "headlook",
+        "headfit",
+        "rowheader",
+        "look",
+        "minheight",
+        "firstweight",
+        "widths",
+        "cut",
+        "nowrap",
+        "minwidth"
+      ],
+      "slots": [
+        "headers",
+        "cells"
+      ],
+      "events": []
+    },
+    {
+      "name": "tag",
+      "aliases": [
+        "chip"
+      ],
+      "level": "atom",
+      "purpose": "A label. Without anything inside it is a plain filled chip. With a fill it takes a data colour and the words that go with it. With a tone and no fill, its words and edge take a step of the brand's tones on the surface behind it, such as accent for skill chips. What the page puts in its end slot is drawn inside it after the words, such as the remove button of the removable-tag recipe.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "span",
+      "print": "prints",
+      "text": [
+        "label"
+      ],
+      "props": [
+        "fill",
+        "tone",
+        "size",
+        "face",
+        "weight",
+        "round",
+        "edge",
+        "paddinginline",
+        "paddingblock",
+        "wash",
+        "outline",
+        "tracking",
+        "leading"
+      ],
+      "slots": [
+        "end"
+      ],
+      "events": []
+    },
+    {
+      "name": "term-list",
+      "aliases": [
+        "description-list",
+        "definition-list"
+      ],
+      "level": "atom",
+      "purpose": "Pairs of a name and its value.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "self",
+      "print": "prints",
+      "text": [],
+      "props": [
+        "nameplace"
+      ],
+      "slots": [
+        "names",
+        "values"
+      ],
+      "events": []
+    },
+    {
+      "name": "text-area",
+      "aliases": [
+        "textarea",
+        "multiline-field",
+        "composer-field"
+      ],
+      "level": "atom",
+      "purpose": "Several lines of typed input. It grows with what is typed. An iPhone zooms the page in when a person enters a field whose words are under 16px, so where size is smaller on a wide screen keep 16px on a phone, such as \"lede md:small\"; the check warns (IR535).",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "textarea",
+      "print": "hidden",
+      "text": [
+        "placeholder",
+        "reason"
+      ],
+      "props": [
+        "field",
+        "name",
+        "value",
+        "required",
+        "disabled",
+        "tap",
+        "maxwidth",
+        "size",
+        "fullwidth",
+        "look"
+      ],
+      "slots": [],
+      "events": [
+        "change"
+      ]
+    },
+    {
+      "name": "text-field",
+      "aliases": [
+        "input",
+        "text-input",
+        "textbox",
+        "search-box",
+        "search-field",
+        "filter-field",
+        "input-group",
+        "input-adornment",
+        "password-field",
+        "field-validation",
+        "read-only-field",
+        "one-time-code",
+        "otp",
+        "verification-code",
+        "filled-field",
+        "underline-input",
+        "underlined-field",
+        "standard-field",
+        "pin-input",
+        "code-boxes",
+        "borderless-input"
+      ],
+      "level": "atom",
+      "purpose": "One line of typed input, such as a name or a search box. It is drawn filled, or with only a line under it, by brand settings: --field-surface is its fill, --field-border-width \"0 0 1px 0\" leaves only the line below, and --field-line is that line, which the check holds at 3 to 1. Its label is read aloud by screen readers. It validates what is typed with no code: required, an email or web address by its kind, at least or at most so many characters (minlength, maxlength) and digits only, and it says the invalid words. A rule the field cannot say itself, such as a second password that must match the first, is a constraint: the action names it in \"must\" (find \"validate a field\"). It raises change only when a person leaves the field or presses Enter. To filter or search as a person types, add the live-value behaviour and answer its value event. What goes in start and end stands inside the field's box: an icon, a unit such as a currency symbol as a text, or a button. For a password a person can show, keep the choice in local state, set kind with the match helper, and put a button in end that changes it. An iPhone zooms the page in when a person enters a field whose words are under 16px, so where size is smaller on a wide screen keep 16px on a phone, such as \"lede md:small\"; the check warns (IR535).",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "input",
+      "print": "hidden",
+      "text": [
+        "label",
+        "placeholder",
+        "invalid",
+        "reason"
+      ],
+      "props": [
+        "name",
+        "value",
+        "kind",
+        "autocomplete",
+        "field",
+        "minlength",
+        "maxlength",
+        "digits",
+        "boxes",
+        "suggestions",
+        "required",
+        "expands",
+        "density",
+        "disabled",
+        "readonly",
+        "tap",
+        "face",
+        "maxwidth",
+        "fullwidth",
+        "look",
+        "labelunseen",
+        "paddingblock",
+        "labelsize",
+        "labelweight",
+        "labelleading",
+        "gap",
+        "size",
+        "tracking",
+        "labelplace"
+      ],
+      "slots": [
+        "start",
+        "end"
+      ],
+      "events": [
+        "change"
+      ]
+    },
+    {
+      "name": "text",
+      "aliases": [
+        "paragraph",
+        "body-text",
+        "keep-two-lines",
+        "equal-height-summaries"
+      ],
+      "level": "atom",
+      "purpose": "A line or paragraph of text.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "p",
+      "print": "prints",
+      "text": [
+        "text",
+        "strucklabel"
+      ],
+      "props": [
+        "size",
+        "weight",
+        "face",
+        "tone",
+        "leading",
+        "tracking",
+        "case",
+        "align",
+        "clamp",
+        "truncate",
+        "numbers",
+        "struck",
+        "measure",
+        "unseen",
+        "keeplines",
+        "reserve"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "time-field",
+      "aliases": [
+        "time-picker",
+        "timepicker"
+      ],
+      "level": "atom",
+      "purpose": "A field for a time. It uses the browser's own time control. An iPhone zooms the page in when a person enters a field whose words are under 16px, so where size is smaller on a wide screen keep 16px on a phone, such as \"lede md:small\"; the check warns (IR535).",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "input",
+      "print": "hidden",
+      "text": [
+        "reason"
+      ],
+      "props": [
+        "field",
+        "name",
+        "value",
+        "min",
+        "max",
+        "required",
+        "disabled",
+        "tap",
+        "maxwidth",
+        "fullwidth",
+        "look",
+        "paddingblock",
+        "size"
+      ],
+      "slots": [],
+      "events": [
+        "change"
+      ]
+    },
+    {
+      "name": "toggle-button",
+      "aliases": [
+        "star",
+        "favourite",
+        "favorite",
+        "bookmark",
+        "stays-pressed"
+      ],
+      "level": "atom",
+      "purpose": "A button that stays pressed or not pressed. It is also a star, favourite or bookmark that stays on.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "button",
+      "print": "hidden",
+      "text": [
+        "label",
+        "reason"
+      ],
+      "props": [
+        "pressed",
+        "mark",
+        "icon",
+        "iconsize",
+        "icontone",
+        "pressedtone",
+        "pressedwash",
+        "density",
+        "disabled",
+        "tap",
+        "wash",
+        "outline",
+        "iconalone"
+      ],
+      "slots": [
+        "content"
+      ],
+      "events": [
+        "change"
+      ]
+    },
+    {
+      "name": "video",
+      "aliases": [
+        "video-player"
+      ],
+      "level": "atom",
+      "purpose": "A video, with captions.",
+      "kind": "coded",
+      "targets": [
+        "web"
+      ],
+      "control": "video",
+      "print": "prints",
+      "text": [
+        "label",
+        "captionslabel"
+      ],
+      "props": [
+        "src",
+        "poster",
+        "captions",
+        "cap",
+        "fit",
+        "ratio",
+        "round"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "project-card",
+      "aliases": [],
+      "level": "block",
+      "purpose": "A case study or side quest: its logo, name and summary, and a window with the challenge, the solution and the results.",
+      "kind": "composition",
+      "targets": [
+        "web"
+      ],
+      "holds": [
+        "dialog",
+        "tabs",
+        "tech-tags"
+      ],
+      "print": "prints",
+      "text": [],
+      "props": [
+        "entry"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "resume-content",
+      "aliases": [],
+      "level": "block",
+      "purpose": "The resume under its name: contact, skills, jobs, education and references. The panel shows it on screen, and the page prints it.",
+      "kind": "composition",
+      "targets": [
+        "web"
+      ],
+      "print": "prints",
+      "text": [],
+      "props": [
+        "skills",
+        "jobs",
+        "references"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "sample-card",
+      "aliases": [],
+      "level": "block",
+      "purpose": "A work sample: its logo, name and summary, and a window with what was done and its pictures.",
+      "kind": "composition",
+      "targets": [
+        "web"
+      ],
+      "holds": [
+        "dialog",
+        "tech-tags"
+      ],
+      "print": "prints",
+      "text": [],
+      "props": [
+        "entry"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "section-title",
+      "aliases": [],
+      "level": "block",
+      "purpose": "A section's number, its name as a heading, and a line to the edge.",
+      "kind": "composition",
+      "targets": [
+        "web"
+      ],
+      "print": "prints",
+      "text": [
+        "number",
+        "title"
+      ],
+      "props": [],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "tech-tags",
+      "aliases": [],
+      "level": "block",
+      "purpose": "The technologies a project used, as small tags.",
+      "kind": "composition",
+      "targets": [
+        "web"
+      ],
+      "print": "prints",
+      "text": [],
+      "props": [
+        "names"
+      ],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "home-page",
+      "aliases": [],
+      "level": "page",
+      "purpose": "The whole portfolio: who this is, the case studies, work samples and side quests, and the resume.",
+      "kind": "composition",
+      "targets": [
+        "web"
+      ],
+      "holds": [
+        "drawer",
+        "project-card",
+        "resume-content",
+        "sample-card",
+        "section-title"
+      ],
+      "print": "prints",
+      "text": [],
+      "props": [],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "not-found-page",
+      "aliases": [],
+      "level": "page",
+      "purpose": "What a visitor sees at an address this site does not have.",
+      "kind": "composition",
+      "targets": [
+        "web"
+      ],
+      "print": "prints",
+      "text": [],
+      "props": [],
+      "slots": [],
+      "events": []
+    },
+    {
+      "name": "dialog",
+      "aliases": [
+        "modal",
+        "modal-dialog",
+        "popup"
+      ],
+      "level": "block",
+      "purpose": "A window over the page that must be dealt with before going on. It has a title, words that describe it, a close button, a body and a footer for its actions. It may be an alert, for a question that must be answered, may leave out its close button, and may put first focus in its body, in its footer or on itself. It is on the overlay stack: place it with a handle, open it with { \"open\": \"<handle>\" } and close it with { \"close\": \"<handle>\" }, and read whether it is open as @open.<handle>. A site's code does the same by the handle: overlayStack().open('<handle>') and .close('<handle>'). It has no open setting and no close event: the stack alone says whether it is open (0056). Escape, its close button or a press outside closes it, the keyboard stays inside while it is open, and focus goes back to where it was. Its width is a step of the panel scale, its height a step of the panel height scale, and its words a step of the size scale. Its title may be read and not seen (titleunseen). It may take its own size, line height, weight, face, case, letter spacing and tone, and its size and line height may change at each screen size. The page behind it is dimmed, and may be blurred by a step of the blur scale. The title and the footer stay in view while the body scrolls between them, and a fade at the end of the scrolling part shows there is more, as tall as the brand's --dialog-fade. A head or footer with nothing in it takes no room. Its padding is a step of the space scale, its corners a step of the radius scale, and its edge one of a few named edges. Its close button may take its own tap size, a step of the tap scale, without changing the buttons the page puts inside it. It is made of an overlay holding a heading, a close button and the page's blocks, with the dismiss and trap-focus behaviours.",
+      "kind": "composition",
+      "targets": [
+        "web"
+      ],
+      "print": "hidden",
+      "text": [
+        "title",
+        "description",
+        "closelabel"
+      ],
+      "props": [
+        "width",
+        "size",
+        "height",
+        "backdropblur",
+        "titlesize",
+        "titleleading",
+        "titleweight",
+        "titleface",
+        "titleunseen",
+        "titlecase",
+        "titletracking",
+        "titletone",
+        "padding",
+        "round",
+        "edge",
+        "scrolling",
+        "resettabs",
+        "stacking",
+        "footerbar",
+        "closetap",
+        "closeemphasis",
+        "closebutton",
+        "alert",
+        "firstfocus"
+      ],
+      "slots": [
+        "body",
+        "footer",
+        "head"
+      ],
+      "events": []
+    },
+    {
+      "name": "drawer",
+      "aliases": [
+        "side-sheet",
+        "sheet",
+        "slide-over",
+        "offcanvas",
+        "navigation-drawer",
+        "mobile-navigation",
+        "close-drawer"
+      ],
+      "level": "block",
+      "purpose": "A panel that slides in from one edge of the screen and must be dealt with before going on. It is the side version of the dialog, on the overlay stack the same way: place it with a handle, open it with { \"open\": \"<handle>\" } and close it with { \"close\": \"<handle>\" }; it has no open setting and no close event (0056). A site's code does the same by the handle: overlayStack().open('<handle>') and .close('<handle>'). A link inside it goes where it says and closes it, so write navigation once. A button in a composition placed inside raises an event of that composition, and the use closes on it: \"on chosen\": { \"close\": \"menu\" }. The page behind it cannot be reached, and Escape, its close button, a press outside or pulling it back the way it came in closes it, and focus goes back to where it was. The slide is skipped for a person who has asked for less motion. A side drawer is as wide as its width step, the brand's drawer width when none is named. At the full step it fills the whole screen from any side. Its surface is a step of the surface scale, the overlay surface when none is named, so a light panel can sit on a dark page. On the inverse surface the brand's inverse accent, cards and edges keep their colour, each held readable on the panel. Its title may be read and not seen (titleunseen). It may take its own size, line height, weight, face, case, letter spacing and tone, with an icon beside it in the same tone, and its size and line height may change at each screen size, and the page behind it may be blurred by a step of the blur scale. Its padding is a step of the space scale, and the corners that face the page a step of the radius scale. Its close button may take its own tap size, a step of the tap scale, without changing the buttons the page puts inside it. A use may say print: show to print what it holds as page content. It may describe itself in words under its title, hold a footer for its actions that stays in view, leave out its close button, and put first focus in its body, in its footer or on itself. It is made of an overlay on a side holding a heading, a close button and the page's blocks, with the dismiss, trap-focus and swipe-dismiss behaviours.",
+      "kind": "composition",
+      "targets": [
+        "web"
+      ],
+      "print": "hidden",
+      "text": [
+        "title",
+        "description",
+        "closelabel"
+      ],
+      "props": [
+        "side",
+        "width",
+        "motion",
+        "surface",
+        "backdropblur",
+        "titlesize",
+        "titleleading",
+        "titleweight",
+        "titleface",
+        "titleunseen",
+        "titlecase",
+        "titletracking",
+        "titletone",
+        "titleicon",
+        "padding",
+        "round",
+        "footerbar",
+        "closetap",
+        "closebutton",
+        "firstfocus"
+      ],
+      "slots": [
+        "body",
+        "footer"
+      ],
+      "events": []
+    },
+    {
+      "name": "tabs",
+      "aliases": [
+        "tab-bar",
+        "tab-list",
+        "tabbed-panel"
+      ],
+      "level": "block",
+      "purpose": "A row of tabs that chooses one panel to show out of several. Give it its tabs, each with a key and its words, and place the blocks of each panel in panels with that tab's key. The Left and Right keys move to the next tab and choose it, turning round in a language read right to left, and Home and End go to the first and last. A page that gives selected owns which tab is chosen and sets it from change; left out, the tabs keep their own choice, starting at the first. The room between the tabs, to each side of a tab's words and after its number are steps of the space scale, each of which may change at each screen size, so three tabs fit on one line on a phone. A row with the tabs or pills look, buttons, and the select-one and roving-focus behaviours. Use an accordion when the sections may stay open together.",
+      "kind": "composition",
+      "targets": [
+        "web"
+      ],
+      "print": "prints",
+      "text": [
+        "label"
+      ],
+      "props": [
+        "tabs",
+        "selected",
+        "density",
+        "look",
+        "labels",
+        "numbertone",
+        "numbergap",
+        "face",
+        "case",
+        "tracking",
+        "size",
+        "gap",
+        "tabpadding",
+        "overflow",
+        "tap",
+        "panelgap"
+      ],
+      "slots": [
+        "panels"
+      ],
+      "events": [
+        "change"
+      ]
+    }
+  ],
+  "leftOut": [
+    {
+      "name": "hover-card",
+      "aliases": [
+        "hovercard",
+        "preview-card",
+        "hover-popover"
+      ],
+      "reason": "Content that shows only when the pointer rests on something cannot be reached by keyboard or by touch, and it vanishes when a person moves toward it or magnifies the screen.",
+      "instead": "Open the content from a button that a person presses, so a keyboard, a finger and a pointer all reach it the same way. The popover recipe does this.",
+      "use": []
+    },
+    {
+      "name": "auto-playing-carousel",
+      "aliases": [
+        "auto-carousel",
+        "rotating-banner"
+      ],
+      "reason": "Moving content that will not sit still cannot be read at the pace a person needs, pulls the eye from everything else, and can make some people unwell.",
+      "instead": "Show the items in a list. If they must be shown one at a time, use the carousel recipe, which is still until a person presses its play button.",
+      "use": [
+        "list"
+      ]
+    }
+  ],
+  "behaviours": [
+    {
+      "name": "active-descendant",
+      "aliases": [
+        "combobox-pattern",
+        "aria-activedescendant",
+        "listbox-popup",
+        "virtual-focus",
+        "command-menu",
+        "command-palette"
+      ],
+      "purpose": "Makes the atom the list of choices of a field you type in, as the combobox pattern says. Focus stays in the field the whole time: the Down and Up keys open the list and move the active choice, which the field names, and the ends wrap round. Home and End go back to the words in the field. Enter takes the active choice, and only then, so Enter with nothing active still sends the form. Escape closes the list, and a second Escape clears the field. Tab, or focus leaving, closes it and keeps what was typed. Typing, or a press on an empty field, asks to open it. Pressing a choice takes it. Taking a choice puts its words in the field, which then says it changed. It raises open with the open value it asks for; the composition sets open. The list is shown only while open and some choice is shown. With stays, for a command menu or a command palette, the list is a standing part of the window: the first choice shown is ready, so Enter takes it at once, and Escape inside a dialog closes the dialog at once. With autoselect, the first choice shown is active while the person types, so Enter takes it. Taking a choice also raises take with its value and its words, so the page acts on the value. Choices held in an option-group are reached like any other.",
+      "reads": [
+        "field",
+        "open",
+        "stays",
+        "autoselect"
+      ],
+      "raises": [
+        "open",
+        "take"
+      ],
+      "keys": [
+        "ArrowDown",
+        "ArrowUp",
+        "Home",
+        "End",
+        "Enter",
+        "Escape",
+        "Tab"
+      ],
+      "aria": [
+        "control: role",
+        "control: hidden",
+        "items: role",
+        "items: id",
+        "items: aria-selected",
+        "field: role",
+        "field: aria-autocomplete",
+        "field: aria-controls",
+        "field: aria-expanded",
+        "field: aria-activedescendant"
+      ],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "2.1.2 No Keyboard Trap",
+        "4.1.2 Name, Role, Value"
+      ]
+    },
+    {
+      "name": "anchor-position",
+      "aliases": [
+        "floating",
+        "popper",
+        "position-beside",
+        "tether"
+      ],
+      "purpose": "Places the atom beside another part of the page, such as a list of choices under the button that opened it. It keeps the atom on the screen: when there is no room on the side asked for, it goes on the other side, and it never runs off an edge. It can be as wide as the part. It follows the part as the page scrolls or the screen changes size. While placed it sits in the browser's top layer, so nothing on the page clips it or draws over it. When it opens beside a button that opens it, such as a menu button, and any of that button is out of sight, the page scrolls by the least that brings it in, without animation; a button in view does not move.",
+      "reads": [
+        "anchor",
+        "active",
+        "side",
+        "align",
+        "gap",
+        "samewidth"
+      ],
+      "raises": [],
+      "keys": [],
+      "aria": [],
+      "wcag": [
+        "1.4.10 Reflow"
+      ]
+    },
+    {
+      "name": "dialog-role",
+      "aliases": [
+        "non-modal-dialog",
+        "popover-dialog",
+        "panel-role"
+      ],
+      "purpose": "Makes the atom a dialog that does not hold the page, such as the panel a popover opens, so a screen reader says what it is and what names it. It is named by the button that opens it, and focus may rest on it when it holds nothing to press. It moves no focus itself: put focus-restore with into beside it.",
+      "reads": [
+        "by"
+      ],
+      "raises": [],
+      "keys": [],
+      "aria": [
+        "control: role",
+        "control: aria-labelledby",
+        "control: tabindex"
+      ],
+      "wcag": [
+        "4.1.2 Name, Role, Value",
+        "2.4.3 Focus Order"
+      ]
+    },
+    {
+      "name": "disclose",
+      "aliases": [
+        "expand-collapse",
+        "show-hide",
+        "toggle-section"
+      ],
+      "purpose": "Makes a button show and hide one part of the page. A press raises expand with the open value it asks for; the page sets open. It keeps the button's expanded state and its tie to the part true, and hides the part while it is closed. The part fades in with the brand's motion, and appears at once for a person who asked for less. It can ask once, when first drawn, to start folded or open, by a setting or by the screen's width, and then follows the person. With escape, Escape folds the open part and puts focus back on the button.",
+      "reads": [
+        "open",
+        "panel",
+        "wide",
+        "startfolded",
+        "escape"
+      ],
+      "raises": [
+        "expand"
+      ],
+      "keys": [
+        "Escape"
+      ],
+      "aria": [
+        "control: aria-expanded",
+        "control: aria-controls",
+        "panel: hidden"
+      ],
+      "wcag": [
+        "4.1.2 Name, Role, Value",
+        "2.1.1 Keyboard"
+      ]
+    },
+    {
+      "name": "dismiss",
+      "aliases": [
+        "light-dismiss",
+        "escape-to-close",
+        "close-on-outside"
+      ],
+      "purpose": "Lets a person put away what the atom shows, with Escape or a press outside it. A panel opened by a button, named in besides, is also put away when focus leaves both. It closes nothing itself: it raises dismiss, and the page sets the value that shows the atom back to false. On the browser's own modal window it holds the browser's own close, so the page stays the one owner of whether it is open. A part that sits beside what opened it, as a submenu does, is put away by the arrow toward the start too.",
+      "reads": [
+        "active",
+        "outside",
+        "besides",
+        "side"
+      ],
+      "raises": [
+        "dismiss"
+      ],
+      "keys": [
+        "Escape",
+        "ArrowLeft",
+        "ArrowRight"
+      ],
+      "aria": [],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "2.4.11 Focus Not Obscured (Minimum)",
+        "1.4.13 Content on Hover or Focus"
+      ]
+    },
+    {
+      "name": "filter",
+      "aliases": [
+        "narrow",
+        "search-list",
+        "type-to-filter"
+      ],
+      "purpose": "Shows only the items of the atom whose words contain what was typed, whatever the letter case, and hides the rest. It tells each item it shows what was typed, so a choice draws those words heavier, and tells the one whose words are exactly what was typed that it is the chosen one, so it draws a tick. It raises filtered with how many items are shown, each time that number changes.",
+      "reads": [
+        "typed"
+      ],
+      "raises": [
+        "filtered"
+      ],
+      "keys": [],
+      "aria": [
+        "items: hidden"
+      ],
+      "wcag": [
+        "1.3.1 Info and Relationships",
+        "1.4.1 Use of Color"
+      ]
+    },
+    {
+      "name": "focus-restore",
+      "aliases": [
+        "return-focus",
+        "restore-focus"
+      ],
+      "purpose": "Puts focus back where it was. When active turns true it notes the control that had focus; when active turns false it moves focus back to that control, if it is still on the page and focus has not moved on to something else outside the atom. A person who closes a window or a menu carries on from where they were. With into, it also moves focus into the atom when active turns true: onto the atom itself when it can take focus, such as a popover's panel that is a dialog, else to the first thing inside to press.",
+      "reads": [
+        "active",
+        "into",
+        "to"
+      ],
+      "raises": [],
+      "keys": [],
+      "aria": [],
+      "wcag": [
+        "2.4.3 Focus Order"
+      ]
+    },
+    {
+      "name": "fold-when-narrow",
+      "aliases": [
+        "collapse-on-mobile",
+        "responsive-menu",
+        "hamburger"
+      ],
+      "purpose": "Folds the atom away behind a button when the screen, or the container around it, is narrow, as a row of links becomes a menu on a phone. While folded, the button shows it and hides it, and Escape hides it again. When wide, the atom is always shown and the button is hidden. Folding by a container is drawn by CSS, so a page a server drew is folded before any script runs.",
+      "reads": [
+        "toggle",
+        "open",
+        "within",
+        "below"
+      ],
+      "raises": [
+        "expand",
+        "fold"
+      ],
+      "keys": [
+        "Escape"
+      ],
+      "aria": [
+        "element: hidden",
+        "toggle: aria-expanded",
+        "toggle: aria-controls",
+        "toggle: hidden"
+      ],
+      "wcag": [
+        "1.4.10 Reflow",
+        "4.1.2 Name, Role, Value"
+      ]
+    },
+    {
+      "name": "grid-cells",
+      "aliases": [
+        "data-grid-keys",
+        "grid-navigation",
+        "cell-focus"
+      ],
+      "purpose": "Makes a table a grid a person moves round cell by cell, as a data grid is. The table is one stop for the Tab key. The arrow keys move to the cell beside, Home and End to the first and last cell of the row, and Control with Home or End to the first and last cell of the grid. Left and Right turn round in a language read right to left. A cell that holds a control, such as a header's sort button or a row's box to tick, hands focus to that control. It says which column the rows are sorted by, and which way, on that column's header.",
+      "reads": [
+        "sortcolumn",
+        "direction",
+        "sortable"
+      ],
+      "raises": [
+        "move"
+      ],
+      "keys": [
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown",
+        "Home",
+        "End"
+      ],
+      "aria": [
+        "control: role",
+        "cells: role",
+        "cells: tabindex",
+        "cells: aria-sort"
+      ],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "2.4.3 Focus Order",
+        "4.1.2 Name, Role, Value"
+      ]
+    },
+    {
+      "name": "hold-page",
+      "aliases": [
+        "scroll-lock",
+        "lock-scroll",
+        "freeze-page"
+      ],
+      "purpose": "While active, the page behind the atom does not scroll, as when a modal window is open. The page keeps its place, and the room its scrollbar took stays reserved, so nothing on it shifts when the bar goes. The atom is not made modal: the rest of the page is not put out of reach of the keyboard or a screen reader. Every atom that holds the page names its own brand setting with setting: menu reads --menu-hold-page and select reads --select-hold-page, and the brand turns the hold off for that kind with free. A new kind of box that holds the page adds its word here and its own setting, so a brand can free one kind and keep another. The atom must fit the window and scroll inside itself when it is taller, as anchor-position makes the atom it places do, so nothing is out of reach. Several open atoms hold the page once, and it is freed when the last one closes or goes.",
+      "reads": [
+        "active",
+        "setting"
+      ],
+      "raises": [],
+      "keys": [],
+      "aria": [],
+      "wcag": [
+        "1.4.10 Reflow",
+        "2.1.1 Keyboard"
+      ]
+    },
+    {
+      "name": "hold-place",
+      "aliases": [
+        "scroll-anchor",
+        "stable-pagination",
+        "no-layout-jump"
+      ],
+      "purpose": "Keeps the atom where it is in the window, once a person has used it, while what is above it changes height, such as page links under a table whose rows change. It lets go when the person scrolls or uses something else.",
+      "reads": [],
+      "raises": [],
+      "keys": [],
+      "aria": [],
+      "wcag": [
+        "3.2.3 Consistent Navigation"
+      ]
+    },
+    {
+      "name": "hold-together",
+      "aliases": [
+        "shared-save",
+        "disable-while-saving",
+        "button-group-pending",
+        "one-at-a-time",
+        "mutex"
+      ],
+      "purpose": "Holds every button inside the atom while the press of one of them is saving, such as a star and a pass on one row that change the same record. The others ignore presses, keep focus and look as they were, and each is free once the save ends, worked or failed. Put it on the row or stack round the buttons of one item, inside what a list repeats, so the rest of the list stays free. It holds buttons and toggle buttons, at any depth of composition, and no other control.",
+      "reads": [],
+      "raises": [],
+      "keys": [],
+      "aria": [],
+      "wcag": [
+        "4.1.2 Name, Role, Value",
+        "2.4.3 Focus Order"
+      ]
+    },
+    {
+      "name": "hover-tip",
+      "aliases": [
+        "tooltip-behaviour",
+        "describe-on-hover",
+        "hint-on-focus"
+      ],
+      "purpose": "Makes the atom a short note about another part, shown while that part is pointed at or has keyboard focus. Focus shows it at once; a resting pointer shows it after the brand's --tip-wait, so a pointer passing over does not flash it. Leaving waits as long before it goes, and the pointer may move onto the note meanwhile and keep it. Escape puts it away without moving focus or the pointer. It raises show with the open value it asks for, and the composition sets open. It is not named toggle, because the browser fires its own toggle event on a panel in the top layer. The note is tied to the part's first control, so a screen reader reads it after the control's own name.",
+      "reads": [
+        "open",
+        "trigger"
+      ],
+      "raises": [
+        "show"
+      ],
+      "keys": [
+        "Escape"
+      ],
+      "aria": [
+        "control: role",
+        "control: hidden",
+        "trigger: aria-describedby"
+      ],
+      "wcag": [
+        "1.4.13 Content on Hover or Focus",
+        "2.1.1 Keyboard",
+        "4.1.2 Name, Role, Value"
+      ]
+    },
+    {
+      "name": "live-region",
+      "aliases": [
+        "aria-live",
+        "status-region",
+        "announcer"
+      ],
+      "purpose": "Makes the atom a live region, so a screen reader says what arrives in it without moving focus. Polite, the default, is said when the reader is free; assertive is said at once and is for what cannot wait. Put it on an atom that is on the page before anything arrives in it, such as the stack a toast appears in.",
+      "reads": [
+        "urgency"
+      ],
+      "raises": [],
+      "keys": [],
+      "aria": [
+        "control: role",
+        "control: aria-live"
+      ],
+      "wcag": [
+        "4.1.3 Status Messages"
+      ]
+    },
+    {
+      "name": "live-value",
+      "aliases": [
+        "typed-value",
+        "input-value",
+        "as-you-type"
+      ],
+      "purpose": "Keeps a field's words and the composition in step. It raises value with the words in the field each time they change, as a person types or picks, so the composition can hold them while they are typed. When the page gives the field new words, they go in the field once, and typing is never overwritten by a value that did not change.",
+      "reads": [
+        "value"
+      ],
+      "raises": [
+        "value"
+      ],
+      "keys": [],
+      "aria": [],
+      "wcag": [
+        "4.1.2 Name, Role, Value",
+        "3.2.2 On Input"
+      ]
+    },
+    {
+      "name": "mark-busy",
+      "aliases": [
+        "aria-busy",
+        "loading-rows",
+        "stale-while-loading"
+      ],
+      "purpose": "Marks what the atom holds as busy while newer contents are on their way, such as the rows of a list while its next page loads. What is there stays, and a screen reader is told it is about to change.",
+      "reads": [
+        "busy"
+      ],
+      "raises": [],
+      "keys": [],
+      "aria": [
+        "control: aria-busy"
+      ],
+      "wcag": [
+        "4.1.2 Name, Role, Value"
+      ]
+    },
+    {
+      "name": "mark-current",
+      "aliases": [
+        "aria-current",
+        "active-link",
+        "current-page",
+        "current-step"
+      ],
+      "purpose": "Marks which item of a set is the current one, such as the page a person is on in a list of links, or the step they are at. A screen reader says it. Only the one item is marked. It owns the mark on every item it works over, so a link that would mark itself leaves it to the behaviour.",
+      "reads": [
+        "current",
+        "last",
+        "kind"
+      ],
+      "raises": [],
+      "keys": [],
+      "aria": [
+        "items: aria-current"
+      ],
+      "wcag": [
+        "1.3.1 Info and Relationships",
+        "4.1.2 Name, Role, Value"
+      ]
+    },
+    {
+      "name": "menu-role",
+      "aliases": [
+        "menu-semantics",
+        "action-list-role",
+        "menuitemcheckbox",
+        "menuitemradio",
+        "submenu"
+      ],
+      "purpose": "Makes the atom a menu of actions and each control in it a menu item, so a screen reader says what they are: a checkbox is an item that ticks, a radio an item picked from several, and the button of a menu placed among the items opens it as a submenu. Words, a divider and a named group are not items: the divider stays a separator and the group stays a group whose blocks are items. The atom is named by the button that opens it. Pressing an action, after its own action is asked for, or Tab, raises done, and the composition puts the menu away; picking a radio raises done too, the one already picked as well, unless keepopen is true; ticking a box keeps it open. Enter takes either, as Space does. Tab then goes on to wherever it was going.",
+      "reads": [
+        "by",
+        "keepopen"
+      ],
+      "raises": [
+        "done"
+      ],
+      "keys": [
+        "Tab",
+        "Enter"
+      ],
+      "aria": [
+        "control: role",
+        "control: aria-labelledby",
+        "items: role"
+      ],
+      "wcag": [
+        "4.1.2 Name, Role, Value",
+        "1.3.1 Info and Relationships",
+        "2.1.1 Keyboard",
+        "2.1.2 No Keyboard Trap"
+      ]
+    },
+    {
+      "name": "menubar-role",
+      "aliases": [
+        "menubar-keys",
+        "menubar-semantics"
+      ],
+      "purpose": "Makes the atom a bar of menus, as an editor's File, Edit and View. The buttons that open the menus are the bar's items and one stop for the Tab key. Left and Right move between them and wrap round, turning round in a language read right to left; Home and End go to the ends. With a menu open, Left and Right close it and open the next, so the open menu is carried across the bar. Each menu still opens, closes and moves inside itself as a menu does.",
+      "reads": [
+        "label",
+        "labelledby"
+      ],
+      "raises": [],
+      "keys": [
+        "ArrowLeft",
+        "ArrowRight",
+        "Home",
+        "End"
+      ],
+      "aria": [
+        "control: role",
+        "control: aria-label",
+        "control: aria-labelledby",
+        "items: role",
+        "items: tabindex"
+      ],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "2.4.3 Focus Order",
+        "4.1.2 Name, Role, Value"
+      ]
+    },
+    {
+      "name": "open-at-last",
+      "aliases": [
+        "menu-button",
+        "open-at-end",
+        "arrow-to-open"
+      ],
+      "purpose": "The button that opens a list, as a menu button is. The Down arrow on it opens the list, and the Up arrow opens it at its last item. When the list opens, by a press or an arrow, focus goes to its first item, or to its last after the Up arrow, or to the chosen option of a list that has one, as a select does. It says what the button opens. A button that opens a menu beside it, as a submenu's does, opens it with the arrow toward the end instead, and leaves Down and Up to the list it sits in. On a disabled button the arrows open nothing.",
+      "reads": [
+        "open",
+        "panel",
+        "popup",
+        "side"
+      ],
+      "raises": [
+        "expand"
+      ],
+      "keys": [
+        "ArrowDown",
+        "ArrowUp",
+        "ArrowRight",
+        "ArrowLeft"
+      ],
+      "aria": [
+        "control: aria-haspopup"
+      ],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "4.1.2 Name, Role, Value"
+      ]
+    },
+    {
+      "name": "pick-one",
+      "aliases": [
+        "radiogroup",
+        "radio-group",
+        "single-choice"
+      ],
+      "purpose": "Makes the atom a named group of radios a person picks one of, such as month or year. The atom is the radio group, named by its label. The radios keep their real inputs, so the browser keeps one picked, the arrow keys move between them, and the Tab key stops once on the group. Use select-one for tabs that show a panel.",
+      "reads": [
+        "label",
+        "labelledby"
+      ],
+      "raises": [],
+      "keys": [],
+      "aria": [
+        "element: role",
+        "element: aria-label",
+        "element: aria-labelledby"
+      ],
+      "wcag": [
+        "1.3.1 Info and Relationships",
+        "4.1.2 Name, Role, Value",
+        "2.1.1 Keyboard"
+      ]
+    },
+    {
+      "name": "pick-option",
+      "aliases": [
+        "listbox",
+        "listbox-role",
+        "select-only-combobox",
+        "custom-select-list"
+      ],
+      "purpose": "Makes the atom a list of options a person picks one from, opened by a button, as a select the page draws itself. Options may stand in named groups, each an option-group, and words or dividers among them are not options. The list is a listbox and each option an option, the chosen one marked and drawn with a tick. The button is heard as the field, named by the same label, with the chosen words as its value. Enter, Space or a press on an option raises choose; the composition keeps the value and closes the list. Moving between options is roving-focus's, and typing a letter type-ahead's.",
+      "reads": [
+        "value",
+        "field",
+        "by",
+        "labelledby"
+      ],
+      "raises": [
+        "choose",
+        "named"
+      ],
+      "keys": [
+        "Enter",
+        "Space"
+      ],
+      "aria": [
+        "control: role",
+        "control: aria-labelledby",
+        "items: role",
+        "items: aria-selected",
+        "items: hidden",
+        "by: role",
+        "by: aria-controls",
+        "by: aria-labelledby",
+        "by: aria-describedby",
+        "by: aria-invalid",
+        "by: id"
+      ],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "1.3.1 Info and Relationships",
+        "4.1.2 Name, Role, Value"
+      ]
+    },
+    {
+      "name": "press-one",
+      "aliases": [
+        "exclusive-toggle",
+        "toggle-button-group",
+        "pressed-group"
+      ],
+      "purpose": "Makes the atom a named group of toggle buttons of which at most one is pressed, as a text editor's alignment buttons. Each stays a real button that says whether it is pressed, with its own stop for the Tab key. Pressing one tells the others they are not pressed and raises choose; pressing the pressed one again leaves none pressed, unless keep is set. Use pick-one over radios when the arrow keys should move the choice and the set is one stop for the Tab key.",
+      "reads": [
+        "label",
+        "labelledby",
+        "keep"
+      ],
+      "raises": [
+        "choose"
+      ],
+      "keys": [],
+      "aria": [
+        "control: role",
+        "control: aria-label",
+        "control: aria-labelledby"
+      ],
+      "wcag": [
+        "1.3.1 Info and Relationships",
+        "4.1.2 Name, Role, Value",
+        "2.1.1 Keyboard"
+      ]
+    },
+    {
+      "name": "reorder",
+      "aliases": [
+        "sortable",
+        "drag-and-drop",
+        "rearrange"
+      ],
+      "purpose": "Lets a person move the items of the atom into another order. Alt with an arrow key moves the item that has focus one place; a press on a move button in an item (an icon-button with move set to up or down) moves it one place; a drag moves it with the pointer. It raises reorder with where the item came from and where it goes, and the keys in the new order; the page or the composition changes the list. A move button that would move its item off an end goes inert in its place, so nothing shifts. Focus stays on the control that was used, or the other move button of the same item when that one is now at an end, and the item slides into place with the brand's motion, at once for a person who asked for less.",
+      "reads": [
+        "orientation"
+      ],
+      "raises": [
+        "reorder"
+      ],
+      "keys": [
+        "Alt+ArrowUp",
+        "Alt+ArrowDown",
+        "Alt+ArrowLeft",
+        "Alt+ArrowRight"
+      ],
+      "aria": [],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "2.5.7 Dragging Movements",
+        "2.4.3 Focus Order"
+      ]
+    },
+    {
+      "name": "roving-focus",
+      "aliases": [
+        "arrow-keys",
+        "roving-tabindex",
+        "keyboard-navigation"
+      ],
+      "purpose": "Makes the items of the atom one stop for the Tab key. The arrow keys move between them, Home and End go to the first and the last, and the ends wrap round. Left and Right turn round in a language read right to left. When the item holding the stop goes from the list, the one beside it takes it. A disabled item is not skipped: it takes focus as any other does, is read as disabled with its reason, and cannot be pressed.",
+      "reads": [
+        "current",
+        "orientation",
+        "wrap"
+      ],
+      "raises": [
+        "move"
+      ],
+      "keys": [
+        "ArrowLeft",
+        "ArrowRight",
+        "ArrowUp",
+        "ArrowDown",
+        "Home",
+        "End"
+      ],
+      "aria": [
+        "items: tabindex"
+      ],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "2.4.3 Focus Order"
+      ]
+    },
+    {
+      "name": "scroll-to-top",
+      "aliases": [
+        "back-to-top",
+        "jump-to-top",
+        "return-to-top",
+        "scroll-up"
+      ],
+      "purpose": "A press on the button goes to the top of the page, and the keyboard's place goes there too. The button is out of sight and out of the Tab order while the page is at its top, or within half a screen of it, and it keeps its room, so nothing moves as it comes and goes. Put it on one button in a bar with hug and stick bottom, last on the page. The back-to-top recipe is that button, ready made.",
+      "reads": [],
+      "raises": [],
+      "keys": [],
+      "aria": [],
+      "wcag": [
+        "2.4.3 Focus Order",
+        "2.1.1 Keyboard"
+      ]
+    },
+    {
+      "name": "select-one",
+      "aliases": [
+        "tabs",
+        "tablist",
+        "single-select"
+      ],
+      "purpose": "Makes the items of the atom a set of tabs: one is chosen, and its panel is the one shown. A press on an item raises choose; the page sets selected. It keeps the roles, the chosen mark and the ties between each tab and its panel true. When the chosen tab goes from the list, it chooses the one beside it and says so to a screen reader. A window that resets its tabs each time it opens asks the tab list with an ir-first event, and the first tab is chosen and raised as choose (0057). A lazy picture in a hidden panel waits until its panel is shown.",
+      "reads": [
+        "selected",
+        "panels",
+        "labelledby"
+      ],
+      "raises": [
+        "choose"
+      ],
+      "keys": [],
+      "aria": [
+        "element: role",
+        "element: aria-labelledby",
+        "items: role",
+        "items: aria-selected",
+        "items: aria-controls",
+        "items: id",
+        "panels: role",
+        "panels: aria-labelledby",
+        "panels: hidden",
+        "panels: tabindex"
+      ],
+      "wcag": [
+        "4.1.2 Name, Role, Value",
+        "1.3.1 Info and Relationships"
+      ]
+    },
+    {
+      "name": "shortcut",
+      "aliases": [
+        "keyboard-shortcut",
+        "hotkey",
+        "keybinding",
+        "command-k",
+        "accelerator",
+        "aria-keyshortcuts"
+      ],
+      "purpose": "Gives a button a keyboard shortcut, such as Ctrl or Command K to open a search. The keys press the button from anywhere on the page, so the shortcut does what the button does and nothing more. It always holds Mod, Control, Alt or Meta, so a key typed on its own does nothing. With Mod, Control or Meta it also works while a person types in a field, but for the keys a field uses itself (A, C, V, X, Y, Z, B, I, U, the arrows, Backspace, Delete and Enter) and a key the field has taken; with Alt alone it leaves a field be. The same keys close the dialog or drawer the button opened. Behind any other dialog or drawer it does nothing. It tells assistive tools the keys.",
+      "reads": [
+        "keys"
+      ],
+      "raises": [],
+      "keys": [],
+      "aria": [
+        "control: aria-keyshortcuts"
+      ],
+      "wcag": [
+        "2.1.4 Character Key Shortcuts",
+        "2.1.1 Keyboard",
+        "4.1.2 Name, Role, Value"
+      ]
+    },
+    {
+      "name": "skip-offscreen",
+      "aliases": [
+        "content-visibility",
+        "lazy-render",
+        "virtual-list",
+        "virtualise",
+        "off-screen"
+      ],
+      "purpose": "Skips drawing a card while it is off screen, so a long list of cards sorts and filters quickly. The card is drawn once as usual, then keeps the height it had while skipped, so the page's height does not move. Find in page, the Tab key and a screen reader still reach everything in it, and print draws every card. Put it on the cards of a long list, in a column or a grid that gives them their width. Leave it off a short list, and off a card whose contents draw outside its box, such as a badge hung over a corner, which would be cut.",
+      "reads": [],
+      "raises": [],
+      "keys": [],
+      "aria": [],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "1.3.1 Info and Relationships",
+        "2.4.7 Focus Visible"
+      ]
+    },
+    {
+      "name": "slides",
+      "aliases": [
+        "slide-rotation",
+        "auto-advance"
+      ],
+      "purpose": "Shows one item of the atom at a time, as the slides of a carousel. A press on previous or next, or a swipe across the items, raises move; the page sets current. The slide that comes in slides from that side, over the brand's --motion-steady. While playing, it moves on after the brand's --notice-time, and waits while the pointer is over the atom or the controls or focus is in them. Nothing moves unless playing is true. A person who asked for less motion gets no timed move and no slide, and the play button is hidden; previous, next and a swipe still change the slide.",
+      "reads": [
+        "current",
+        "playing",
+        "previous",
+        "next",
+        "play",
+        "controls"
+      ],
+      "raises": [
+        "move"
+      ],
+      "keys": [],
+      "aria": [
+        "element: aria-live",
+        "items: hidden",
+        "play: hidden"
+      ],
+      "wcag": [
+        "2.2.2 Pause, Stop, Hide",
+        "2.5.1 Pointer Gestures",
+        "2.5.7 Dragging Movements",
+        "4.1.3 Status Messages"
+      ]
+    },
+    {
+      "name": "swipe-dismiss",
+      "aliases": [
+        "swipe-to-close",
+        "pull-to-close",
+        "drag-to-dismiss"
+      ],
+      "purpose": "Lets a person put away a panel by pulling it back toward the edge it came in from, as a drawer or a sheet is. Once it has gone more than a third of its own size that way, it raises dismiss; letting go sooner puts it back. It follows the pointer while it is pulled. It closes nothing itself: an overlay on the stack is closed by the stack. It is only a second way, so a close button and Escape must do the same.",
+      "reads": [
+        "active",
+        "toward"
+      ],
+      "raises": [
+        "dismiss"
+      ],
+      "keys": [],
+      "aria": [],
+      "wcag": [
+        "2.5.7 Dragging Movements"
+      ]
+    },
+    {
+      "name": "timed-dismiss",
+      "aliases": [
+        "auto-dismiss",
+        "auto-hide",
+        "timeout-dismiss"
+      ],
+      "purpose": "Asks to put the atom away after the brand's --notice-time, by raising dismiss with the reason time, while active. The clock stops while the pointer is over the atom or focus is inside it, and goes on with the time that was left when both have gone, so a person reading it, or about to press something in it, is never cut off. It closes nothing itself: the page sets active back to false. The time is a time to read, not motion, so it is the same for a person who asked for less motion. It needs a way to put the atom away by hand beside it, such as a close button.",
+      "reads": [
+        "active"
+      ],
+      "raises": [
+        "dismiss"
+      ],
+      "keys": [],
+      "aria": [],
+      "wcag": [
+        "2.2.1 Timing Adjustable",
+        "2.2.4 Interruptions"
+      ]
+    },
+    {
+      "name": "trap-focus",
+      "aliases": [
+        "focus-trap",
+        "modal-focus",
+        "keep-focus-inside"
+      ],
+      "purpose": "While active, keeps the keyboard inside the atom and puts the rest of the page out of reach. On the browser's own modal window the browser does most of it; Tab and Shift+Tab then go round inside instead of leaving for the browser's own controls. Elsewhere it marks the rest of the page inert and the atom modal. It needs a way out beside it.",
+      "reads": [
+        "active"
+      ],
+      "raises": [],
+      "keys": [
+        "Tab",
+        "Shift+Tab"
+      ],
+      "aria": [
+        "control: aria-modal",
+        "outside: inert"
+      ],
+      "wcag": [
+        "2.1.2 No Keyboard Trap",
+        "2.4.3 Focus Order"
+      ]
+    },
+    {
+      "name": "type-ahead",
+      "aliases": [
+        "typeahead",
+        "first-letter-navigation",
+        "type-to-find"
+      ],
+      "purpose": "Typing a letter while on one of the atom's items moves to the next item whose words start with what has been typed. Letters typed close together add up, so typing \"ed\" finds \"Edit\"; the same letter again goes on to the next item that starts with it.",
+      "reads": [],
+      "raises": [],
+      "keys": [
+        "letters"
+      ],
+      "aria": [],
+      "wcag": [
+        "2.1.1 Keyboard"
+      ]
+    },
+    {
+      "name": "within-count",
+      "aliases": [
+        "last-page",
+        "clamp-page",
+        "page-past-end"
+      ],
+      "purpose": "Raises past with the last page when the page being shown is past it, such as an old link to page 9 of a list that now has 5, so the composition can go to the last one.",
+      "reads": [
+        "current",
+        "count",
+        "settled"
+      ],
+      "raises": [
+        "past"
+      ],
+      "keys": [],
+      "aria": [],
+      "wcag": [
+        "3.2.2 On Input"
+      ]
+    }
+  ]
+}
