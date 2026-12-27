@@ -4,7 +4,10 @@ import { EARLY_TAP } from './inregister/early-tap';
 import words from './inregister/words';
 import HomePage from './inregister/HomePage';
 
-export const metadata: Metadata = { title: words['site.title'] };
+export const metadata: Metadata = {
+  title: words['site.title'],
+  description: words['site.description'],
+};
 
 // The page is drawn again with new content at most once a minute, with no deploy.
 export const revalidate = 60;

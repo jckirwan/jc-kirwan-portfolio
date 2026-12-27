@@ -1,6 +1,7 @@
 {
   "keys": [
     "site.title",
+    "site.description",
     "card.logo",
     "modal.challenge",
     "modal.solution",
