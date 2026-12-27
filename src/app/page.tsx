@@ -1,48 +1,26 @@
-'use client';
-import React, { useContext } from 'react';
-import FlyOutPanel from './components/Resume/FlyOutPanel';
-import Profile from './components/Profile/Profile';
-import WorkSamples from './components/WorkExperience/WorkSamples';
-import Modal from './components/Modal/Modal';
-import { useSpring } from '@react-spring/web';
-import ContentContext from './contexts/content/contentContext';
-import WorkExperience from './components/WorkExperience/WorkExperience';
+import type { Metadata } from 'next';
+import { fetchAnswers } from './inregister/content';
+import { EARLY_TAP } from './inregister/early-tap';
+import words from './inregister/words';
+import HomePage from './inregister/HomePage';
 
-const Home: React.FC = () => {
-  const { showModal } = useContext(ContentContext);
+export const metadata: Metadata = { title: words['site.title'] };
 
-  const [springs, api] = useSpring(() => ({
-    from: { right: -5000 },
-  }));
+// The page is drawn again with new content at most once a minute, with no deploy.
+export const revalidate = 60;
 
-  const openPanel = () => {
-    api.start({
-      from: { right: -5000 },
-      to: { right: 0 },
-    });
-  };
+// What is on the screen at first. The resume is behind a button, so the browser asks for it once the page is up.
+const FIRST = [
+  'content.caseStudies',
+  'content.workSamples',
+  'content.sideQuests',
+] as const;
 
-  return (
-    <div
-      className={`relative z-10 overscroll-none ${showModal ? 'overflow-hidden' : ''}`}
-    >
-      <title>JC Kirwan — Senior Software Engineer</title>
-      <main className="flex flex-col lg:flex-row min-h-screen h-full items-start justify-between px-4 mx-auto max-w-screen-2xl">
-        <div className="flex flex-col w-full lg:w-1/4 p-4 lg:sticky lg:top-0">
-          <div className="print:hidden">
-            <Profile openPanel={openPanel} springs={springs} />
-          </div>
-        </div>
-        <div className="flex flex-col w-full lg:w-3/4 lg:p-4 @container">
-          <div className="print:hidden">
-            <WorkExperience />
-          </div>
-        </div>
+const Home = async () => (
+  <main>
+    <script dangerouslySetInnerHTML={{ __html: EARLY_TAP }} />
+    <HomePage answers={await fetchAnswers(FIRST)} />
+  </main>
+);
 
-        <FlyOutPanel springs={springs} api={api} />
-      </main>
-      <Modal />
-    </div>
-  );
-};
 export default Home;

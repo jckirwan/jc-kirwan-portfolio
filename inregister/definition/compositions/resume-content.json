@@ -1,0 +1,384 @@
+{
+  "name": "resume-content",
+  "level": "block",
+  "kind": "composition",
+  "purpose": "The resume under its name: contact, skills, jobs, education and references. The panel shows it on screen, and the page prints it.",
+  "props": {
+    "skills?": {
+      "technology": [
+        "string"
+      ],
+      "soft": [
+        "string"
+      ]
+    },
+    "jobs?": [
+      {
+        "id": "string",
+        "title": "string",
+        "organization": "string",
+        "start": "string",
+        "end?": "string",
+        "skills": [
+          "string"
+        ],
+        "duties?": "rich-text"
+      }
+    ],
+    "references?": [
+      {
+        "id": "string",
+        "name": "string",
+        "title": "string",
+        "organization": "string",
+        "linkedIn": "string"
+      }
+    ]
+  },
+  "composition": [
+    {
+      "stack": {
+        "gap": 3,
+        "children": [
+          {
+            "row": {
+              "narrow": "wrap",
+              "gap": 4,
+              "children": [
+                {
+                  "text": {
+                    "text": "#resume.email"
+                  }
+                },
+                {
+                  "text": {
+                    "text": "#resume.phone",
+                    "print": "only"
+                  }
+                },
+                {
+                  "outside-link": {
+                    "href": "/jc-kirwan-resume-current.pdf",
+                    "look": "button",
+                    "emphasis": "text",
+                    "icon": "download",
+                    "show": "icon-only",
+                    "opens": "new",
+                    "label": "#resume.download",
+                    "newwindowlabel": "#links.newWindow",
+                    "print": "hide",
+                    "iconsize": "large",
+                    "icontone": "data-3"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "stack": {
+              "paddingblock": 4,
+              "gap": 4,
+              "children": [
+                {
+                  "heading": {
+                    "rank": 3,
+                    "size": "lede-plus",
+                    "face": "body",
+                    "weight": "heavy",
+                    "leading": "snug-plus",
+                    "text": "#resume.skills"
+                  }
+                },
+                {
+                  "columns": {
+                    "columns": "1 md:2",
+                    "gap": "4 md:0",
+                    "children": [
+                      {
+                        "stack": {
+                          "paddinginline": 4,
+                          "gap": 0,
+                          "children": [
+                            {
+                              "text": {
+                                "size": "lede",
+                                "weight": "heavy",
+                                "leading": "snug-plus",
+                                "text": "#resume.technology"
+                              }
+                            },
+                            {
+                              "list": {
+                                "kind": "inline",
+                                "separatortone": "data-3",
+                                "separator": "#resume.separator",
+                                "children": [
+                                  {
+                                    "text": {
+                                      "text": "@skill",
+                                      "each": "@props.skills.technology as skill",
+                                      "key": "@skill"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "stack": {
+                          "paddinginline": 4,
+                          "gap": 0,
+                          "children": [
+                            {
+                              "text": {
+                                "size": "lede",
+                                "weight": "heavy",
+                                "leading": "snug-plus",
+                                "text": "#resume.softSkills"
+                              }
+                            },
+                            {
+                              "list": {
+                                "kind": "inline",
+                                "separatortone": "data-3",
+                                "separator": "#resume.separator",
+                                "children": [
+                                  {
+                                    "text": {
+                                      "text": "@skill",
+                                      "each": "@props.skills.soft as skill",
+                                      "key": "@skill"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "stack": {
+              "gap": 4,
+              "children": [
+                {
+                  "heading": {
+                    "rank": 3,
+                    "size": "lede-plus",
+                    "face": "body",
+                    "weight": "heavy",
+                    "leading": "snug-plus",
+                    "text": "#resume.experience"
+                  }
+                },
+                {
+                  "stack": {
+                    "gap": 2,
+                    "paddinginline": 4,
+                    "each": "@props.jobs as job",
+                    "children": [
+                      {
+                        "row": {
+                          "spread": "apart",
+                          "align": "baseline",
+                          "narrow": "wrap",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "text": {
+                                "size": "lede",
+                                "weight": "heavy",
+                                "leading": "snug-plus",
+                                "text": {
+                                  "#resume.jobHeading": {
+                                    "title": "@job.title",
+                                    "organization": "@job.organization"
+                                  }
+                                }
+                              }
+                            },
+                            {
+                              "text": {
+                                "text": {
+                                  "#resume.dates": {
+                                    "start": "@job.start",
+                                    "end": "@job.end"
+                                  }
+                                },
+                                "when": "@job.end",
+                                "otherwise": [
+                                  {
+                                    "text": {
+                                      "text": {
+                                        "#resume.datesPresent": {
+                                          "start": "@job.start"
+                                        }
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "divider": {
+                          "tone": "data-3"
+                        }
+                      },
+                      {
+                        "row": {
+                          "narrow": "wrap",
+                          "gap": 1,
+                          "children": [
+                            {
+                              "text": {
+                                "size": "small",
+                                "weight": "bold",
+                                "text": "#resume.skillsUsed"
+                              }
+                            },
+                            {
+                              "tag": {
+                                "fill": "data-2",
+                                "size": "small",
+                                "paddinginline": 2,
+                                "paddingblock": 2,
+                                "round": "none-2",
+                                "weight": "regular",
+                                "edge": "none",
+                                "label": "@skill",
+                                "each": "@job.skills as skill",
+                                "key": "@skill"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "rich-text": {
+                          "value": "@job.duties"
+                        }
+                      }
+                    ],
+                    "key": "@job.id"
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "stack": {
+              "paddingblock": 4,
+              "gap": 2,
+              "children": [
+                {
+                  "heading": {
+                    "rank": 3,
+                    "size": "lede-plus",
+                    "face": "body",
+                    "weight": "heavy",
+                    "leading": "snug-plus",
+                    "text": "#resume.education"
+                  }
+                },
+                {
+                  "stack": {
+                    "paddinginline": 4,
+                    "children": [
+                      {
+                        "list": {
+                          "kind": "bullets",
+                          "children": [
+                            {
+                              "text": {
+                                "text": "#resume.degree.ma"
+                              }
+                            },
+                            {
+                              "text": {
+                                "text": "#resume.degree.ba"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "stack": {
+              "paddingblock": 6,
+              "gap": 4,
+              "print": "hide",
+              "children": [
+                {
+                  "heading": {
+                    "rank": 3,
+                    "size": "lede-plus",
+                    "face": "body",
+                    "weight": "heavy",
+                    "leading": "snug-plus",
+                    "text": "#resume.references"
+                  }
+                },
+                {
+                  "columns": {
+                    "columns": "1 lg:2 xl:3",
+                    "gap": 2,
+                    "children": [
+                      {
+                        "card": {
+                          "react": "lift",
+                          "padding": 4,
+                          "gap": 5,
+                          "each": "@props.references as person",
+                          "children": [
+                            {
+                              "outside-link": {
+                                "href": "@person.linkedIn",
+                                "cover": true,
+                                "opens": "new",
+                                "label": "@person.name",
+                                "newwindowlabel": "#links.newWindow"
+                              }
+                            },
+                            {
+                              "text": {
+                                "text": "@person.title"
+                              }
+                            },
+                            {
+                              "text": {
+                                "size": "small-plus",
+                                "weight": "bold",
+                                "case": "upper",
+                                "text": "@person.organization"
+                              }
+                            }
+                          ],
+                          "key": "@person.id"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

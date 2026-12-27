@@ -1,0 +1,201 @@
+{
+  "content.workSamples": {
+    "purpose": "The work sample entries in the content system.",
+    "backend": {
+      "method": "GET",
+      "path": "/spaces/{space}/environments/{environment}/entries",
+      "api": "contentful"
+    },
+    "returns": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "values": {}
+          }
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "values": {}
+    },
+    "fixed": {
+      "space": {
+        "$setting": "contentful.space"
+      },
+      "environment": {
+        "$setting": "contentful.environment"
+      },
+      "content_type": "workSample"
+    }
+  },
+  "content.caseStudies": {
+    "purpose": "The case study entries in the content system.",
+    "backend": {
+      "method": "GET",
+      "path": "/spaces/{space}/environments/{environment}/entries",
+      "api": "contentful"
+    },
+    "returns": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "values": {}
+          }
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "values": {}
+    },
+    "fixed": {
+      "space": {
+        "$setting": "contentful.space"
+      },
+      "environment": {
+        "$setting": "contentful.environment"
+      },
+      "content_type": "caseStudy"
+    }
+  },
+  "content.sideQuests": {
+    "purpose": "The side quest entries in the content system, in their own order.",
+    "backend": {
+      "method": "GET",
+      "path": "/spaces/{space}/environments/{environment}/entries",
+      "api": "contentful"
+    },
+    "returns": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "values": {}
+          }
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "values": {}
+    },
+    "fixed": {
+      "space": {
+        "$setting": "contentful.space"
+      },
+      "environment": {
+        "$setting": "contentful.environment"
+      },
+      "content_type": "sideQuest",
+      "order": "fields.order"
+    }
+  },
+  "content.skills": {
+    "purpose": "The skill lists in the content system.",
+    "backend": {
+      "method": "GET",
+      "path": "/spaces/{space}/environments/{environment}/entries",
+      "api": "contentful"
+    },
+    "returns": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "values": {}
+          }
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "values": {}
+    },
+    "fixed": {
+      "space": {
+        "$setting": "contentful.space"
+      },
+      "environment": {
+        "$setting": "contentful.environment"
+      },
+      "content_type": "skills"
+    }
+  },
+  "content.workExperience": {
+    "purpose": "The jobs in the content system.",
+    "backend": {
+      "method": "GET",
+      "path": "/spaces/{space}/environments/{environment}/entries",
+      "api": "contentful"
+    },
+    "returns": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "values": {}
+          }
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "values": {}
+    },
+    "fixed": {
+      "space": {
+        "$setting": "contentful.space"
+      },
+      "environment": {
+        "$setting": "contentful.environment"
+      },
+      "content_type": "workExperience"
+    }
+  },
+  "content.references": {
+    "purpose": "The references in the content system.",
+    "backend": {
+      "method": "GET",
+      "path": "/spaces/{space}/environments/{environment}/entries",
+      "api": "contentful"
+    },
+    "returns": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "values": {}
+          }
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "values": {}
+    },
+    "fixed": {
+      "space": {
+        "$setting": "contentful.space"
+      },
+      "environment": {
+        "$setting": "contentful.environment"
+      },
+      "content_type": "reference"
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{ "name": "jetbrains-mono", "kind": "font", "family": "JetBrains Mono", "fallback": "mono", "licence": "SIL Open Font Licence 1.1", "loaded": "site", "variable": "--face-mono" }

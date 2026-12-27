@@ -1,0 +1,370 @@
+{
+  "name": "home-page",
+  "level": "page",
+  "kind": "composition",
+  "route": "/",
+  "frame": "plain",
+  "purpose": "The whole portfolio: who this is, the case studies, work samples and side quests, and the resume.",
+  "data": {
+    "caseStudies": {
+      "call": "content.caseStudies",
+      "map": "content.caseStudyCards"
+    },
+    "workSamples": {
+      "call": "content.workSamples",
+      "map": "content.workSampleCards"
+    },
+    "sideQuests": {
+      "call": "content.sideQuests",
+      "map": "content.sideQuestCards"
+    },
+    "skills": {
+      "call": "content.skills",
+      "map": "content.skillLists"
+    },
+    "jobs": {
+      "call": "content.workExperience",
+      "map": "content.jobList"
+    },
+    "references": {
+      "call": "content.references",
+      "map": "content.referenceList"
+    }
+  },
+  "composition": [
+    {
+      "columns": {
+        "proportions": "1:3",
+        "split": "lg",
+        "stick": "first",
+        "frame": "wider",
+        "gap": 0,
+        "paddinginline": 4,
+        "print": "hide",
+        "children": [
+          {
+            "stack": {
+              "padding": 4,
+              "gap": 0,
+              "children": [
+                {
+                  "stack": {
+                    "paddingblock": 6,
+                    "gap": 4,
+                    "align": "center",
+                    "enter": "rise",
+                    "children": [
+                      {
+                        "stack": {
+                          "gap": 2,
+                          "align": "center",
+                          "children": [
+                            {
+                              "text": {
+                                "size": "small",
+                                "face": "code",
+                                "tone": "action",
+                                "tracking": "wider",
+                                "case": "upper",
+                                "leading": "snug",
+                                "align": "center",
+                                "text": "#profile.role"
+                              }
+                            },
+                            {
+                              "heading": {
+                                "rank": 1,
+                                "size": "display",
+                                "leading": "tight",
+                                "tracking": "tight",
+                                "align": "center",
+                                "text": "#profile.name"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "divider": {
+                          "line": "gradient",
+                          "length": 8
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "row": {
+                    "spread": "center",
+                    "narrow": "wrap",
+                    "enter": "rise",
+                    "children": [
+                      {
+                        "image": {
+                          "name": "headshot",
+                          "width": "headshot",
+                          "round": "round",
+                          "ring": "thin",
+                          "glow": "soft"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "stack": {
+                    "paddingblock": 6,
+                    "enter": "rise",
+                    "children": [
+                      {
+                        "text": {
+                          "leading": "loose",
+                          "tone": "secondary",
+                          "measure": "none",
+                          "text": "#profile.bio"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "row": {
+                    "spread": "center",
+                    "narrow": "wrap",
+                    "gap": 3,
+                    "children": [
+                      {
+                        "outside-link": {
+                          "href": "https://www.linkedin.com/in/jc-kirwan-825a0835/",
+                          "look": "button",
+                          "emphasis": "secondary",
+                          "icon": "feather:linkedin",
+                          "opens": "new",
+                          "label": "#links.linkedin",
+                          "newwindowlabel": "#links.newWindow",
+                          "icontone": "action"
+                        }
+                      },
+                      {
+                        "outside-link": {
+                          "href": "https://github.com/jckirwan",
+                          "look": "button",
+                          "emphasis": "secondary",
+                          "icon": "feather:github",
+                          "opens": "new",
+                          "label": "#links.github",
+                          "newwindowlabel": "#links.newWindow",
+                          "icontone": "action"
+                        }
+                      },
+                      {
+                        "button": {
+                          "emphasis": "secondary",
+                          "icon": "file-text",
+                          "label": "#links.resume",
+                          "on press": {
+                            "open": "resume"
+                          },
+                          "icontone": "action"
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "spacer": {
+                    "size": 4
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "container": {
+              "max": "full",
+              "paddinginline": "0 lg:4",
+              "paddingblock": "0 lg:4",
+              "children": [
+                {
+                  "stack": {
+                    "gap": 0,
+                    "container": true,
+                    "children": [
+                      {
+                        "busy": {
+                          "label": "#page.loading",
+                          "when": {
+                            "@status.caseStudies": "equals",
+                            "to": "pending"
+                          }
+                        }
+                      },
+                      {
+                        "stack": {
+                          "padding": 4,
+                          "gap": 6,
+                          "children": [
+                            {
+                              "section-title": {
+                                "number": "#caseStudies.number",
+                                "title": "#caseStudies.title"
+                              }
+                            },
+                            {
+                              "columns": {
+                                "columns": "1 @3xl:2",
+                                "gap": 5,
+                                "children": [
+                                  {
+                                    "project-card": {
+                                      "entry": "@item",
+                                      "each": "@data.caseStudies as item",
+                                      "key": "@item.id",
+                                      "enter": "rise",
+                                      "stagger": "regular"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "stack": {
+                          "padding": 4,
+                          "gap": 6,
+                          "children": [
+                            {
+                              "section-title": {
+                                "number": "#workSamples.number",
+                                "title": "#workSamples.title"
+                              }
+                            },
+                            {
+                              "columns": {
+                                "columns": "1 @2xl:2 @5xl:3",
+                                "gap": 5,
+                                "children": [
+                                  {
+                                    "sample-card": {
+                                      "entry": "@item",
+                                      "each": "@data.workSamples as item",
+                                      "key": "@item.id",
+                                      "enter": "rise",
+                                      "stagger": "regular"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "stack": {
+                          "padding": 4,
+                          "gap": 6,
+                          "children": [
+                            {
+                              "stack": {
+                                "gap": 4,
+                                "children": [
+                                  {
+                                    "section-title": {
+                                      "number": "#sideQuests.number",
+                                      "title": "#sideQuests.title"
+                                    }
+                                  },
+                                  {
+                                    "text": {
+                                      "size": "small-plus",
+                                      "leading": "loose",
+                                      "tone": "muted",
+                                      "measure": "none",
+                                      "text": "#sideQuests.intro"
+                                    }
+                                  }
+                                ]
+                              }
+                            },
+                            {
+                              "columns": {
+                                "columns": "1 @3xl:2",
+                                "gap": 5,
+                                "children": [
+                                  {
+                                    "project-card": {
+                                      "entry": "@item",
+                                      "each": "@data.sideQuests as item",
+                                      "key": "@item.id",
+                                      "enter": "rise",
+                                      "stagger": "regular"
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "drawer": {
+        "handle": "resume",
+        "side": "end",
+        "width": "full",
+        "surface": "inverse",
+        "motion": "spring",
+        "titlesize": "figure",
+        "titlecase": "none",
+        "titleface": "heading",
+        "padding": "4 md:panel",
+        "titletone": "accent",
+        "title": "#profile.name",
+        "closelabel": "#modal.close",
+        "body": [
+          {
+            "resume-content": {
+              "skills": "@data.skills",
+              "jobs": "@data.jobs",
+              "references": "@data.references"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "stack": {
+        "print": "only",
+        "gap": 2,
+        "children": [
+          {
+            "heading": {
+              "rank": 2,
+              "size": "figure",
+              "leading": "tight",
+              "text": "#profile.name"
+            }
+          },
+          {
+            "resume-content": {
+              "skills": "@data.skills",
+              "jobs": "@data.jobs",
+              "references": "@data.references"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "backdrop": true
+}

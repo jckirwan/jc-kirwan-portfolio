@@ -1,0 +1,222 @@
+{
+  "name": "sample-card",
+  "level": "block",
+  "kind": "composition",
+  "purpose": "A work sample: its logo, name and summary, and a window with what was done and its pictures.",
+  "props": {
+    "entry": {
+      "id": "string",
+      "title": "string",
+      "summary": "string",
+      "logo?": "picture",
+      "technologies": [
+        "string"
+      ],
+      "link?": "string",
+      "description?": "rich-text",
+      "primary?": "picture",
+      "secondary?": "picture"
+    }
+  },
+  "composition": [
+    {
+      "card": {
+        "react": "lift",
+        "padding": 4,
+        "gap": 5,
+        "children": [
+          {
+            "row": {
+              "spread": "end",
+              "narrow": "wrap",
+              "children": [
+                {
+                  "image": {
+                    "width": "thumb",
+                    "fit": "contain",
+                    "padding": 2,
+                    "backing": "inverse",
+                    "round": "none-2",
+                    "picture": "@props.entry.logo",
+                    "when": "@props.entry.logo",
+                    "otherwise": [
+                      {
+                        "icon": {
+                          "name": "briefcase",
+                          "label": "#card.logo"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "stack": {
+              "paddinginline": 2,
+              "paddingblock": 1,
+              "gap": 5,
+              "push": "last-down",
+              "children": [
+                {
+                  "heading": {
+                    "rank": 3,
+                    "size": "lede md:lede-plus",
+                    "leading": "normal-plus md:snug-plus",
+                    "weight": "heavy",
+                    "text": "@props.entry.title"
+                  }
+                },
+                {
+                  "text": {
+                    "size": "small-plus",
+                    "leading": "loose",
+                    "tone": "secondary",
+                    "measure": "none",
+                    "text": "@props.entry.summary"
+                  }
+                },
+                {
+                  "button": {
+                    "emphasis": "text",
+                    "density": "compact",
+                    "size": "small",
+                    "face": "code",
+                    "case": "upper",
+                    "tracking": "wide-plus",
+                    "icon": "arrow-right",
+                    "iconplace": "end",
+                    "cardhover": "nudge",
+                    "label": "#card.viewDetails",
+                    "on press": {
+                      "open": "details"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          {
+            "dialog": {
+              "handle": "details",
+              "width": "half",
+              "height": "fit",
+              "backdropblur": "soft",
+              "titlesize": "title md:title-plus",
+              "titlecase": "upper",
+              "titleface": "heading",
+              "title": "@props.entry.title",
+              "closelabel": "#modal.close",
+              "closeemphasis": "text",
+              "padding": 7,
+              "round": "none-5",
+              "edge": "line",
+              "scrolling": "body",
+              "resettabs": true,
+              "body": [
+                {
+                  "stack": {
+                    "paddingblock": 2,
+                    "children": [
+                      {
+                        "row": {
+                          "narrow": "wrap",
+                          "children": [
+                            {
+                              "outside-link": {
+                                "href": "@props.entry.link",
+                                "look": "button",
+                                "emphasis": "danger",
+                                "icon": "arrow-right",
+                                "iconplace": "end",
+                                "label": "#modal.live",
+                                "when": "@props.entry.link",
+                                "opens": "new",
+                                "newwindowlabel": "#links.newWindow"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "rich-text": {
+                    "value": "@props.entry.description",
+                    "picturebacking": "overlay",
+                    "picturepadding": 3,
+                    "pictureround": "none-4",
+                    "pictureedge": true,
+                    "when": "@props.entry.description"
+                  }
+                },
+                {
+                  "columns": {
+                    "proportions": "3:1",
+                    "split": "md",
+                    "gap": 3,
+                    "children": [
+                      {
+                        "outside-link": {
+                          "href": "@props.entry.primary.src",
+                          "opens": "new",
+                          "newwindowlabel": "#links.newWindow",
+                          "when": "@props.entry.primary",
+                          "children": [
+                            {
+                              "image": {
+                                "picture": "@props.entry.primary",
+                                "maxheight": "regular",
+                                "fit": "cover",
+                                "place": "top"
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "outside-link": {
+                          "href": "@props.entry.secondary.src",
+                          "opens": "new",
+                          "newwindowlabel": "#links.newWindow",
+                          "when": "@props.entry.secondary",
+                          "children": [
+                            {
+                              "image": {
+                                "picture": "@props.entry.secondary",
+                                "maxheight": "regular",
+                                "fit": "cover",
+                                "place": "top"
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "stack": {
+                    "paddingblock": 4,
+                    "children": [
+                      {
+                        "tech-tags": {
+                          "names": "@props.entry.technologies"
+                        }
+                      }
+                    ]
+                  }
+                }
+              ],
+              "titleleading": "snug",
+              "close.icontone": "action",
+              "close.iconsize": "large"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

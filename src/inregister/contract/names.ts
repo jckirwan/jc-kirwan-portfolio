@@ -1,0 +1,18 @@
+// Written out by InRegisterAi from the definition. Do not edit. Change the definition and run generate again.
+
+/** Every entry in the shared list. */
+export type EntryName = "amount" | "announce" | "audio" | "avatar" | "badge" | "bar" | "brand-section" | "busy" | "button" | "card" | "checkbox" | "code-sample" | "colour-field" | "columns" | "container" | "date-field" | "date-time" | "day-grid" | "disclosure" | "divider" | "field-error" | "field-group" | "field-hint" | "field-label" | "figure" | "file-field" | "form" | "heading" | "highlight" | "icon" | "image" | "inline-code" | "key" | "layer" | "link" | "list" | "masonry" | "meter" | "number-field" | "option-group" | "option" | "outside-link" | "overlay" | "placeholder" | "progress" | "quote" | "radio" | "ratio-box" | "region" | "rich-text" | "row" | "scroll-box" | "select" | "skip-link" | "slider" | "spacer" | "stack" | "status-dot" | "suggestions" | "switch" | "table" | "tag" | "term-list" | "text-area" | "text-field" | "text" | "time-field" | "toggle-button" | "video" | "project-card" | "resume-content" | "sample-card" | "section-title" | "tech-tags" | "home-page" | "not-found-page" | "dialog" | "drawer" | "tabs";
+/** Every page. */
+export type PageName = "home-page" | "not-found-page";
+/** Every shared word. */
+export type WordKey = "notFound.title" | "site.title" | "profile.name" | "profile.role" | "profile.headshot" | "profile.bio" | "links.linkedin" | "links.github" | "links.resume" | "caseStudies.title" | "workSamples.title" | "sideQuests.title" | "sideQuests.intro" | "card.viewDetails" | "card.logo" | "modal.close" | "modal.sections" | "modal.challenge" | "modal.solution" | "modal.results" | "modal.live" | "modal.source" | "resume.skills" | "resume.technology" | "resume.softSkills" | "resume.experience" | "resume.skillsUsed" | "resume.education" | "resume.degree.ma" | "resume.degree.ba" | "resume.references" | "caseStudies.number" | "workSamples.number" | "sideQuests.number" | "resume.email" | "resume.download" | "resume.separator" | "resume.jobHeading" | "resume.dates" | "resume.datesPresent" | "links.newWindow" | "resume.phone" | "page.loading" | "format.missing" | "format.ordinal" | "constraint.required" | "constraint.min-length" | "constraint.max-length" | "constraint.digits" | "constraint.email" | "constraint.url" | "constraint.at-least" | "constraint.at-most" | "constraint.not-past" | "constraint.matches" | "constraint.open-day" | "constraint.file-type" | "constraint.file-size";
+/** Every call the contract layer offers. */
+export type CallName = "content.workSamples" | "content.caseStudies" | "content.sideQuests" | "content.skills" | "content.workExperience" | "content.references";
+/** Every registered map from an answer to the shape a block draws. */
+export type MapName = "content.caseStudyCards" | "content.sideQuestCards" | "content.workSampleCards" | "content.skillLists" | "content.jobList" | "content.referenceList";
+/** Every named action. */
+export type ActionName = never;
+/** Every named helper: the product's, and the site's own, which are steps and need no code (0084). */
+export type HelperName = "equals" | "tone-for" | "or" | "match" | "join" | "moved" | "ordered" | "picture-file" | "page-window" | "grouped" | "holds" | "toggled" | "place-of" | "grid-rows" | "holds-all" | "holds-part" | "day-refusal" | "page-range" | "page-step" | "grid-pages" | "kept" | "dropped" | "added" | "keys" | "count" | "taken" | "total" | "at" | "with-field" | "plus" | "compare" | "not" | "where" | "sorted" | "values" | "read-number";
+export type BrandId = "jc";
+export type LanguageId = "en";

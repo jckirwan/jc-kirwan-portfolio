@@ -1,0 +1,13 @@
+{
+  "name": "headshot",
+  "kind": "image",
+  "alt": "profile.headshot",
+  "licence": "Own work",
+  "variants": {
+    "default": {
+      "file": "55b68899347415d7be982ed4f9bd8662424224aa8f917c625da0f2569d844540",
+      "width": 512,
+      "height": 512
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "scales": {
+    "radius": {
+      "steps": [
+        "none-2",
+        "none-4",
+        "none-5"
+      ]
+    },
+    "space": {
+      "steps": [
+        "panel"
+      ],
+      "after": {
+        "panel": 7
+      }
+    },
+    "size": {
+      "steps": [
+        "small-plus",
+        "lede-plus",
+        "title-plus"
+      ],
+      "after": {
+        "small-plus": "small",
+        "lede-plus": "lede",
+        "title-plus": "title"
+      }
+    },
+    "leading": {
+      "steps": [
+        "snug-plus",
+        "normal-plus"
+      ],
+      "after": {
+        "snug-plus": "snug",
+        "normal-plus": "normal"
+      }
+    },
+    "tracking": {
+      "steps": [
+        "wide-plus"
+      ],
+      "after": {
+        "wide-plus": "wide"
+      }
+    },
+    "media": {
+      "steps": [
+        "logo",
+        "headshot"
+      ]
+    },
+    "ratio": {
+      "steps": [
+        "logo"
+      ]
+    }
+  }
+}
