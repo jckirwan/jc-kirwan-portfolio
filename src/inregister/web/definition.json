@@ -21946,9 +21946,9 @@
         "alt": "profile.headshot",
         "variants": {
           "default": {
-            "url": "/assets/files/b9965d5aa4270a0e16a16ec8b109dcdabe70fd18a70d99864d7a588580e0db76.jpg",
-            "width": 800,
-            "height": 800
+            "url": "/assets/files/55b68899347415d7be982ed4f9bd8662424224aa8f917c625da0f2569d844540.webp",
+            "width": 512,
+            "height": 512
           }
         }
       }
@@ -24111,7 +24111,7 @@
   "index": {
     "pieces": {
       "app": "5bd4053e229c6c81",
-      "assets": "d8a09755cd4aa1fa",
+      "assets": "7849a3a44a923505",
       "atoms": "0022cb8859739747",
       "block:dialog": "655890e58dbd4e3b",
       "block:drawer": "012dfed4784441ea",

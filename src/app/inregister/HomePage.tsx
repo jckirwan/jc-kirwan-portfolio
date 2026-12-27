@@ -1,85 +1,39 @@
 'use client';
-// The host of `home-page` in inregister/definition: it hands InRegisterAi the way to load the content, and lets it
-// draw the page. With NEXT_PUBLIC_INREGISTER_URL set, the page also follows that registry, so an accepted change to
-// the brand or the page reaches it with no build.
-import { useEffect, useRef } from 'react';
-import definition from '../../inregister/web/definition.json';
-import { createClient } from '../../inregister/contract/client';
+// The host of `home-page` in inregister/definition. The server draws the page with its content, and the browser takes
+// that drawing over with the same answers, so nothing is asked for or drawn twice.
+import { useEffect, useRef, useState } from 'react';
+import type { Answers } from './content';
 
-const PAGE = 'home-page';
-const REGISTRY = process.env.NEXT_PUBLIC_INREGISTER_URL;
+// Each side loads only its own half. Next.js drops the other when it builds, and the browser's half comes with the
+// page's first scripts, so a card answers a tap as early as it can.
+const server =
+  typeof window === 'undefined'
+    ? (require('./drawn') as typeof import('./drawn'))
+    : undefined;
+const browser =
+  typeof window === 'undefined'
+    ? undefined
+    : (require('./live') as typeof import('./live'));
 
-type PageElement = HTMLElement & { contract: unknown; definition: unknown };
-
-const draw = async (host: HTMLElement, live: () => boolean) => {
-  const [ir, { mappers }] = await Promise.all([
-    import('@inregister/release/core'),
-    import('./maps'),
-    import('../../inregister/web/blocks.js'),
-  ]);
-  if (!live()) return () => {};
-  ir.useDefinition(definition as never);
-  ir.definePage();
-
-  const layer = ir.createContractLayer({
-    ...(definition.contract as object),
-    // A read-only delivery token, meant to be public: the browser sends it.
-    client: createClient({
-      baseUrl: '',
-      settings: {
-        'contentful.url': 'https://cdn.contentful.com',
-        'contentful.space': process.env.NEXT_PUBLIC_CONTENTFUL_SPACE_ID,
-        'contentful.environment':
-          process.env.NEXT_PUBLIC_CONTENTFUL_ENVIRONMENT_ID,
-      },
-      secrets: {
-        'contentful.token': process.env.NEXT_PUBLIC_CONTENTFUL_ACCESS_TOKEN,
-      },
-    }),
-    mappers,
-    plan: definition.plan,
-  } as never);
-
-  const page = document.createElement('ir-page') as PageElement;
-  page.setAttribute('page', PAGE);
-  page.contract = layer;
-  // Takes the place of the server's drawing. Each call's answer then fills only the parts that read it.
-  host.replaceChildren(page);
-
-  if (!REGISTRY) return () => page.remove();
-
-  const brands = document.head.appendChild(document.createElement('style'));
-  const stop = ir.followDefinition(REGISTRY, {
-    built: definition as never,
-    onApp: ({ contract, plan }: any) => layer.setContract(contract, plan),
-    onDefinition: (next: unknown) => {
-      page.definition = next;
-    },
-    onState: ({ key, value }: any) => {
-      if (key === 'brands') brands.textContent = value;
-    },
-  } as never);
-  return () => {
-    stop();
-    brands.remove();
-    page.remove();
-  };
-};
-
-const HomePage = ({ html }: { html: string }) => {
+const HomePage = ({ answers }: { answers: Answers }) => {
   const host = useRef<HTMLDivElement>(null);
+  // The browser keeps the HTML the server wrote, so the drawing is sent once and not twice.
+  const [html] = useState(() => server?.drawnHome(answers) ?? '');
 
-  useEffect(() => {
-    let live = true;
-    const drawn = draw(host.current!, () => live);
-    drawn.catch((error) => console.error(error));
-    return () => {
-      live = false;
-      drawn.then((stop) => stop()).catch(() => {});
-    };
-  }, []);
+  useEffect(
+    () => browser?.takeOver(host.current!, answers),
+    // Taken over once: new answers come with a new page.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
 
-  return <div ref={host} dangerouslySetInnerHTML={{ __html: html }} />;
+  return (
+    <div
+      ref={host}
+      suppressHydrationWarning
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
 };
 
 export default HomePage;
