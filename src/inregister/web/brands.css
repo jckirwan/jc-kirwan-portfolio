@@ -260,7 +260,7 @@
   --page-grain-size: 160px;
   --selection-surface: var(--palette-crimson-fill);
   --selection-text: #ffffff;
-  --dialog-fade: 32px;
+  --dialog-fade: 0px;
   --inverse-panel: #e5e7eb;
   --inverse-accent: #155e75;
   --inverse-raised: #e5e7eb;
@@ -2290,5 +2290,5 @@ a[href]:not([href^="#"])::after{content:" (" attr(href) ")";overflow-wrap:anywhe
 
 /* Its mark (0051). */
 :where(:root, :host) {
-  --ir-brands: "jc-kirwan 8fab9bd29c64";
+  --ir-brands: "jc-kirwan 3e5c168b84e8";
 }
