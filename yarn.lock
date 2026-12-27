@@ -188,10 +188,10 @@
   resolved "https://registry.yarnpkg.com/@img/sharp-win32-x64/-/sharp-win32-x64-0.33.5.tgz#56f00962ff0c4e0eb93d34a047d29fa995e3e342"
   integrity sha512-MpY/o8/8kj+EcnxwvrP4aTJSWw/aZ7JIGR4aBeZkZw5B7/Jn+tY9/VNwtcoGmdT7GfggGIU4kygOMSbYnOrAbg==
 
-"@inregister/release@npm:@inregisterai/release@0.18.0":
-  version "0.18.0"
-  resolved "https://registry.yarnpkg.com/@inregisterai/release/-/release-0.18.0.tgz#2d2725851b0a94a3468492b98cf3da19495415ba"
-  integrity sha512-iz+JZLdj7kNYbwHMhetwOtjC34BYS8n7UJqfPOIthpi7Te9d1JPJvmcDyaBLy4z8h6F8bW4c7iGWoopMac0V0A==
+"@inregister/release@npm:@inregisterai/release@0.19.0":
+  version "0.19.0"
+  resolved "https://registry.yarnpkg.com/@inregisterai/release/-/release-0.19.0.tgz#3f3d0dab87b662e5a0ff1d0290993f903acc0e0d"
+  integrity sha512-zEG2igw8iY6IGeFW6VI+88KWO8rxM+3JmzKXT+Jchdq99AvWHQCiOD+6AT9upQlXwMx7uR/AtYa3rPb8BENhxw==
 
 "@inregisterai/scan@0.5.0":
   version "0.5.0"
