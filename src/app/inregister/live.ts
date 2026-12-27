@@ -36,8 +36,13 @@ export const takeOver = (host: HTMLElement, answers: Answers) => {
   customElements.upgrade(page);
   page.contract = layer;
   host.replaceChildren(page);
-  // The page draws at the end of this turn, so its buttons work from the next one.
-  setTimeout(pressEarlyTap);
+  // The page draws at the end of this turn, so the rest waits for the next one.
+  setTimeout(() => {
+    pressEarlyTap();
+    // The server's answers may be older than Contentful's, so every visit asks again. What is shown stays until a newer
+    // answer comes, and only what changed is drawn.
+    layer.invalidate(Object.keys(answers));
+  });
 
   // The drawing stays when this stops, so it can be taken over again, as React does twice in development.
   if (!REGISTRY) return () => {};
