@@ -18,22 +18,32 @@ const ready = (html: string) => ({
   head: firstStyles({ html, sheets: SHEETS }).tags + earlyPress(),
 });
 
+// The page's own element is the live one from the start. The browser wakes it where it is, so nothing on it moves, and what
+// is already on the screen is not drawn or counted a second time.
+const awake = (page: string, html: string) =>
+  html
+    .replace(/^<div /, `<ir-page page="${page}" `)
+    .replace(/<\/div>$/, '</ir-page>');
+
 export const drawnHome = (answers: Answers) =>
   ready(
-    renderPageToHtml({
-      definition: definition as never,
-      page: 'home-page',
-      data: Object.fromEntries(
-        Object.entries(definition.entries['home-page'].data)
-          .filter(([, { call }]) => call in answers)
-          .map(([name, { call, map }]) => [
-            name,
-            mappers[map as keyof typeof mappers](
-              answers[call as keyof Answers],
-            ),
-          ]),
-      ),
-    }),
+    awake(
+      'home-page',
+      renderPageToHtml({
+        definition: definition as never,
+        page: 'home-page',
+        data: Object.fromEntries(
+          Object.entries(definition.entries['home-page'].data)
+            .filter(([, { call }]) => call in answers)
+            .map(([name, { call, map }]) => [
+              name,
+              mappers[map as keyof typeof mappers](
+                answers[call as keyof Answers],
+              ),
+            ]),
+        ),
+      }),
+    ),
   );
 
 export const drawnNotFound = () =>
