@@ -3,6 +3,7 @@
 // that drawing over with the same answers, so nothing is asked for or drawn twice.
 import { useEffect, useRef, useState } from 'react';
 import type { Answers } from './content';
+import ServerPage from './ServerPage';
 
 // Each side loads only its own half. Next.js drops the other when it builds, and the browser's half comes with the
 // page's first scripts, so a card answers a tap as early as it can.
@@ -18,7 +19,7 @@ const browser =
 const HomePage = ({ answers }: { answers: Answers }) => {
   const host = useRef<HTMLDivElement>(null);
   // The browser keeps the HTML the server wrote, so the drawing is sent once and not twice.
-  const [html] = useState(() => server?.drawnHome(answers) ?? '');
+  const [drawn] = useState(() => server?.drawnHome(answers));
 
   useEffect(
     () => browser?.takeOver(host.current!, answers),
@@ -27,13 +28,7 @@ const HomePage = ({ answers }: { answers: Answers }) => {
     [],
   );
 
-  return (
-    <div
-      ref={host}
-      suppressHydrationWarning
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
-  );
+  return <ServerPage drawn={drawn} host={host} />;
 };
 
 export default HomePage;

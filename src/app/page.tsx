@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { fetchAnswers } from './inregister/content';
-import { EARLY_TAP } from './inregister/early-tap';
 import words from './inregister/words';
 import HomePage from './inregister/HomePage';
 
@@ -21,7 +20,6 @@ const FIRST = [
 
 const Home = async () => (
   <main>
-    <script dangerouslySetInnerHTML={{ __html: EARLY_TAP }} />
     <HomePage answers={await fetchAnswers(FIRST)} />
   </main>
 );

@@ -1,6 +1,3 @@
-import '@inregister/release/ir-atoms.css';
-import '../inregister/web/brands.css';
-import './globals.css';
 import { Fraunces, Instrument_Sans, JetBrains_Mono } from 'next/font/google';
 
 import { ReactNode } from 'react';
@@ -11,7 +8,13 @@ const display = Fraunces({
   axes: ['opsz'],
 });
 const body = Instrument_Sans({ subsets: ['latin'], variable: '--face-body' });
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--face-mono' });
+// Its letters are as wide as Courier New's, so nothing moves when it arrives. The stand-in Next.js makes from Arial is wider.
+const mono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--face-mono',
+  adjustFontFallback: false,
+  fallback: ['Courier New', 'monospace'],
+});
 
 interface RootLayoutProps {
   children: ReactNode;

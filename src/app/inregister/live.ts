@@ -3,7 +3,6 @@ import * as ir from '@inregister/release/core';
 import '../../inregister/web/blocks.js';
 import definition from '../../inregister/web/definition.json';
 import { contentClient, type Answers } from './content';
-import { pressEarlyTap } from './early-tap';
 import { createMappers } from './maps';
 
 const PAGE = 'home-page';
@@ -11,8 +10,20 @@ const REGISTRY = process.env.NEXT_PUBLIC_INREGISTER_URL;
 
 type PageElement = HTMLElement & { contract: unknown; definition: unknown };
 
-/** Takes over the drawing inside `host`, and gives back how to stop. */
+/** Takes over the drawing inside `host` once the whole stylesheets are there, and gives back how to stop. */
 export const takeOver = (host: HTMLElement, answers: Answers) => {
+  let stop: (() => void) | undefined;
+  let stopped = false;
+  ir.stylesReady().then(() => {
+    if (!stopped) stop = start(host, answers);
+  });
+  return () => {
+    stopped = true;
+    stop?.();
+  };
+};
+
+const start = (host: HTMLElement, answers: Answers) => {
   ir.useDefinition(definition as never);
 
   const layer = ir.createContractLayer({
@@ -28,17 +39,15 @@ export const takeOver = (host: HTMLElement, answers: Answers) => {
   // The server's drawing becomes the live page: what it drew moves into the element that keeps it up to date.
   const drawn = host.firstElementChild!;
   const page = document.createElement('ir-page') as PageElement;
-  for (const { name, value } of drawn.attributes)
-    page.setAttribute(name, value);
   page.setAttribute('page', PAGE);
-  page.append(...drawn.childNodes);
   ir.definePage();
-  customElements.upgrade(page);
+  drawn.after(page);
+  // A card opened before now stays open.
+  ir.moveDrawnPage(drawn, page);
   page.contract = layer;
-  host.replaceChildren(page);
+  drawn.remove();
   // The page draws at the end of this turn, so the rest waits for the next one.
   setTimeout(() => {
-    pressEarlyTap();
     // The server's answers may be older than Contentful's, so every visit asks again. What is shown stays until a newer
     // answer comes, and only what changed is drawn.
     layer.invalidate(Object.keys(answers));
@@ -47,7 +56,9 @@ export const takeOver = (host: HTMLElement, answers: Answers) => {
   // The drawing stays when this stops, so it can be taken over again, as React does twice in development.
   if (!REGISTRY) return () => {};
 
-  const brands = document.head.appendChild(document.createElement('style'));
+  // After the whole stylesheets, which stand beside the drawing, so a live change wins over what was built.
+  const brands = document.createElement('style');
+  host.previousElementSibling!.append(brands);
   const stop = ir.followDefinition(REGISTRY, {
     built: definition as never,
     onApp: ({ contract, plan }: any) => layer.setContract(contract, plan),
