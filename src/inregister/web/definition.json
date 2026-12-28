@@ -11425,6 +11425,7 @@
     "en": {
       "notFound.title": "404 – Page not found",
       "site.title": "JC Kirwan — Senior Software Engineer",
+      "site.description": "JC Kirwan is a senior software engineer with 12+ years building web software, design systems and React platforms. See case studies, work samples and a resume.",
       "profile.name": "JC Kirwan",
       "profile.role": "Senior Software Engineer",
       "profile.headshot": "jc headshot",
@@ -14483,7 +14484,7 @@
       "library": "25aecd5a9976dbe7",
       "page:home-page": "7c6f90c0f7837db0",
       "page:not-found-page": "1de202c8ddd218f4",
-      "words:en": "a43caf94ac675a3d"
+      "words:en": "7ac91620d5d764aa"
     }
   }
 }

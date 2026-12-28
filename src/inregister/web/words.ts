@@ -1,7 +1,7 @@
 /* Written out by InRegisterAi from the definition. Do not edit. Change the definition and run generate again. */
 
 /** Every key of the shared words. */
-export type WordKey = "card.logo" | "card.viewDetails" | "caseStudies.number" | "caseStudies.title" | "constraint.at-least" | "constraint.at-most" | "constraint.digits" | "constraint.email" | "constraint.file-size" | "constraint.file-type" | "constraint.matches" | "constraint.max-length" | "constraint.min-length" | "constraint.not-past" | "constraint.open-day" | "constraint.required" | "constraint.url" | "format.missing" | "format.ordinal" | "links.github" | "links.linkedin" | "links.newWindow" | "links.resume" | "modal.challenge" | "modal.close" | "modal.live" | "modal.results" | "modal.sections" | "modal.solution" | "modal.source" | "notFound.title" | "page.loading" | "profile.bio" | "profile.headshot" | "profile.name" | "profile.role" | "resume.dates" | "resume.datesPresent" | "resume.degree.ba" | "resume.degree.ma" | "resume.download" | "resume.education" | "resume.email" | "resume.experience" | "resume.jobHeading" | "resume.phone" | "resume.references" | "resume.separator" | "resume.skills" | "resume.skillsUsed" | "resume.softSkills" | "resume.technology" | "sideQuests.intro" | "sideQuests.number" | "sideQuests.title" | "site.title" | "workSamples.number" | "workSamples.title";
+export type WordKey = "card.logo" | "card.viewDetails" | "caseStudies.number" | "caseStudies.title" | "constraint.at-least" | "constraint.at-most" | "constraint.digits" | "constraint.email" | "constraint.file-size" | "constraint.file-type" | "constraint.matches" | "constraint.max-length" | "constraint.min-length" | "constraint.not-past" | "constraint.open-day" | "constraint.required" | "constraint.url" | "format.missing" | "format.ordinal" | "links.github" | "links.linkedin" | "links.newWindow" | "links.resume" | "modal.challenge" | "modal.close" | "modal.live" | "modal.results" | "modal.sections" | "modal.solution" | "modal.source" | "notFound.title" | "page.loading" | "profile.bio" | "profile.headshot" | "profile.name" | "profile.role" | "resume.dates" | "resume.datesPresent" | "resume.degree.ba" | "resume.degree.ma" | "resume.download" | "resume.education" | "resume.email" | "resume.experience" | "resume.jobHeading" | "resume.phone" | "resume.references" | "resume.separator" | "resume.skills" | "resume.skillsUsed" | "resume.softSkills" | "resume.technology" | "sideQuests.intro" | "sideQuests.number" | "sideQuests.title" | "site.description" | "site.title" | "workSamples.number" | "workSamples.title";
 /** Every language the definition has. */
 export type Language = "en";
 
@@ -11,6 +11,7 @@ const WORDS: Readonly<Record<Language, Readonly<Record<string, string | Forms>>>
   "en": {
     "notFound.title": "404 – Page not found",
     "site.title": "JC Kirwan — Senior Software Engineer",
+    "site.description": "JC Kirwan is a senior software engineer with 12+ years building web software, design systems and React platforms. See case studies, work samples and a resume.",
     "profile.name": "JC Kirwan",
     "profile.role": "Senior Software Engineer",
     "profile.headshot": "jc headshot",
