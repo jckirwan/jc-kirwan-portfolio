@@ -304,7 +304,7 @@
   --tip-arrow-size: 0px;
   --icon-size: 16px;
   --row-height: 2.25rem;
-  --tab-height: var(--row-height);
+  --tab-height: 44px;
   --tab-weight: 500;
   --tab-weight-selected: 600;
   --tip-radius: var(--radius-control);
@@ -2290,5 +2290,5 @@ a[href]:not([href^="#"])::after{content:" (" attr(href) ")";overflow-wrap:anywhe
 
 /* Its mark (0051). */
 :where(:root, :host) {
-  --ir-brands: "jc-kirwan c47ed0877239";
+  --ir-brands: "jc-kirwan ddee64674f92";
 }
