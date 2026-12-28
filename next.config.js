@@ -9,6 +9,18 @@ const nextConfig = {
   },
   // What is left for Next.js to link is the fonts' few rules. In the page itself, they hold up no paint.
   experimental: { inlineCss: true },
+  // A file under /assets/files is named by its content, so a browser may keep it for good.
+  headers: async () => [
+    {
+      source: '/assets/files/:file*',
+      headers: [
+        {
+          key: 'cache-control',
+          value: 'public, max-age=31536000, immutable',
+        },
+      ],
+    },
+  ],
   images: {
     remotePatterns: [
       {
