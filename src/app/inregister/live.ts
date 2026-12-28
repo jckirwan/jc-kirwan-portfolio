@@ -5,7 +5,6 @@ import definition from '../../inregister/web/definition.json';
 import { contentClient, type Answers } from './content';
 import { createMappers } from './maps';
 
-const PAGE = 'home-page';
 const REGISTRY = process.env.NEXT_PUBLIC_INREGISTER_URL;
 
 type PageElement = HTMLElement & { contract: unknown; definition: unknown };
@@ -36,16 +35,11 @@ const start = (host: HTMLElement, answers: Answers) => {
   for (const [call, answer] of Object.entries(answers))
     layer.prime(call, undefined, answer);
 
-  // The server's drawing becomes the live page: what it drew moves into the element that keeps it up to date.
-  const drawn = host.firstElementChild!;
-  const page = document.createElement('ir-page') as PageElement;
-  page.setAttribute('page', PAGE);
+  // The server wrote the page inside the element that keeps it up to date, which wakes here. A card opened before now stays
+  // open.
+  const page = host.querySelector('ir-page') as PageElement;
   ir.definePage();
-  drawn.after(page);
-  // A card opened before now stays open.
-  ir.moveDrawnPage(drawn, page);
   page.contract = layer;
-  drawn.remove();
   // The page draws at the end of this turn, so the rest waits for the next one.
   setTimeout(() => {
     // The server's answers may be older than Contentful's, so every visit asks again. What is shown stays until a newer
