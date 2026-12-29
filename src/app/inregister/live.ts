@@ -40,11 +40,21 @@ const start = (host: HTMLElement, answers: Answers) => {
   const page = host.querySelector('ir-page') as PageElement;
   ir.definePage();
   page.contract = layer;
-  // The page draws at the end of this turn, so the rest waits for the next one.
+  // The page wakes over a few short turns and then draws, with `data-ir-drawing` on it until it has. The rest waits for that.
+  // The server's answers may be older than Contentful's, so every visit asks again. What is shown stays until a newer answer
+  // comes, and only what changed is drawn.
+  const askAgain = () => layer.invalidate(Object.keys(answers));
   setTimeout(() => {
-    // The server's answers may be older than Contentful's, so every visit asks again. What is shown stays until a newer
-    // answer comes, and only what changed is drawn.
-    layer.invalidate(Object.keys(answers));
+    if (!page.hasAttribute('data-ir-drawing')) return askAgain();
+    const watch = new MutationObserver(() => {
+      if (page.hasAttribute('data-ir-drawing')) return;
+      watch.disconnect();
+      askAgain();
+    });
+    watch.observe(page, {
+      attributes: true,
+      attributeFilter: ['data-ir-drawing'],
+    });
   });
 
   // The drawing stays when this stops, so it can be taken over again, as React does twice in development.

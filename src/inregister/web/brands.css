@@ -262,9 +262,10 @@
   --selection-text: #ffffff;
   --dialog-fade: var(--space-4);
   --inverse-panel: #e5e7eb;
+  --inverse-text: var(--color-surface);
   --inverse-accent: #155e75;
   --inverse-raised: #e5e7eb;
-  --inverse-button-surface: var(--color-surface);
+  --inverse-button-surface: var(--inverse-text);
   --inverse-button-text: var(--inverse-panel);
   --inverse-quiet-surface: var(--button-quiet-surface);
   --inverse-quiet-text: var(--button-quiet-text);
@@ -624,7 +625,6 @@
 :is(.ir-frame-button,.ir\:ir-frame-button).ir-outline-tone.ir-tone-data-6{border-color:var(--data-6)!important;--ir-button-hover-border-color:var(--data-6);--ir-button-press-border-color:var(--data-6)}
 :is(.ir-frame-button,.ir\:ir-frame-button).ir-outline-tone.ir-tone-data-7{border-color:var(--data-7)!important;--ir-button-hover-border-color:var(--data-7);--ir-button-press-border-color:var(--data-7)}
 :is(.ir-frame-button,.ir\:ir-frame-button).ir-outline-tone.ir-tone-data-8{border-color:var(--data-8)!important;--ir-button-hover-border-color:var(--data-8);--ir-button-press-border-color:var(--data-8)}
-:where(:root,:host,[data-brand]){--ir-kept-surface:var(--color-surface)}
 :where(:root,:host,[data-brand]){--ir-page-tone-text:var(--color-text);--ir-page-tone-muted:var(--color-muted);--ir-page-tone-secondary:var(--color-secondary);--ir-page-tone-action:var(--color-action);--ir-page-tone-accent:var(--color-accent);--ir-page-tone-danger:var(--color-danger);--ir-page-tone-success:var(--color-success);--ir-page-tone-warning:var(--color-warning);--ir-page-tone-disabled:var(--color-disabled);--ir-page-tone-data-1:var(--data-1);--ir-page-tone-data-2:var(--data-2);--ir-page-tone-data-3:var(--data-3);--ir-page-tone-data-4:var(--data-4);--ir-page-tone-data-5:var(--data-5);--ir-page-tone-data-6:var(--data-6);--ir-page-tone-data-7:var(--data-7);--ir-page-tone-data-8:var(--data-8)}
 :is(.ir-frame-button,.ir\:ir-frame-button):where(.ir-emphasis-secondary,.ir-emphasis-quiet,.ir-emphasis-text).ir-tone-text,:is(.ir-frame-button,.ir\:ir-frame-button):where(.ir-emphasis-secondary,.ir-emphasis-quiet,.ir-emphasis-text) .ir-tone-text{color:var(--ir-page-tone-text)!important}
 :is(.ir-frame-button,.ir\:ir-frame-button):where(.ir-emphasis-secondary,.ir-emphasis-quiet,.ir-emphasis-text).ir-outline-tone.ir-tone-text{border-color:var(--ir-page-tone-text)!important;--ir-button-hover-border-color:var(--ir-page-tone-text);--ir-button-press-border-color:var(--ir-page-tone-text)}
@@ -2119,6 +2119,7 @@ ir-button>button.ir\:w-full:has(+[data-ir-reason]:not([popover])){width:var(--ir
   --color-text: var(--print-ink);
   --link-line-colour: currentColor;
   --inverse-panel: var(--print-ink);
+  --inverse-text: #FFFFFF;
   --inverse-accent: #FFFFFF;
   --inverse-raised: var(--print-ink);
   --inverse-line: var(--print-line);
@@ -2290,5 +2291,5 @@ a[href]:not([href^="#"])::after{content:" (" attr(href) ")";overflow-wrap:anywhe
 
 /* Its mark (0051). */
 :where(:root, :host) {
-  --ir-brands: "jc-kirwan ddee64674f92";
+  --ir-brands: "jc-kirwan 6c06108d85a4";
 }
