@@ -12970,6 +12970,10 @@
           "by": {
             "type": "string",
             "format": "field-of-value"
+          },
+          "total": {
+            "type": "string",
+            "format": "field-of-value"
           }
         },
         "required": [
@@ -13254,6 +13258,16 @@
     "total": {
       "value": {
         "type": "array"
+      },
+      "takes": {
+        "type": "object",
+        "properties": {
+          "of": {
+            "type": "string",
+            "format": "field-of-value"
+          }
+        },
+        "required": []
       },
       "returns": {
         "type": "number"
@@ -13927,7 +13941,8 @@
         "autoselect": {
           "type": "boolean"
         }
-      }
+      },
+      "items": true
     },
     "anchor-position": {
       "name": "anchor-position",
@@ -13966,6 +13981,29 @@
         },
         "samewidth": {
           "type": "boolean"
+        }
+      }
+    },
+    "copy-text": {
+      "name": "copy-text",
+      "kind": "behaviour",
+      "reads": {
+        "text": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
+    "count-left": {
+      "name": "count-left",
+      "kind": "behaviour",
+      "reads": {
+        "most": {
+          "type": "number",
+          "required": true
+        },
+        "warn": {
+          "type": "number"
         }
       }
     },
@@ -14032,6 +14070,21 @@
         }
       }
     },
+    "drop-files": {
+      "name": "drop-files",
+      "kind": "behaviour",
+      "reads": {
+        "field": {
+          "type": "handle",
+          "required": true
+        }
+      }
+    },
+    "edit-keys": {
+      "name": "edit-keys",
+      "kind": "behaviour",
+      "reads": {}
+    },
     "filter": {
       "name": "filter",
       "kind": "behaviour",
@@ -14039,7 +14092,8 @@
         "typed": {
           "type": "string"
         }
-      }
+      },
+      "items": true
     },
     "focus-restore": {
       "name": "focus-restore",
@@ -14056,6 +14110,17 @@
           "type": "handle"
         }
       }
+    },
+    "fold-overflow": {
+      "name": "fold-overflow",
+      "kind": "behaviour",
+      "reads": {
+        "more": {
+          "type": "handle",
+          "required": true
+        }
+      },
+      "items": true
     },
     "fold-when-narrow": {
       "name": "fold-when-narrow",
@@ -14086,6 +14151,30 @@
             "xl",
             "2xl"
           ]
+        }
+      }
+    },
+    "full-screen": {
+      "name": "full-screen",
+      "kind": "behaviour",
+      "reads": {
+        "part": {
+          "type": "handle",
+          "required": true
+        }
+      }
+    },
+    "gather-errors": {
+      "name": "gather-errors",
+      "kind": "behaviour",
+      "reads": {
+        "summary": {
+          "type": "handle",
+          "required": true
+        },
+        "links": {
+          "type": "parts",
+          "required": true
         }
       }
     },
@@ -14137,6 +14226,16 @@
       "kind": "behaviour",
       "reads": {}
     },
+    "hold-unsaved": {
+      "name": "hold-unsaved",
+      "kind": "behaviour",
+      "reads": {
+        "asking": {
+          "type": "handle",
+          "required": true
+        }
+      }
+    },
     "hover-tip": {
       "name": "hover-tip",
       "kind": "behaviour",
@@ -14147,6 +14246,33 @@
         },
         "trigger": {
           "type": "handle",
+          "required": true
+        }
+      }
+    },
+    "keep-apart": {
+      "name": "keep-apart",
+      "kind": "behaviour",
+      "reads": {
+        "low": {
+          "type": "handle",
+          "required": true
+        },
+        "high": {
+          "type": "handle",
+          "required": true
+        },
+        "gap": {
+          "type": "number"
+        }
+      }
+    },
+    "keep-awake": {
+      "name": "keep-awake",
+      "kind": "behaviour",
+      "reads": {
+        "active": {
+          "type": "boolean",
           "required": true
         }
       }
@@ -14201,7 +14327,13 @@
             "true"
           ]
         }
-      }
+      },
+      "items": true
+    },
+    "mark-in-view": {
+      "name": "mark-in-view",
+      "kind": "behaviour",
+      "reads": {}
     },
     "menu-role": {
       "name": "menu-role",
@@ -14214,7 +14346,8 @@
         "keepopen": {
           "type": "boolean"
         }
-      }
+      },
+      "items": true
     },
     "menubar-role": {
       "name": "menubar-role",
@@ -14226,7 +14359,23 @@
         "labelledby": {
           "type": "handle"
         }
-      }
+      },
+      "items": true
+    },
+    "move-between": {
+      "name": "move-between",
+      "kind": "behaviour",
+      "reads": {
+        "lane": {
+          "type": "string",
+          "required": true
+        },
+        "lanes": {
+          "type": "parts",
+          "required": true
+        }
+      },
+      "items": true
     },
     "open-at-last": {
       "name": "open-at-last",
@@ -14259,6 +14408,35 @@
         }
       }
     },
+    "open-context": {
+      "name": "open-context",
+      "kind": "behaviour",
+      "reads": {
+        "button": {
+          "type": "handle",
+          "required": true,
+          "press": true
+        }
+      }
+    },
+    "pan-zoom": {
+      "name": "pan-zoom",
+      "kind": "behaviour",
+      "reads": {
+        "zoom": {
+          "type": "number",
+          "required": true
+        },
+        "most": {
+          "type": "number"
+        },
+        "label": {
+          "type": "string",
+          "required": true
+        }
+      },
+      "items": true
+    },
     "pick-one": {
       "name": "pick-one",
       "kind": "behaviour",
@@ -14290,7 +14468,8 @@
           "type": "handle",
           "required": true
         }
-      }
+      },
+      "items": true
     },
     "press-one": {
       "name": "press-one",
@@ -14305,7 +14484,14 @@
         "keep": {
           "type": "boolean"
         }
-      }
+      },
+      "items": true
+    },
+    "remove-item": {
+      "name": "remove-item",
+      "kind": "behaviour",
+      "reads": {},
+      "items": true
     },
     "reorder": {
       "name": "reorder",
@@ -14317,6 +14503,33 @@
             "vertical",
             "horizontal"
           ]
+        }
+      },
+      "items": true
+    },
+    "resize-parts": {
+      "name": "resize-parts",
+      "kind": "behaviour",
+      "reads": {
+        "part": {
+          "type": "handle",
+          "required": true
+        },
+        "size": {
+          "type": "number",
+          "required": true
+        },
+        "least": {
+          "type": "number"
+        },
+        "most": {
+          "type": "number"
+        },
+        "step": {
+          "type": "number"
+        },
+        "controls": {
+          "type": "handle"
         }
       }
     },
@@ -14338,7 +14551,8 @@
         "wrap": {
           "type": "boolean"
         }
-      }
+      },
+      "items": true
     },
     "scroll-to-top": {
       "name": "scroll-to-top",
@@ -14360,6 +14574,19 @@
         "labelledby": {
           "type": "handle"
         }
+      },
+      "items": true
+    },
+    "share-link": {
+      "name": "share-link",
+      "kind": "behaviour",
+      "reads": {
+        "to": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
       }
     },
     "shortcut": {
@@ -14371,6 +14598,18 @@
           "required": true
         }
       }
+    },
+    "show-added": {
+      "name": "show-added",
+      "kind": "behaviour",
+      "reads": {
+        "more": {
+          "type": "handle",
+          "required": true,
+          "press": true
+        }
+      },
+      "items": true
     },
     "skip-offscreen": {
       "name": "skip-offscreen",
@@ -14406,7 +14645,8 @@
         "controls": {
           "type": "handle"
         }
-      }
+      },
+      "items": true
     },
     "swipe-dismiss": {
       "name": "swipe-dismiss",
@@ -14424,6 +14664,44 @@
             "bottom",
             "top"
           ]
+        }
+      }
+    },
+    "tag-entry": {
+      "name": "tag-entry",
+      "kind": "behaviour",
+      "reads": {
+        "before": {
+          "type": "handle"
+        }
+      }
+    },
+    "tick-range": {
+      "name": "tick-range",
+      "kind": "behaviour",
+      "reads": {
+        "active": {
+          "type": "boolean"
+        }
+      }
+    },
+    "time-left": {
+      "name": "time-left",
+      "kind": "behaviour",
+      "reads": {
+        "active": {
+          "type": "boolean",
+          "required": true
+        },
+        "seconds": {
+          "type": "number",
+          "required": true
+        },
+        "warn": {
+          "type": "number"
+        },
+        "round": {
+          "type": "number"
         }
       }
     },
@@ -14447,10 +14725,21 @@
         }
       }
     },
+    "tree-keys": {
+      "name": "tree-keys",
+      "kind": "behaviour",
+      "reads": {
+        "by": {
+          "type": "handle",
+          "required": true
+        }
+      }
+    },
     "type-ahead": {
       "name": "type-ahead",
       "kind": "behaviour",
-      "reads": {}
+      "reads": {},
+      "items": true
     },
     "within-count": {
       "name": "within-count",
@@ -14472,7 +14761,7 @@
     "pieces": {
       "app": "5bd4053e229c6c81",
       "assets": "7849a3a44a923505",
-      "atoms": "290f1408767ea4bc",
+      "atoms": "293d25b4ce64b8a3",
       "block:dialog": "a4fadd5fd90b8bd9",
       "block:drawer": "7497dfda84c4e70d",
       "block:project-card": "8b7ec205915d76cb",
@@ -14481,7 +14770,7 @@
       "block:section-title": "765496b3061d8962",
       "block:tabs": "83a89bede638de6e",
       "block:tech-tags": "6af874376decae42",
-      "library": "25aecd5a9976dbe7",
+      "library": "a5396cb251634e67",
       "page:home-page": "7c6f90c0f7837db0",
       "page:not-found-page": "1de202c8ddd218f4",
       "words:en": "7ac91620d5d764aa"

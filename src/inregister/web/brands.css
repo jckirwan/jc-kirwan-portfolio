@@ -389,6 +389,7 @@
   --radio-size: var(--tick-size);
   --radio-dot: 34%;
   --arrow-outset: 0px;
+  --press-wash: 0%;
   --symbol-hover-wash: 12%;
   --arrow-gap: var(--space-2);
   --arrow-size: var(--icon-size);
@@ -672,7 +673,7 @@ ir-toggle-button>button.ir-wash-clear .ir-icontone-data-7{color:var(--ir-area-wo
 ir-toggle-button>button.ir-wash-clear .ir-icontone-data-8{color:var(--ir-area-words,var(--data-8))!important}
 @media (forced-colors:none){.ir-wash-action{background-image:linear-gradient(var(--wash-action-direction) in srgb,var(--wash-action),var(--wash-action-end))!important}}
 ir-row[look="tabs"]{--ir-tab-line-fill:var(--tab-underline-surface);--ir-tab-words:var(--tab-underline-text)}
-:is([style*="--pick-surface:"],.ir\:ir-chosen-card) ir-row[look="tabs"]{--ir-tab-line-fill:initial;--ir-tab-words:initial}
+:is([style*="--pick-surface:"],.ir\:ir-area,.ir\:ir-chosen-card) ir-row[look="tabs"]{--ir-tab-line-fill:initial;--ir-tab-words:initial}
 :is(ir-button,ir-toggle-button)>[data-ir-reason]:not([popover]){display:var(--ir-reason-display,block)!important}
 :is(ir-button,ir-toggle-button)>button:has(+[data-ir-reason]:not([popover])){margin-inline-end:var(--ir-reason-gap,0px)!important}
 ir-button>button.ir\:w-full:has(+[data-ir-reason]:not([popover])){width:var(--ir-reason-width,100%)}
@@ -685,6 +686,44 @@ ir-button>button.ir\:w-full:has(+[data-ir-reason]:not([popover])){width:var(--ir
 @media (hover:hover){ir-toggle-button>button:hover:not([aria-disabled="true"]):not(:disabled){background-image:linear-gradient(color-mix(in srgb,currentColor var(--toggle-hover-tint),transparent) 0 0)!important}}
 @media (hover:hover){:is(.ir-frame-button,.ir\:ir-frame-button):hover:not([aria-disabled="true"]){background-color:var(--ir-button-hover-surface)!important;color:var(--ir-button-hover-text)!important;border-color:var(--ir-button-hover-border-color)!important}}
 :is(.ir-frame-button,.ir\:ir-frame-button):active:not([aria-disabled="true"]){background-color:var(--ir-button-press-surface)!important;color:var(--ir-button-press-text)!important;border-color:var(--ir-button-press-border-color)!important}
+.ir-ticktone-text{--color-action:var(--color-text);--color-action-hover:var(--color-text)}
+.ir-ticktone-muted{--color-action:var(--color-muted);--color-action-hover:var(--color-muted)}
+.ir-ticktone-secondary{--color-action:var(--color-secondary);--color-action-hover:var(--color-secondary)}
+.ir-ticktone-action{--color-action-hover:var(--color-action)}
+.ir-ticktone-accent{--color-action:var(--color-accent);--color-action-hover:var(--color-accent)}
+.ir-ticktone-danger{--color-action:var(--color-danger);--color-action-hover:var(--color-danger)}
+.ir-ticktone-success{--color-action:var(--color-success);--color-action-hover:var(--color-success)}
+.ir-ticktone-warning{--color-action:var(--color-warning);--color-action-hover:var(--color-warning)}
+.ir-ticktone-disabled{--color-action:var(--ir-area-words,var(--ir-chosen-words,var(--color-disabled)));--color-action-hover:var(--ir-area-words,var(--ir-chosen-words,var(--color-disabled)))}
+.ir-ticktone-data-1{--color-action:var(--ir-area-words,var(--ir-chosen-words,var(--data-1)));--color-action-hover:var(--ir-area-words,var(--ir-chosen-words,var(--data-1)))}
+.ir-ticktone-data-2{--color-action:var(--ir-area-words,var(--ir-chosen-words,var(--data-2)));--color-action-hover:var(--ir-area-words,var(--ir-chosen-words,var(--data-2)))}
+.ir-ticktone-data-3{--color-action:var(--ir-area-words,var(--ir-chosen-words,var(--data-3)));--color-action-hover:var(--ir-area-words,var(--ir-chosen-words,var(--data-3)))}
+.ir-ticktone-data-4{--color-action:var(--ir-area-words,var(--ir-chosen-words,var(--data-4)));--color-action-hover:var(--ir-area-words,var(--ir-chosen-words,var(--data-4)))}
+.ir-ticktone-data-5{--color-action:var(--ir-area-words,var(--ir-chosen-words,var(--data-5)));--color-action-hover:var(--ir-area-words,var(--ir-chosen-words,var(--data-5)))}
+.ir-ticktone-data-6{--color-action:var(--ir-area-words,var(--ir-chosen-words,var(--data-6)));--color-action-hover:var(--ir-area-words,var(--ir-chosen-words,var(--data-6)))}
+.ir-ticktone-data-7{--color-action:var(--ir-area-words,var(--ir-chosen-words,var(--data-7)));--color-action-hover:var(--ir-area-words,var(--ir-chosen-words,var(--data-7)))}
+.ir-ticktone-data-8{--color-action:var(--ir-area-words,var(--ir-chosen-words,var(--data-8)));--color-action-hover:var(--ir-area-words,var(--ir-chosen-words,var(--data-8)))}
+.ir-pickroom-0{--ir-pick-room:var(--space-0)}
+.ir-pickroom-1{--ir-pick-room:var(--space-1)}
+.ir-pickroom-1-5{--ir-pick-room:var(--space-1-5)}
+.ir-pickroom-2{--ir-pick-room:var(--space-2)}
+.ir-pickroom-2-5{--ir-pick-room:var(--space-2-5)}
+.ir-pickroom-3{--ir-pick-room:var(--space-3)}
+.ir-pickroom-3-5{--ir-pick-room:var(--space-3-5)}
+.ir-pickroom-4{--ir-pick-room:var(--space-4)}
+.ir-pickroom-4-5{--ir-pick-room:var(--space-4-5)}
+.ir-pickroom-5{--ir-pick-room:var(--space-5)}
+.ir-pickroom-6{--ir-pick-room:var(--space-6)}
+.ir-pickroom-7{--ir-pick-room:var(--space-7)}
+.ir-pickroom-panel{--ir-pick-room:var(--space-panel)}
+.ir-pickroom-8{--ir-pick-room:var(--space-8)}
+.ir\:ir-filled.ir-wash-muted{--ir-area-fill:var(--wash-muted);--ir-area-words:var(--wash-muted-text)}
+.ir\:ir-filled.ir-wash-danger{--ir-area-fill:var(--wash-danger);--ir-area-words:var(--wash-danger-text)}
+.ir\:ir-filled.ir-wash-action{--ir-area-fill:var(--wash-action);--ir-area-words:var(--wash-action-text)}
+.ir\:ir-filled.ir-wash-success{--ir-area-fill:var(--wash-success);--ir-area-words:var(--wash-success-text)}
+.ir\:ir-filled.ir-wash-warning{--ir-area-fill:var(--wash-warning);--ir-area-words:var(--wash-warning-text)}
+.ir\:ir-filled.ir-wash-scrim{--ir-area-fill:var(--wash-scrim-color);--ir-area-words:var(--wash-scrim-text)}
+.ir\:ir-filled.ir-wash-solid{--ir-area-fill:var(--wash-solid);--ir-area-words:var(--wash-solid-text)}
 /* Scale steps: a class for each step a block may be given. */
 .ir-gap-0{gap:var(--space-0)!important}
 .ir-gap-1{gap:var(--space-1)!important}
@@ -2291,5 +2330,5 @@ a[href]:not([href^="#"])::after{content:" (" attr(href) ")";overflow-wrap:anywhe
 
 /* Its mark (0051). */
 :where(:root, :host) {
-  --ir-brands: "jc-kirwan 6c06108d85a4";
+  --ir-brands: "jc-kirwan 4defd000ade0";
 }
