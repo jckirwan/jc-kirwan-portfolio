@@ -59,6 +59,8 @@ interface CallTarget {
   readonly api?: string;
   readonly headers?: Readonly<Record<string, Provided>>;
   readonly fixed?: Readonly<Record<string, unknown>>;
+  /** The fields that are files. They are sent beside the rest, never in the JSON (0158). */
+  readonly files?: readonly string[];
   /** `gateway`: the call is sent to the site's gateway by name, which adds the token on the server (0060). `connector`: only the site's connector knows how to send it. */
   readonly via?: 'gateway' | 'connector';
 }
@@ -92,8 +94,12 @@ export interface ConnectorRequest {
   /** The whole address, with the query string. */
   readonly url: string;
   readonly headers: Readonly<Record<string, string>>;
-  /** The JSON body, already written out. */
+  /** The JSON body, already written out. Left out for a call that sends files. */
   readonly body?: string;
+  /** For a call that sends files (0158): the whole body as a form, for a tool that sends it as it is. No `content-type` is in `headers`: the tool sets it from the form. */
+  readonly form?: FormData;
+  /** For a call that sends files: the files alone, by field, for a tool with its own way to send them. They are not in `input`. */
+  readonly files?: Readonly<Record<string, Blob | readonly Blob[]>>;
   /** What the caller gave, with the call's fixed values added, before any of it went into the address or the body. */
   readonly input: Readonly<Record<string, unknown>>;
   readonly signal?: AbortSignal;
@@ -146,6 +152,27 @@ function wholeInput<K extends keyof Calls>(name: K, input: Calls[K]["takes"] | u
   return { ...(input as Record<string, unknown> | undefined), ...fixed };
 }
 
+/** The files among what the caller gave, by field, and the rest. `undefined` for a call that sends none (0158). */
+function apart(target: CallTarget, input: Record<string, unknown>): { readonly rest: Record<string, unknown>; readonly files?: Record<string, Blob | readonly Blob[]> } {
+  if (target.files === undefined) return { rest: input };
+  const rest = { ...input };
+  const files: Record<string, Blob | readonly Blob[]> = {};
+  for (const field of target.files) {
+    const value = rest[field];
+    if (value !== undefined && value !== null) files[field] = value as Blob | readonly Blob[];
+    delete rest[field];
+  }
+  return { rest, files };
+}
+
+/** Adds each file to a form. A file keeps its own name. */
+function addFiles(form: FormData, files: Readonly<Record<string, Blob | readonly Blob[]>>, prefix = ""): void {
+  for (const [field, given] of Object.entries(files)) for (const file of given instanceof Blob ? [given] : given) form.append(`${prefix}${field}`, file);
+}
+
+/** One value as text, as an address and a form carry it. */
+const asText = (value: unknown): string => (typeof value === "object" && value !== null ? JSON.stringify(value) : String(value));
+
 /**
  * `base` with `path` after it. The call is not sent unless the path starts with one "/" and the address stays under the
  * base: the same scheme and host, and under its own path. A base may be empty or relative, as on the site's own host.
@@ -174,12 +201,13 @@ function under(call: string, base: string, path: string): string {
 /**
  * The address, method, headers and body for one call. A `{blank}` in the path is filled from the field of the same name,
  * and that field is not sent again. Fixed values are added to what the caller gave. Anything left goes in the query
- * string or the body, by method. A call to another API goes to the address its setting gives.
+ * string or the body, by method. A call to another API goes to the address its setting gives. A call that takes files
+ * is a form in place of a JSON body: each field is a part, and each file is one (0158).
  */
-export function buildRequest<K extends keyof Calls>(name: K, input?: Calls[K]["takes"], given: Provide = {}): { url: string; method: string; headers: Record<string, string>; body?: string } {
+export function buildRequest<K extends keyof Calls>(name: K, input?: Calls[K]["takes"], given: Provide = {}): { url: string; method: string; headers: Record<string, string>; body?: string; form?: FormData; files?: Readonly<Record<string, Blob | readonly Blob[]>> } {
   const target: CallTarget = CALLS[name];
   const call = String(name);
-  const rest = wholeInput(name, input, given);
+  const { rest, files } = apart(target, wholeInput(name, input, given));
   const api = target.api === undefined ? undefined : APIS[target.api];
   if (target.api !== undefined && api === undefined) throw new Error(`The call "${call}" goes to the API "${target.api}", which the contract does not have.`);
   const base = api === undefined ? "" : provide(call, `the address of "${target.api ?? ""}"`, api.base, given).replace(/\/+$/, "");
@@ -198,12 +226,18 @@ export function buildRequest<K extends keyof Calls>(name: K, input?: Calls[K]["t
   if (path.replace(/%2e/gi, ".").replace(/%2f/gi, "/").replace(/%5c/gi, "/").split(/[\\/]/).some(step => /^\.\.?(?:;|%3b|$)/i.test(step))) throw new Error(`The call "${call}" cannot put a "." or ".." step in its path: it would change which address is called.`);
   const address = under(call, base, path);
   const left = Object.entries(rest).filter(([, value]) => value !== undefined);
+  if (files !== undefined) {
+    const form = new FormData();
+    for (const [field, value] of left) if (value !== null) for (const one of Array.isArray(value) ? value : [value]) form.append(field, asText(one));
+    addFiles(form, files);
+    return { url: address, method: target.method, headers, form, files };
+  }
   if (left.length === 0) return { url: address, method: target.method, headers };
   if (!IN_THE_ADDRESS.has(target.method)) return { url: address, method: target.method, headers: { ...headers, "content-type": "application/json" }, body: JSON.stringify(Object.fromEntries(left)) };
   const query = new URLSearchParams();
   for (const [field, value] of left) {
     if (value === null) continue;
-    for (const one of Array.isArray(value) ? value : [value]) query.append(field, typeof one === "object" && one !== null ? JSON.stringify(one) : String(one));
+    for (const one of Array.isArray(value) ? value : [value]) query.append(field, asText(one));
   }
   const text = query.toString();
   return { url: text === "" ? address : `${address}?${text}`, method: target.method, headers };
@@ -265,12 +299,20 @@ export function createClient(options: ClientOptions) {
     async call<K extends keyof Calls>(name: K, input?: Calls[K]["takes"], init?: { signal?: AbortSignal }): Promise<Calls[K]["returns"]> {
       const target: CallTarget = CALLS[name];
       if (target.via === "gateway") {
+        const { rest, files } = apart(target, { ...(input as Record<string, unknown> | undefined) });
+        /** Files go beside the input, and "ir-files" makes a browser ask first before another site may send them. */
+        const body = (): RequestInit => {
+          if (files === undefined) return { headers: { "content-type": "application/json" }, body: JSON.stringify({ input: rest }) };
+          const form = new FormData();
+          form.append("input", JSON.stringify(rest));
+          addFiles(form, files, "files.");
+          return { headers: { "ir-files": "1" }, body: form };
+        };
         const once = (): Promise<Response> =>
           send(gateway(`/call/${encodeURIComponent(String(name))}`), {
             method: "POST",
             credentials,
-            headers: { "content-type": "application/json" },
-            body: JSON.stringify({ input: input ?? {} }),
+            ...body(),
             ...(init?.signal === undefined ? {} : { signal: init.signal }),
           });
         let response = await once();
@@ -293,7 +335,8 @@ export function createClient(options: ClientOptions) {
           url,
           headers: request.headers,
           ...(request.body === undefined ? {} : { body: request.body }),
-          input: wholeInput(name, input, options),
+          ...(request.form === undefined || request.files === undefined ? {} : { form: request.form, files: request.files }),
+          input: apart(target, wholeInput(name, input, options)).rest,
           ...(init?.signal === undefined ? {} : { signal: init.signal }),
         });
         return answer as Calls[K]["returns"];
@@ -301,7 +344,7 @@ export function createClient(options: ClientOptions) {
       const response = await send(url, {
         method: request.method,
         ...(Object.keys(request.headers).length === 0 ? {} : { headers: request.headers }),
-        ...(request.body === undefined ? {} : { body: request.body }),
+        ...(request.form !== undefined ? { body: request.form } : request.body === undefined ? {} : { body: request.body }),
         ...(init?.signal === undefined ? {} : { signal: init.signal }),
       });
       if (!response.ok) throw new ApiError(String(name), response.status);

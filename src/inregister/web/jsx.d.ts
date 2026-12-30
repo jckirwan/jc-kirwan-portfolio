@@ -29,14 +29,14 @@ interface BlockElements {
   }>;
   /** A sound recording. */
   "ir-audio": BlockElement<{
-    /** The address of the recording. */
+    /** The address of the recording. A path on this site, or an https: address on a host in pictureHosts in inregister.json. */
     src: string;
     /** What a screen reader says. Required, because nothing else names it. */
     label: string;
   }>;
   /** A person's picture, or their initials. It takes no press of its own. For an avatar that is a button, or one that opens a menu such as an account menu, or a popover, put it in a card with emphasis bare, in a row beside a button with cover, emphasis text and iconalone, or a menu with trigger.cover: a press on the picture presses it. The button keeps a symbol beside the picture, and its label is its name. Do not use overlap, which draws the picture over the button. */
   "ir-avatar": BlockElement<{
-    /** The address of the picture. Without it the initials are shown. */
+    /** The address of the picture. A path on this site, or an https: address on a host in pictureHosts in inregister.json. Without it the initials are shown. */
     src?: string;
     fill?: "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
@@ -1264,11 +1264,11 @@ interface BlockElements {
   }>;
   /** A video, with captions. */
   "ir-video": BlockElement<{
-    /** The address of the video. */
+    /** The address of the video. A path on this site, or an https: address on a host in pictureHosts in inregister.json. */
     src: string;
-    /** The address of a picture to show before it plays. */
+    /** The address of a picture to show before it plays, by the same rule. */
     poster?: string;
-    /** The address of a captions file. */
+    /** The address of a captions file, by the same rule. */
     captions?: string;
     cap?: "none" | "screen";
     fit?: "cover" | "contain";

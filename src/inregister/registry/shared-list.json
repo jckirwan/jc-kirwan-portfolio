@@ -2808,6 +2808,50 @@
       ]
     },
     {
+      "name": "copy-text",
+      "aliases": [
+        "copy-to-clipboard",
+        "clipboard",
+        "copy-button"
+      ],
+      "purpose": "A press on the button puts words on the clipboard, such as a code or an address. It raises copied once they are there and failed when they are not, so the page can say which in a live region. Use share-link for a link to a page.",
+      "reads": [
+        "text"
+      ],
+      "raises": [
+        "copied",
+        "failed"
+      ],
+      "keys": [],
+      "aria": [],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "4.1.3 Status Messages"
+      ]
+    },
+    {
+      "name": "count-left",
+      "aliases": [
+        "character-count",
+        "characters-left",
+        "counter"
+      ],
+      "purpose": "Says how many more characters fit in a field. It raises count when the page is first drawn and each time the words change, with how many are used and left, whether few are left, and how many are too many. It stops nobody from typing on, so a person can paste, see how much is too much, and cut it down.",
+      "reads": [
+        "most",
+        "warn"
+      ],
+      "raises": [
+        "count"
+      ],
+      "keys": [],
+      "aria": [],
+      "wcag": [
+        "3.3.2 Labels or Instructions",
+        "4.1.3 Status Messages"
+      ]
+    },
+    {
       "name": "dialog-role",
       "aliases": [
         "non-modal-dialog",
@@ -2891,6 +2935,53 @@
       ]
     },
     {
+      "name": "drop-files",
+      "aliases": [
+        "dropzone",
+        "file-drop",
+        "drag-and-drop-upload",
+        "paste-image"
+      ],
+      "purpose": "Files let go over the atom, or pasted while focus is in it, are given to the file field \"field\" points at, which tells the page as if they had been chosen there. The field takes as many as it would by itself and only the kinds it accepts, and refused says how many were left out. It raises over as a file is carried over the atom and as it leaves. A file let go beside it does not open in place of the page.",
+      "reads": [
+        "field"
+      ],
+      "raises": [
+        "over",
+        "refused"
+      ],
+      "keys": [],
+      "aria": [],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "2.5.7 Dragging Movements"
+      ]
+    },
+    {
+      "name": "edit-keys",
+      "aliases": [
+        "inline-edit",
+        "click-to-edit",
+        "editable-text"
+      ],
+      "purpose": "For a field that takes the place of the words it changes. It takes focus as it comes, with its words chosen. Enter raises save with the words, or Control with Enter in a field of several lines, and Escape raises giveup. When the field goes, focus goes back to the button that began it.",
+      "reads": [],
+      "raises": [
+        "save",
+        "giveup"
+      ],
+      "keys": [
+        "Enter",
+        "Escape"
+      ],
+      "aria": [],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "2.4.3 Focus Order",
+        "3.2.2 On Input"
+      ]
+    },
+    {
       "name": "filter",
       "aliases": [
         "narrow",
@@ -2933,6 +3024,30 @@
       ]
     },
     {
+      "name": "fold-overflow",
+      "aliases": [
+        "priority-nav",
+        "overflow-menu",
+        "responsive-toolbar"
+      ],
+      "purpose": "Keeps the items of a row that wraps on one line. Those that do not fit are hidden, and fold is raised with their keys, so the page lists the same ones in a menu. The part \"more\" points at, which holds that menu, is shown only while something is folded. It looks again when the row's width or its items change.",
+      "reads": [
+        "more"
+      ],
+      "raises": [
+        "fold"
+      ],
+      "keys": [],
+      "aria": [
+        "items: hidden",
+        "more: hidden"
+      ],
+      "wcag": [
+        "1.4.10 Reflow",
+        "2.4.3 Focus Order"
+      ]
+    },
+    {
       "name": "fold-when-narrow",
       "aliases": [
         "collapse-on-mobile",
@@ -2961,6 +3076,55 @@
       ],
       "wcag": [
         "1.4.10 Reflow",
+        "4.1.2 Name, Role, Value"
+      ]
+    },
+    {
+      "name": "full-screen",
+      "aliases": [
+        "fullscreen",
+        "expand-to-screen",
+        "theatre"
+      ],
+      "purpose": "A press on the button shows the part \"part\" points at over the whole screen, and a press again puts it back, as Escape does. It raises full with the state each time it changes, however it changed, so the page can change the button's words. A browser that cannot do it does not show the button.",
+      "reads": [
+        "part"
+      ],
+      "raises": [
+        "full"
+      ],
+      "keys": [],
+      "aria": [
+        "element: hidden"
+      ],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "2.1.2 No Keyboard Trap"
+      ]
+    },
+    {
+      "name": "gather-errors",
+      "aliases": [
+        "error-summary",
+        "form-errors",
+        "validation-summary"
+      ],
+      "purpose": "When a form is sent and the browser finds fields that are not right, says all of them in one place. It raises refused with a list, in page order: a key, the field's name and what is wrong, in the words the page or the browser gives. The part \"summary\" points at then takes focus, and a press on one of the parts \"links\" points at goes to its field. Each field stays marked as not valid until it is right. A send that goes through raises refused with an empty list.",
+      "reads": [
+        "summary",
+        "links"
+      ],
+      "raises": [
+        "refused"
+      ],
+      "keys": [],
+      "aria": [
+        "summary: tabindex"
+      ],
+      "wcag": [
+        "3.3.1 Error Identification",
+        "3.3.3 Error Suggestion",
+        "2.4.3 Focus Order",
         "4.1.2 Name, Role, Value"
       ]
     },
@@ -3056,6 +3220,28 @@
       ]
     },
     {
+      "name": "hold-unsaved",
+      "aliases": [
+        "unsaved-changes",
+        "leave-guard",
+        "dirty-form"
+      ],
+      "purpose": "Keeps a form a person has changed and not sent from being lost by a slip. It raises unsaved with true at the first change, and with false once a send has worked. In between, closing the tab has the browser ask, in its own words, and a press on a link that would leave the page is held: leave is raised with the link's address, so the page asks in its own window. A press on a link inside the part \"asking\" points at goes through.",
+      "reads": [
+        "asking"
+      ],
+      "raises": [
+        "unsaved",
+        "leave"
+      ],
+      "keys": [],
+      "aria": [],
+      "wcag": [
+        "3.3.4 Error Prevention (Legal, Financial, Data)",
+        "3.2.5 Change on Request"
+      ]
+    },
+    {
       "name": "hover-tip",
       "aliases": [
         "tooltip-behaviour",
@@ -3082,6 +3268,50 @@
         "1.4.13 Content on Hover or Focus",
         "2.1.1 Keyboard",
         "4.1.2 Name, Role, Value"
+      ]
+    },
+    {
+      "name": "keep-apart",
+      "aliases": [
+        "range-slider",
+        "min-max",
+        "two-thumbs"
+      ],
+      "purpose": "Two number controls inside the atom never pass each other, such as the two ends of a range. The one a person moves stops at the other, or \"gap\" short of it. The other never moves by itself. It raises pair with both numbers when the page is first drawn and as either moves.",
+      "reads": [
+        "low",
+        "high",
+        "gap"
+      ],
+      "raises": [
+        "pair"
+      ],
+      "keys": [],
+      "aria": [],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "3.3.1 Error Identification",
+        "4.1.2 Name, Role, Value"
+      ]
+    },
+    {
+      "name": "keep-awake",
+      "aliases": [
+        "wake-lock",
+        "screen-on",
+        "no-sleep"
+      ],
+      "purpose": "While active, the device does not dim or lock its screen for want of a touch, as when a person follows a recipe or shows a ticket at a door. It asks again when the page comes back from the background. It raises awake with true once the screen is held, and with false when the browser cannot, will not, or lets go of it by itself, so a button never says what is not so.",
+      "reads": [
+        "active"
+      ],
+      "raises": [
+        "awake"
+      ],
+      "keys": [],
+      "aria": [],
+      "wcag": [
+        "2.2.1 Timing Adjustable"
       ]
     },
     {
@@ -3171,6 +3401,25 @@
       ]
     },
     {
+      "name": "mark-in-view",
+      "aliases": [
+        "scroll-spy",
+        "table-of-contents",
+        "current-section"
+      ],
+      "purpose": "In a list of links to parts of the same page, marks the link to the part being read, as the page scrolls. That is the last part whose start has come near the top of the window, or the first when none has. It moves neither the page nor focus, and says nothing aloud.",
+      "reads": [],
+      "raises": [],
+      "keys": [],
+      "aria": [
+        "items: aria-current"
+      ],
+      "wcag": [
+        "4.1.2 Name, Role, Value",
+        "2.4.5 Multiple Ways"
+      ]
+    },
+    {
       "name": "menu-role",
       "aliases": [
         "menu-semantics",
@@ -3235,6 +3484,33 @@
       ]
     },
     {
+      "name": "move-between",
+      "aliases": [
+        "kanban",
+        "board",
+        "transfer-items",
+        "drag-between-lists"
+      ],
+      "purpose": "Sends the items of several lists beside each other, as the columns of a board, from one list to another. It sits on each list, told its own name and where every list is. Alt with the Left or Right key sends the item that has focus to the list on that side. An item that raises send, from a button of its own, goes one list back (by -1) or on (by 1). A drag lets it go over any of them. Each raises move with the item's key, the list it was in and the one it goes to, and the page keeps which list holds what. Focus follows the item to its new list.",
+      "reads": [
+        "lane",
+        "lanes"
+      ],
+      "raises": [
+        "move"
+      ],
+      "keys": [
+        "Alt+ArrowLeft",
+        "Alt+ArrowRight"
+      ],
+      "aria": [],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "2.5.7 Dragging Movements",
+        "2.4.3 Focus Order"
+      ]
+    },
+    {
       "name": "open-at-last",
       "aliases": [
         "menu-button",
@@ -3262,6 +3538,67 @@
       ],
       "wcag": [
         "2.1.1 Keyboard",
+        "4.1.2 Name, Role, Value"
+      ]
+    },
+    {
+      "name": "open-context",
+      "aliases": [
+        "context-menu",
+        "right-click",
+        "long-press"
+      ],
+      "purpose": "The ways a person asks for the menu of a thing itself: the second button of a mouse, the menu key, Shift with F10, and a finger held on it. Each raises openmenu, which the page answers as it answers a press on the menu's own button, so there is one menu. The browser's own menu stays on a link, in a field and on words the person has chosen.",
+      "reads": [
+        "button"
+      ],
+      "raises": [
+        "openmenu"
+      ],
+      "keys": [
+        "ContextMenu",
+        "Shift+F10"
+      ],
+      "aria": [],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "2.5.1 Pointer Gestures"
+      ]
+    },
+    {
+      "name": "pan-zoom",
+      "aliases": [
+        "zoomable",
+        "pinch-zoom",
+        "magnify"
+      ],
+      "purpose": "Draws the first block in a frame larger and moves it about in it, as a map or a close look at a picture is. The page holds the size: two fingers, the wheel with Control held, and the plus, minus and 0 keys raise zoom with the size asked for. While it is larger, a drag or an arrow key moves it, and a press with no drag brings that point to the middle. It never moves past its own edges. At its own size it holds nothing back, so a finger still scrolls the page.",
+      "reads": [
+        "zoom",
+        "most",
+        "label"
+      ],
+      "raises": [
+        "zoom"
+      ],
+      "keys": [
+        "+",
+        "-",
+        "0",
+        "ArrowUp",
+        "ArrowDown",
+        "ArrowLeft",
+        "ArrowRight"
+      ],
+      "aria": [
+        "element: role",
+        "element: tabindex",
+        "element: aria-label"
+      ],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "2.5.1 Pointer Gestures",
+        "2.5.7 Dragging Movements",
         "4.1.2 Name, Role, Value"
       ]
     },
@@ -3361,6 +3698,28 @@
       ]
     },
     {
+      "name": "remove-item",
+      "aliases": [
+        "delete-key",
+        "removable-items",
+        "backspace-remove"
+      ],
+      "purpose": "Delete or Backspace on an item of the atom raises dropitem with its key and its place, and the page takes it from its list. Focus goes to the next item, or the one before. In a field the two keys take away a letter, as always.",
+      "reads": [],
+      "raises": [
+        "dropitem"
+      ],
+      "keys": [
+        "Delete",
+        "Backspace"
+      ],
+      "aria": [],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "2.4.3 Focus Order"
+      ]
+    },
+    {
       "name": "reorder",
       "aliases": [
         "sortable",
@@ -3385,6 +3744,47 @@
         "2.1.1 Keyboard",
         "2.5.7 Dragging Movements",
         "2.4.3 Focus Order"
+      ]
+    },
+    {
+      "name": "resize-parts",
+      "aliases": [
+        "splitter",
+        "resizable-panels",
+        "split-pane"
+      ],
+      "purpose": "Makes a button between two parts of a row share the width between them. A drag follows the pointer, the arrow keys move it by a step, and Home and End go to the ends. Each raises resize with the size asked for, out of 100, and the page keeps it. In a place too narrow for two parts side by side they stand one under the other, and the part \"controls\" points at is hidden.",
+      "reads": [
+        "part",
+        "size",
+        "least",
+        "most",
+        "step",
+        "controls"
+      ],
+      "raises": [
+        "resize"
+      ],
+      "keys": [
+        "ArrowLeft",
+        "ArrowRight",
+        "Home",
+        "End"
+      ],
+      "aria": [
+        "control: role",
+        "control: aria-orientation",
+        "control: aria-valuemin",
+        "control: aria-valuemax",
+        "control: aria-valuenow",
+        "control: aria-controls",
+        "controls: hidden"
+      ],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "2.5.7 Dragging Movements",
+        "4.1.2 Name, Role, Value",
+        "1.4.10 Reflow"
       ]
     },
     {
@@ -3472,6 +3872,30 @@
       ]
     },
     {
+      "name": "share-link",
+      "aliases": [
+        "share-button",
+        "web-share",
+        "share-page"
+      ],
+      "purpose": "A press on the button opens the device's own way to share a link, this page's unless another is given. It raises shared once the person has shared it. Where the browser has no such way, it copies the link and raises copied. It raises failed when neither worked, and nothing when the person closes the share window.",
+      "reads": [
+        "to",
+        "title"
+      ],
+      "raises": [
+        "shared",
+        "copied",
+        "failed"
+      ],
+      "keys": [],
+      "aria": [],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "4.1.3 Status Messages"
+      ]
+    },
+    {
       "name": "shortcut",
       "aliases": [
         "keyboard-shortcut",
@@ -3494,6 +3918,25 @@
         "2.1.4 Character Key Shortcuts",
         "2.1.1 Keyboard",
         "4.1.2 Name, Role, Value"
+      ]
+    },
+    {
+      "name": "show-added",
+      "aliases": [
+        "load-more",
+        "focus-new-items",
+        "append-focus"
+      ],
+      "purpose": "After a press on the button that asks for more of a list, moves focus to the first of the new items once they are there, to its first link or button or to the item itself, so a person goes on where the list went on. A person who has moved on to something else meanwhile stays there.",
+      "reads": [
+        "more"
+      ],
+      "raises": [],
+      "keys": [],
+      "aria": [],
+      "wcag": [
+        "2.4.3 Focus Order",
+        "3.2.1 On Focus"
       ]
     },
     {
@@ -3569,6 +4012,79 @@
       ]
     },
     {
+      "name": "tag-entry",
+      "aliases": [
+        "tags-input",
+        "chips-input",
+        "token-field"
+      ],
+      "purpose": "Makes a one-line field gather several short entries, such as tags or addresses. Enter or a comma takes what is typed, and a paste of several takes each: add is raised with a list of them, and the field is emptied. Enter in an empty field still sends the form. Backspace in an empty field goes to the last entry in the part \"before\" points at, and takes nothing away by itself.",
+      "reads": [
+        "before"
+      ],
+      "raises": [
+        "add"
+      ],
+      "keys": [
+        "Enter",
+        ",",
+        "Backspace"
+      ],
+      "aria": [],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "3.2.2 On Input",
+        "3.3.2 Labels or Instructions"
+      ]
+    },
+    {
+      "name": "tick-range",
+      "aliases": [
+        "shift-select",
+        "select-range",
+        "range-selection"
+      ],
+      "purpose": "Shift with a press on a box, or with Space on it, gives every box between it and the last one pressed the same answer, in the rows of a table or a list. Each box in between raises its own change, as if the person had pressed it, so the page keeps one way of knowing what is ticked. The box in a table's header that ticks every row is left out. Without Shift nothing changes.",
+      "reads": [
+        "active"
+      ],
+      "raises": [],
+      "keys": [
+        "Shift+Space"
+      ],
+      "aria": [],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "3.2.2 On Input"
+      ]
+    },
+    {
+      "name": "time-left",
+      "aliases": [
+        "countdown",
+        "session-timer",
+        "time-limit-clock"
+      ],
+      "purpose": "Runs a clock down while active. It raises tick each second with the seconds left, warn once when few are left, and done when none are. It begins again from the top when \"round\" changes, which is how a person is given more time. A tab in the background, or a computer that slept, comes back to the time that is really left.",
+      "reads": [
+        "active",
+        "seconds",
+        "warn",
+        "round"
+      ],
+      "raises": [
+        "tick",
+        "warn",
+        "done"
+      ],
+      "keys": [],
+      "aria": [],
+      "wcag": [
+        "2.2.1 Timing Adjustable",
+        "4.1.3 Status Messages"
+      ]
+    },
+    {
       "name": "timed-dismiss",
       "aliases": [
         "auto-dismiss",
@@ -3612,6 +4128,41 @@
       "wcag": [
         "2.1.2 No Keyboard Trap",
         "2.4.3 Focus Order"
+      ]
+    },
+    {
+      "name": "tree-keys",
+      "aliases": [
+        "tree",
+        "tree-view",
+        "treeview-keys"
+      ],
+      "purpose": "Makes the buttons inside the atom one tree, with one stop for the Tab key. A button that folds a part, as disclose makes one, is a branch, and what is in its part is one level down. Up and Down go through what is shown, Home and End to the ends, a letter to the next one that starts with it. The arrow toward the end opens a folded branch or goes into an open one, and the arrow toward the start folds an open branch or goes to the branch it is in. A key folds by pressing the branch's button, so the page answers it as it answers a press.",
+      "reads": [
+        "by"
+      ],
+      "raises": [],
+      "keys": [
+        "ArrowUp",
+        "ArrowDown",
+        "ArrowLeft",
+        "ArrowRight",
+        "Home",
+        "End"
+      ],
+      "aria": [
+        "element: role",
+        "element: aria-labelledby",
+        "items: role",
+        "items: aria-level",
+        "items: aria-posinset",
+        "items: aria-setsize",
+        "items: tabindex"
+      ],
+      "wcag": [
+        "2.1.1 Keyboard",
+        "1.3.1 Info and Relationships",
+        "4.1.2 Name, Role, Value"
       ]
     },
     {
