@@ -80,6 +80,8 @@
   --motion-rise: 12px;
   --motion-wait: 150ms;
   --tip-wait: 300ms;
+  --popup-wait-short: 15s;
+  --popup-wait-long: 60s;
   --menu-hold-page: hold;
   --select-hold-page: hold;
   --notice-time: 6s;
@@ -302,6 +304,7 @@
   --edge-faint: var(--color-line);
   --edge-strong: var(--color-line-strong);
   --tick-radius: 0.25rem;
+  --tip-text: var(--color-surface);
   --tip-arrow-size: 0px;
   --icon-size: 16px;
   --row-height: 2.25rem;
@@ -458,6 +461,74 @@
   --wash-success-text: color-mix(in srgb, var(--color-success) 70%, var(--color-text));
   --wash-warning: color-mix(in srgb, var(--color-warning) 12%, var(--color-surface));
   --wash-warning-text: color-mix(in srgb, var(--color-warning) 70%, var(--color-text));
+  --day-picked-surface: initial;
+  --day-picked-text: initial;
+  --day-picked-line: initial;
+  --day-range-surface: initial;
+  --day-weekend-surface: initial;
+  --day-today-line: initial;
+  --day-size: initial;
+  --day-radius: initial;
+  --controlsize-small: 32px;
+  --controlsize-text-small: 0.875rem;
+  --controlsize-mark-small: 16px;
+  --controlsize-switch-width-small: 2.25rem;
+  --controlsize-switch-height-small: 1.25rem;
+  --controlsize-padding-small: var(--space-3);
+  --controlsize-icon-small: 16px;
+  --controlsize-large: 3.25rem;
+  --controlsize-text-large: 1.125rem;
+  --controlsize-mark-large: 24px;
+  --controlsize-switch-width-large: 3.5rem;
+  --controlsize-switch-height-large: 1.875rem;
+  --controlsize-padding-large: var(--space-5);
+  --controlsize-icon-large: 24px;
+  --slider-length: 10rem;
+  --extent-xs: 2rem;
+  --extent-sm: 4rem;
+  --extent-md: 8rem;
+  --extent-lg: 12rem;
+  --extent-xl: 16rem;
+  --extent-2xl: 20rem;
+  --extent-3xl: 24rem;
+  --extent-4xl: 32rem;
+  --extent-full: 100%;
+  --focus-ring-width: initial;
+  --focus-ring-color: initial;
+  --focus-ring-softness: initial;
+  --wash-info: color-mix(in srgb, var(--color-muted) 8%, var(--color-surface));
+  --wash-info-text: color-mix(in srgb, var(--color-muted) 35%, var(--color-text));
+  --wash-pale: color-mix(in srgb, var(--color-action) 8%, var(--color-surface));
+  --wash-pale-text: color-mix(in srgb, var(--color-action) 35%, var(--color-text));
+  --wash-data-1: color-mix(in srgb, var(--data-1) 10%, var(--color-surface));
+  --wash-data-1-text: color-mix(in srgb, var(--data-1) 35%, var(--color-text));
+  --wash-data-2: color-mix(in srgb, var(--data-2) 10%, var(--color-surface));
+  --wash-data-2-text: color-mix(in srgb, var(--data-2) 35%, var(--color-text));
+  --wash-data-3: color-mix(in srgb, var(--data-3) 10%, var(--color-surface));
+  --wash-data-3-text: color-mix(in srgb, var(--data-3) 35%, var(--color-text));
+  --wash-data-4: color-mix(in srgb, var(--data-4) 10%, var(--color-surface));
+  --wash-data-4-text: color-mix(in srgb, var(--data-4) 35%, var(--color-text));
+  --wash-data-5: color-mix(in srgb, var(--data-5) 10%, var(--color-surface));
+  --wash-data-5-text: color-mix(in srgb, var(--data-5) 35%, var(--color-text));
+  --wash-data-6: color-mix(in srgb, var(--data-6) 10%, var(--color-surface));
+  --wash-data-6-text: color-mix(in srgb, var(--data-6) 35%, var(--color-text));
+  --wash-data-7: color-mix(in srgb, var(--data-7) 10%, var(--color-surface));
+  --wash-data-7-text: color-mix(in srgb, var(--data-7) 35%, var(--color-text));
+  --wash-data-8: color-mix(in srgb, var(--data-8) 10%, var(--color-surface));
+  --wash-data-8-text: color-mix(in srgb, var(--data-8) 35%, var(--color-text));
+  --wash-info-edge: var(--color-muted);
+  --wash-pale-edge: var(--color-action);
+  --wash-success-edge: var(--color-success);
+  --wash-warning-edge: var(--color-warning);
+  --wash-danger-edge: var(--color-danger);
+  --wash-data-1-edge: var(--data-1);
+  --wash-data-2-edge: var(--data-2);
+  --wash-data-3-edge: var(--data-3);
+  --wash-data-4-edge: var(--data-4);
+  --wash-data-5-edge: var(--data-5);
+  --wash-data-6-edge: var(--data-6);
+  --wash-data-7-edge: var(--data-7);
+  --wash-data-8-edge: var(--data-8);
   --palette-ink-950: #121114;
   --palette-ink-900: #19181c;
   --palette-ink-850: #201f24;
@@ -520,7 +591,6 @@
   --ring-thick: 0 0 0 2px var(--palette-line-strong);
   --ring-thin: 0 0 0 1px var(--palette-line-strong);
   --tip-surface: var(--palette-paper-300);
-  --tip-text: var(--color-surface);
   --badge-border-width: 1px;
   --badge-style: normal;
   --button-border-color: var(--palette-crimson-fill);
@@ -724,6 +794,16 @@ ir-button>button.ir\:w-full:has(+[data-ir-reason]:not([popover])){width:var(--ir
 .ir\:ir-filled.ir-wash-warning{--ir-area-fill:var(--wash-warning);--ir-area-words:var(--wash-warning-text)}
 .ir\:ir-filled.ir-wash-scrim{--ir-area-fill:var(--wash-scrim-color);--ir-area-words:var(--wash-scrim-text)}
 .ir\:ir-filled.ir-wash-solid{--ir-area-fill:var(--wash-solid);--ir-area-words:var(--wash-solid-text)}
+.ir\:ir-filled.ir-wash-info{--ir-area-fill:var(--wash-info);--ir-area-words:var(--wash-info-text)}
+.ir\:ir-filled.ir-wash-pale{--ir-area-fill:var(--wash-pale);--ir-area-words:var(--wash-pale-text)}
+.ir\:ir-filled.ir-wash-data-1{--ir-area-fill:var(--wash-data-1);--ir-area-words:var(--wash-data-1-text)}
+.ir\:ir-filled.ir-wash-data-2{--ir-area-fill:var(--wash-data-2);--ir-area-words:var(--wash-data-2-text)}
+.ir\:ir-filled.ir-wash-data-3{--ir-area-fill:var(--wash-data-3);--ir-area-words:var(--wash-data-3-text)}
+.ir\:ir-filled.ir-wash-data-4{--ir-area-fill:var(--wash-data-4);--ir-area-words:var(--wash-data-4-text)}
+.ir\:ir-filled.ir-wash-data-5{--ir-area-fill:var(--wash-data-5);--ir-area-words:var(--wash-data-5-text)}
+.ir\:ir-filled.ir-wash-data-6{--ir-area-fill:var(--wash-data-6);--ir-area-words:var(--wash-data-6-text)}
+.ir\:ir-filled.ir-wash-data-7{--ir-area-fill:var(--wash-data-7);--ir-area-words:var(--wash-data-7-text)}
+.ir\:ir-filled.ir-wash-data-8{--ir-area-fill:var(--wash-data-8);--ir-area-words:var(--wash-data-8-text)}
 /* Scale steps: a class for each step a block may be given. */
 .ir-gap-0{gap:var(--space-0)!important}
 .ir-gap-1{gap:var(--space-1)!important}
@@ -908,6 +988,20 @@ ir-button>button.ir\:w-full:has(+[data-ir-reason]:not([popover])){width:var(--ir
 .ir-overlap-7{--ir-overlap:var(--space-7)}
 .ir-overlap-panel{--ir-overlap:var(--space-panel)}
 .ir-overlap-8{--ir-overlap:var(--space-8)}
+.ir-offset-0{--ir-offset:var(--space-0)}
+.ir-offset-1{--ir-offset:var(--space-1)}
+.ir-offset-1-5{--ir-offset:var(--space-1-5)}
+.ir-offset-2{--ir-offset:var(--space-2)}
+.ir-offset-2-5{--ir-offset:var(--space-2-5)}
+.ir-offset-3{--ir-offset:var(--space-3)}
+.ir-offset-3-5{--ir-offset:var(--space-3-5)}
+.ir-offset-4{--ir-offset:var(--space-4)}
+.ir-offset-4-5{--ir-offset:var(--space-4-5)}
+.ir-offset-5{--ir-offset:var(--space-5)}
+.ir-offset-6{--ir-offset:var(--space-6)}
+.ir-offset-7{--ir-offset:var(--space-7)}
+.ir-offset-panel{--ir-offset:var(--space-panel)}
+.ir-offset-8{--ir-offset:var(--space-8)}
 .ir-paddingend-0{padding-block-end:var(--space-0)!important}
 .ir-paddingend-1{padding-block-end:var(--space-1)!important}
 .ir-paddingend-1-5{padding-block-end:var(--space-1-5)!important}
@@ -992,6 +1086,24 @@ ir-button>button.ir\:w-full:has(+[data-ir-reason]:not([popover])){width:var(--ir
 .ir-density-roomy{min-block-size:var(--control-height-roomy)!important}
 .ir-tap-compact{--tap-min:var(--tap-compact);--button-height:var(--tap-compact);--field-height:var(--tap-compact)}
 .ir-tap-roomy{--tap-min:var(--tap-roomy);--button-height:var(--tap-roomy);--field-height:var(--tap-roomy)}
+.ir-boxwidth-xs{--ir-box-width:var(--extent-xs)}
+.ir-boxwidth-sm{--ir-box-width:var(--extent-sm)}
+.ir-boxwidth-md{--ir-box-width:var(--extent-md)}
+.ir-boxwidth-lg{--ir-box-width:var(--extent-lg)}
+.ir-boxwidth-xl{--ir-box-width:var(--extent-xl)}
+.ir-boxwidth-2xl{--ir-box-width:var(--extent-2xl)}
+.ir-boxwidth-3xl{--ir-box-width:var(--extent-3xl)}
+.ir-boxwidth-4xl{--ir-box-width:var(--extent-4xl)}
+.ir-boxwidth-full{--ir-box-width:var(--extent-full)}
+.ir-boxheight-xs{--ir-box-height:var(--extent-xs)}
+.ir-boxheight-sm{--ir-box-height:var(--extent-sm)}
+.ir-boxheight-md{--ir-box-height:var(--extent-md)}
+.ir-boxheight-lg{--ir-box-height:var(--extent-lg)}
+.ir-boxheight-xl{--ir-box-height:var(--extent-xl)}
+.ir-boxheight-2xl{--ir-box-height:var(--extent-2xl)}
+.ir-boxheight-3xl{--ir-box-height:var(--extent-3xl)}
+.ir-boxheight-4xl{--ir-box-height:var(--extent-4xl)}
+.ir-boxheight-full{--ir-box-height:var(--extent-full)}
 .ir-ratio-square{aspect-ratio:var(--ratio-square)!important;--ir-ratio:var(--ratio-square)}
 .ir-ratio-wide{aspect-ratio:var(--ratio-wide)!important;--ir-ratio:var(--ratio-wide)}
 .ir-ratio-classic{aspect-ratio:var(--ratio-classic)!important;--ir-ratio:var(--ratio-classic)}
@@ -1200,14 +1312,24 @@ ir-button>button.ir\:w-full:has(+[data-ir-reason]:not([popover])){width:var(--ir
 .ir-minheight-short{min-block-size:var(--media-height-short)!important}
 .ir-minheight-regular{min-block-size:var(--media-height-regular)!important}
 .ir-minheight-tall{min-block-size:var(--media-height-tall)!important}
-.ir-wash-muted{background-color:var(--wash-muted)!important;color:var(--wash-muted-text)!important}
-.ir-wash-danger{background-color:var(--wash-danger)!important;color:var(--wash-danger-text)!important}
-.ir-wash-clear{background-color:var(--wash-clear)!important;color:var(--wash-clear-text)!important}
-.ir-wash-action{background-color:var(--wash-action)!important;color:var(--wash-action-text)!important}
-.ir-wash-success{background-color:var(--wash-success)!important;color:var(--wash-success-text)!important}
-.ir-wash-warning{background-color:var(--wash-warning)!important;color:var(--wash-warning-text)!important}
-.ir-wash-scrim{background-color:var(--wash-scrim)!important;color:var(--wash-scrim-text)!important}
-.ir-wash-solid{background-color:var(--wash-solid)!important;color:var(--wash-solid-text)!important}
+.ir-wash-muted{background-color:var(--wash-muted)!important;color:var(--wash-muted-text)!important;--ir-wash-edge:var(--wash-muted-edge);--ir-wash-words:var(--wash-muted-text)}
+.ir-wash-danger{background-color:var(--wash-danger)!important;color:var(--wash-danger-text)!important;--ir-wash-edge:var(--wash-danger-edge);--ir-wash-words:var(--wash-danger-text)}
+.ir-wash-clear{background-color:var(--wash-clear)!important;color:var(--wash-clear-text)!important;--ir-wash-edge:var(--wash-clear-edge);--ir-wash-words:var(--wash-clear-text)}
+.ir-wash-action{background-color:var(--wash-action)!important;color:var(--wash-action-text)!important;--ir-wash-edge:var(--wash-action-edge);--ir-wash-words:var(--wash-action-text)}
+.ir-wash-success{background-color:var(--wash-success)!important;color:var(--wash-success-text)!important;--ir-wash-edge:var(--wash-success-edge);--ir-wash-words:var(--wash-success-text)}
+.ir-wash-warning{background-color:var(--wash-warning)!important;color:var(--wash-warning-text)!important;--ir-wash-edge:var(--wash-warning-edge);--ir-wash-words:var(--wash-warning-text)}
+.ir-wash-scrim{background-color:var(--wash-scrim)!important;color:var(--wash-scrim-text)!important;--ir-wash-edge:var(--wash-scrim-edge);--ir-wash-words:var(--wash-scrim-text)}
+.ir-wash-solid{background-color:var(--wash-solid)!important;color:var(--wash-solid-text)!important;--ir-wash-edge:var(--wash-solid-edge);--ir-wash-words:var(--wash-solid-text)}
+.ir-wash-info{background-color:var(--wash-info)!important;color:var(--wash-info-text)!important;--ir-wash-edge:var(--wash-info-edge);--ir-wash-words:var(--wash-info-text)}
+.ir-wash-pale{background-color:var(--wash-pale)!important;color:var(--wash-pale-text)!important;--ir-wash-edge:var(--wash-pale-edge);--ir-wash-words:var(--wash-pale-text)}
+.ir-wash-data-1{background-color:var(--wash-data-1)!important;color:var(--wash-data-1-text)!important;--ir-wash-edge:var(--wash-data-1-edge);--ir-wash-words:var(--wash-data-1-text)}
+.ir-wash-data-2{background-color:var(--wash-data-2)!important;color:var(--wash-data-2-text)!important;--ir-wash-edge:var(--wash-data-2-edge);--ir-wash-words:var(--wash-data-2-text)}
+.ir-wash-data-3{background-color:var(--wash-data-3)!important;color:var(--wash-data-3-text)!important;--ir-wash-edge:var(--wash-data-3-edge);--ir-wash-words:var(--wash-data-3-text)}
+.ir-wash-data-4{background-color:var(--wash-data-4)!important;color:var(--wash-data-4-text)!important;--ir-wash-edge:var(--wash-data-4-edge);--ir-wash-words:var(--wash-data-4-text)}
+.ir-wash-data-5{background-color:var(--wash-data-5)!important;color:var(--wash-data-5-text)!important;--ir-wash-edge:var(--wash-data-5-edge);--ir-wash-words:var(--wash-data-5-text)}
+.ir-wash-data-6{background-color:var(--wash-data-6)!important;color:var(--wash-data-6-text)!important;--ir-wash-edge:var(--wash-data-6-edge);--ir-wash-words:var(--wash-data-6-text)}
+.ir-wash-data-7{background-color:var(--wash-data-7)!important;color:var(--wash-data-7-text)!important;--ir-wash-edge:var(--wash-data-7-edge);--ir-wash-words:var(--wash-data-7-text)}
+.ir-wash-data-8{background-color:var(--wash-data-8)!important;color:var(--wash-data-8-text)!important;--ir-wash-edge:var(--wash-data-8-edge);--ir-wash-words:var(--wash-data-8-text)}
 .ir-outline-none{border-color:var(--edge-none)!important}
 .ir-outline-faint{border-color:var(--edge-faint)!important}
 .ir-outline-strong{border-color:var(--edge-strong)!important}
@@ -1216,6 +1338,8 @@ ir-button>button.ir\:w-full:has(+[data-ir-reason]:not([popover])){width:var(--ir
 .ir-track-faint{--ir-track:var(--edge-faint);--ir-thumb:var(--pick-surface)}
 .ir-track-strong{--ir-track:var(--edge-strong);--ir-thumb:var(--pick-surface)}
 .ir-track-tone{--ir-track:var(--edge-tone);--ir-thumb:var(--pick-surface)}
+.ir-controlsize-small{--tap-min:var(--controlsize-small);--button-height:var(--controlsize-small);--control-height:var(--controlsize-small);--text-body:var(--controlsize-text-small);--button-size:var(--controlsize-text-small);--tick-size:var(--controlsize-mark-small);--radio-size:var(--controlsize-mark-small);--switch-width:var(--controlsize-switch-width-small);--switch-height:var(--controlsize-switch-height-small);--switch-thumb:calc(var(--controlsize-switch-height-small) - var(--tier-border-width) * 2 - var(--space-1));--button-padding-inline:var(--controlsize-padding-small);--icon-size:var(--controlsize-icon-small)}
+.ir-controlsize-large{--tap-min:var(--controlsize-large);--button-height:var(--controlsize-large);--control-height:var(--controlsize-large);--text-body:var(--controlsize-text-large);--button-size:var(--controlsize-text-large);--tick-size:var(--controlsize-mark-large);--radio-size:var(--controlsize-mark-large);--switch-width:var(--controlsize-switch-width-large);--switch-height:var(--controlsize-switch-height-large);--switch-thumb:calc(var(--controlsize-switch-height-large) - var(--tier-border-width) * 2 - var(--space-1));--button-padding-inline:var(--controlsize-padding-large);--icon-size:var(--controlsize-icon-large)}
 @media (width >= 40rem){
 .ir\:sm\:ir-gap-0{gap:var(--space-0)!important}
 .ir\:sm\:ir-gap-1{gap:var(--space-1)!important}
@@ -2178,6 +2302,9 @@ ir-button>button.ir\:w-full:has(+[data-ir-reason]:not([popover])){width:var(--ir
   --chosen-surface: initial;
   --chosen-text: initial;
   --chosen-line: initial;
+  --day-picked-surface: initial;
+  --day-picked-text: initial;
+  --day-picked-line: initial;
   --nav-current-surface: initial;
   --nav-current-text: initial;
   --nav-current-mark: initial;
@@ -2189,6 +2316,7 @@ ir-button>button.ir\:w-full:has(+[data-ir-reason]:not([popover])){width:var(--ir
   --badge-surface: #FFFFFF;
   --mark-surface: #FFFFFF;
   --avatar-surface: #FFFFFF;
+  --tip-surface: #FFFFFF;
   --field-surface: #FFFFFF;
   --pick-surface: #FFFFFF;
   --color-raised: #FFFFFF;
@@ -2229,12 +2357,23 @@ ir-button>button.ir\:w-full:has(+[data-ir-reason]:not([popover])){width:var(--ir
   --toggle-surface: #FFFFFF;
   --wash-success: #FFFFFF;
   --wash-warning: #FFFFFF;
+  --wash-info: #FFFFFF;
+  --wash-pale: #FFFFFF;
+  --wash-data-1: #FFFFFF;
+  --wash-data-2: #FFFFFF;
+  --wash-data-3: #FFFFFF;
+  --wash-data-4: #FFFFFF;
+  --wash-data-5: #FFFFFF;
+  --wash-data-6: #FFFFFF;
+  --wash-data-7: #FFFFFF;
+  --wash-data-8: #FFFFFF;
   --color-muted: var(--print-muted);
   --button-text: var(--print-ink);
   --badge-text: var(--print-ink);
   --color-danger: var(--print-ink);
   --mark-text: var(--print-ink);
   --avatar-text: var(--print-ink);
+  --tip-text: var(--print-ink);
   --color-action: var(--print-action);
   --color-success: var(--print-ink);
   --color-warning: var(--print-ink);
@@ -2272,6 +2411,16 @@ ir-button>button.ir\:w-full:has(+[data-ir-reason]:not([popover])){width:var(--ir
   --button-warning-press-text: var(--print-ink);
   --wash-success-text: var(--print-ink);
   --wash-warning-text: var(--print-ink);
+  --wash-info-text: var(--print-ink);
+  --wash-pale-text: var(--print-ink);
+  --wash-data-1-text: var(--print-ink);
+  --wash-data-2-text: var(--print-ink);
+  --wash-data-3-text: var(--print-ink);
+  --wash-data-4-text: var(--print-ink);
+  --wash-data-5-text: var(--print-ink);
+  --wash-data-6-text: var(--print-ink);
+  --wash-data-7-text: var(--print-ink);
+  --wash-data-8-text: var(--print-ink);
   --field-line: var(--print-line);
   --pick-line: var(--print-line);
   --button-border-color: var(--print-line);
@@ -2315,7 +2464,7 @@ ir-button>button.ir\:w-full:has(+[data-ir-reason]:not([popover])){width:var(--ir
 @page { margin: 18mm; }
 
 @layer inregister {
-:is(ir-bar, ir-busy, ir-button, ir-checkbox, ir-colour-field, ir-date-field, ir-day-grid, ir-dialog, ir-drawer, ir-field-error, ir-field-hint, ir-field-label, ir-file-field, ir-form, ir-number-field, ir-option, ir-overlay, ir-radio, ir-select, ir-skip-link, ir-slider, ir-suggestions, ir-switch, ir-text-area, ir-text-field, ir-time-field, ir-toggle-button):not([data-ir-print="show"], [data-ir-print="only"]){display:none!important}
+:is(ir-bar, ir-busy, ir-button, ir-checkbox, ir-colour-field, ir-date-field, ir-day-grid, ir-dialog, ir-drawer, ir-field-error, ir-field-hint, ir-field-label, ir-file-field, ir-file-preview, ir-form, ir-number-field, ir-option, ir-overlay, ir-radio, ir-segment-field, ir-select, ir-skip-link, ir-slider, ir-suggestions, ir-switch, ir-text-area, ir-text-field, ir-time-field, ir-toggle-button):not([data-ir-print="show"], [data-ir-print="only"]){display:none!important}
 [data-ir-print="hide"]{display:none!important}
 :is([data-ir-print="show"], [data-ir-print="only"]) > dialog{display:block!important;position:static!important;inset:auto!important;inline-size:auto!important;block-size:auto!important;max-inline-size:none!important;max-block-size:none!important;margin:0!important;overflow:visible!important;translate:none!important;transform:none!important;opacity:1!important;box-shadow:none!important}
 :is([data-ir-print="show"], [data-ir-print="only"]) > dialog::backdrop{display:none!important}
@@ -2330,5 +2479,5 @@ a[href]:not([href^="#"])::after{content:" (" attr(href) ")";overflow-wrap:anywhe
 
 /* Its mark (0051). */
 :where(:root, :host) {
-  --ir-brands: "jc-kirwan 4defd000ade0";
+  --ir-brands: "jc-kirwan d2de3f831a0a";
 }

@@ -32,118 +32,13 @@
       "name": "amount",
       "level": "atom",
       "kind": "coded",
-      "control": "data",
-      "props": {
-        "type": "object",
-        "properties": {
-          "value": {
-            "type": "number"
-          },
-          "kind": {
-            "enum": [
-              "number",
-              "money",
-              "percent"
-            ]
-          },
-          "currency": {
-            "type": "string"
-          },
-          "size": {
-            "scale": "size",
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "weight": {
-            "scale": "weight",
-            "enum": [
-              "regular",
-              "medium",
-              "semibold",
-              "bold",
-              "heavy"
-            ]
-          },
-          "face": {
-            "scale": "face",
-            "enum": [
-              "body",
-              "heading",
-              "code",
-              "display"
-            ]
-          },
-          "tone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "align": {
-            "enum": [
-              "start",
-              "center",
-              "end"
-            ]
-          },
-          "numbers": {
-            "enum": [
-              "tabular",
-              "proportional"
-            ]
-          }
-        },
-        "required": [
-          "value"
-        ]
-      }
+      "control": "data"
     },
     "announce": {
       "name": "announce",
       "level": "atom",
       "kind": "coded",
       "control": "output",
-      "props": {
-        "type": "object",
-        "properties": {
-          "urgency": {
-            "enum": [
-              "polite",
-              "now"
-            ]
-          },
-          "says": {
-            "type": "string"
-          }
-        },
-        "required": []
-      },
       "text": {
         "text": {
           "shape": "plain",
@@ -156,18 +51,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "audio",
-      "props": {
-        "type": "object",
-        "properties": {
-          "src": {
-            "type": "string",
-            "format": "address"
-          }
-        },
-        "required": [
-          "src"
-        ]
-      },
       "text": {
         "label": {
           "shape": "plain",
@@ -180,87 +63,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "span",
-      "props": {
-        "type": "object",
-        "properties": {
-          "src": {
-            "type": "string",
-            "format": "address"
-          },
-          "fill": {
-            "scale": "fill",
-            "enum": [
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "round": {
-            "scale": "radius",
-            "enum": [
-              "none",
-              "control",
-              "card",
-              "round",
-              "none-2",
-              "none-4",
-              "none-5"
-            ]
-          },
-          "width": {
-            "scale": "media",
-            "enum": [
-              "icon",
-              "avatar",
-              "thumb",
-              "card",
-              "full",
-              "logo",
-              "headshot"
-            ]
-          },
-          "size": {
-            "scale": "size",
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "weight": {
-            "scale": "weight",
-            "enum": [
-              "regular",
-              "medium",
-              "semibold",
-              "bold",
-              "heavy"
-            ]
-          },
-          "outline": {
-            "scale": "edge",
-            "enum": [
-              "none",
-              "faint",
-              "strong",
-              "tone"
-            ]
-          }
-        },
-        "required": []
-      },
       "text": {
         "name": {
           "shape": "plain",
@@ -286,134 +88,6 @@
           "shape": "plain",
           "required": false
         }
-      },
-      "props": {
-        "type": "object",
-        "properties": {
-          "fill": {
-            "scale": "fill",
-            "enum": [
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "size": {
-            "scale": "size",
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "face": {
-            "scale": "face",
-            "enum": [
-              "body",
-              "heading",
-              "code",
-              "display"
-            ]
-          },
-          "weight": {
-            "scale": "weight",
-            "enum": [
-              "regular",
-              "medium",
-              "semibold",
-              "bold",
-              "heavy"
-            ]
-          },
-          "round": {
-            "scale": "radius",
-            "enum": [
-              "none",
-              "control",
-              "card",
-              "round",
-              "none-2",
-              "none-4",
-              "none-5"
-            ]
-          },
-          "paddinginline": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingblock": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "dashed": {
-            "type": "boolean"
-          },
-          "wash": {
-            "scale": "wash",
-            "enum": [
-              "muted",
-              "danger",
-              "clear",
-              "action",
-              "success",
-              "warning",
-              "scrim",
-              "solid"
-            ]
-          },
-          "outline": {
-            "scale": "edge",
-            "enum": [
-              "none",
-              "faint",
-              "strong",
-              "tone"
-            ]
-          }
-        },
-        "required": []
       }
     },
     "bar": {
@@ -421,99 +95,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "self",
-      "props": {
-        "type": "object",
-        "properties": {
-          "stick": {
-            "enum": [
-              "top",
-              "bottom"
-            ]
-          },
-          "hug": {
-            "type": "boolean"
-          },
-          "bare": {
-            "type": "boolean"
-          },
-          "edge": {
-            "enum": [
-              "line",
-              "none"
-            ]
-          },
-          "surface": {
-            "scale": "surface",
-            "enum": [
-              "page",
-              "raised",
-              "overlay",
-              "inverse"
-            ]
-          },
-          "padding": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddinginline": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingblock": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          }
-        },
-        "required": []
-      },
       "children": "free",
       "slots": [
         "body"
@@ -525,75 +106,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "self",
-      "props": {
-        "type": "object",
-        "properties": {
-          "brand": {
-            "type": "string",
-            "format": "brand"
-          },
-          "padding": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddinginline": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingblock": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          }
-        },
-        "required": [
-          "brand"
-        ]
-      },
       "slots": [
         "body"
       ],
@@ -604,22 +116,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "div",
-      "props": {
-        "type": "object",
-        "properties": {
-          "size": {
-            "scale": "icon",
-            "enum": [
-              "tiny",
-              "small",
-              "regular",
-              "large",
-              "huge"
-            ]
-          }
-        },
-        "required": []
-      },
       "text": {
         "label": {
           "shape": "plain",
@@ -633,368 +129,15 @@
       "level": "atom",
       "kind": "coded",
       "control": "button",
-      "props": {
-        "type": "object",
-        "properties": {
-          "field": {
-            "type": "string"
-          },
-          "submits": {
-            "type": "boolean"
-          },
-          "cover": {
-            "type": "boolean"
-          },
-          "density": {
-            "scale": "density",
-            "enum": [
-              "compact",
-              "regular",
-              "roomy"
-            ]
-          },
-          "emphasis": {
-            "scale": "emphasis",
-            "enum": [
-              "primary",
-              "secondary",
-              "quiet",
-              "danger",
-              "success",
-              "warning",
-              "text"
-            ]
-          },
-          "size": {
-            "scale": "size",
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "wash": {
-            "scale": "wash",
-            "enum": [
-              "muted",
-              "danger",
-              "clear",
-              "action",
-              "success",
-              "warning",
-              "scrim",
-              "solid"
-            ]
-          },
-          "outline": {
-            "scale": "edge",
-            "enum": [
-              "none",
-              "faint",
-              "strong",
-              "tone"
-            ]
-          },
-          "weight": {
-            "scale": "weight",
-            "enum": [
-              "regular",
-              "medium",
-              "semibold",
-              "bold",
-              "heavy"
-            ]
-          },
-          "tone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "face": {
-            "scale": "face",
-            "enum": [
-              "body",
-              "heading",
-              "code",
-              "display"
-            ]
-          },
-          "tracking": {
-            "scale": "tracking",
-            "enum": [
-              "tight",
-              "normal",
-              "wide",
-              "wide-plus",
-              "wider"
-            ]
-          },
-          "leading": {
-            "scale": "leading",
-            "enum": [
-              "tight",
-              "snug",
-              "snug-plus",
-              "normal",
-              "normal-plus",
-              "loose"
-            ]
-          },
-          "case": {
-            "enum": [
-              "none",
-              "upper",
-              "lower",
-              "title"
-            ]
-          },
-          "icon": {
-            "type": "string",
-            "format": "icon"
-          },
-          "iconplace": {
-            "enum": [
-              "start",
-              "end"
-            ]
-          },
-          "done": {
-            "type": "boolean"
-          },
-          "iconalone": {
-            "type": "boolean"
-          },
-          "iconframe": {
-            "enum": [
-              "square",
-              "padded"
-            ]
-          },
-          "round": {
-            "scale": "radius",
-            "enum": [
-              "none",
-              "control",
-              "card",
-              "round",
-              "none-2",
-              "none-4",
-              "none-5"
-            ]
-          },
-          "move": {
-            "enum": [
-              "up",
-              "down"
-            ]
-          },
-          "fieldheight": {
-            "type": "boolean"
-          },
-          "iconsize": {
-            "scale": "icon",
-            "enum": [
-              "tiny",
-              "small",
-              "regular",
-              "large",
-              "huge"
-            ]
-          },
-          "icontone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "cardhover": {
-            "enum": [
-              "none",
-              "nudge"
-            ]
-          },
-          "reach": {
-            "enum": [
-              "tap",
-              "words"
-            ]
-          },
-          "disabled": {
-            "type": "boolean"
-          },
-          "dashed": {
-            "type": "boolean"
-          },
-          "padded": {
-            "type": "boolean"
-          },
-          "badgecount": {
-            "type": "number"
-          },
-          "badgetone": {
-            "scale": "wash",
-            "enum": [
-              "muted",
-              "danger",
-              "clear",
-              "action",
-              "success",
-              "warning",
-              "scrim",
-              "solid"
-            ]
-          },
-          "tap": {
-            "scale": "tap",
-            "enum": [
-              "compact",
-              "roomy"
-            ]
-          },
-          "expands": {
-            "type": "boolean"
-          },
-          "arrow": {
-            "enum": [
-              "show",
-              "none"
-            ]
-          },
-          "maxwidth": {
-            "scale": "maxwidth",
-            "enum": [
-              "tiny",
-              "short",
-              "narrow",
-              "regular",
-              "wide",
-              "full"
-            ]
-          },
-          "shadow": {
-            "scale": "shadow",
-            "enum": [
-              "none",
-              "low",
-              "raised",
-              "floating",
-              "top"
-            ]
-          },
-          "nowrap": {
-            "type": "boolean"
-          },
-          "align": {
-            "enum": [
-              "center",
-              "start"
-            ]
-          },
-          "gap": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddinginline": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingblock": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "arrowicon": {
-            "type": "string",
-            "format": "icon"
-          }
-        },
-        "required": []
-      },
       "text": {
+        "spokenlabel": {
+          "shape": "plain",
+          "required": false
+        },
+        "description": {
+          "shape": "plain",
+          "required": false
+        },
         "label": {
           "shape": "plain",
           "required": true
@@ -1004,6 +147,10 @@
           "required": false
         },
         "badgelabel": {
+          "shape": "plain",
+          "required": false
+        },
+        "hint": {
           "shape": "plain",
           "required": false
         },
@@ -1026,206 +173,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "self",
-      "props": {
-        "type": "object",
-        "properties": {
-          "emphasis": {
-            "enum": [
-              "normal",
-              "picked",
-              "plain",
-              "dashed",
-              "overlay",
-              "menu",
-              "tip",
-              "bare",
-              "raised"
-            ]
-          },
-          "picked": {
-            "type": "boolean"
-          },
-          "react": {
-            "enum": [
-              "none",
-              "lift"
-            ]
-          },
-          "tone": {
-            "enum": [
-              "none",
-              "info",
-              "success",
-              "warning",
-              "danger"
-            ]
-          },
-          "labelledby": {
-            "type": "string"
-          },
-          "kind": {
-            "enum": [
-              "article",
-              "status"
-            ]
-          },
-          "gap": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "padding": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddinginline": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingblock": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingstart": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingend": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "maxwidth": {
-            "scale": "maxwidth",
-            "enum": [
-              "tiny",
-              "short",
-              "narrow",
-              "regular",
-              "wide",
-              "full"
-            ]
-          },
-          "shadow": {
-            "scale": "shadow",
-            "responsive": true,
-            "enum": [
-              "none",
-              "low",
-              "raised",
-              "floating",
-              "top"
-            ]
-          },
-          "round": {
-            "scale": "radius",
-            "responsive": true,
-            "enum": [
-              "none",
-              "control",
-              "card",
-              "round",
-              "none-2",
-              "none-4",
-              "none-5"
-            ]
-          }
-        },
-        "required": []
-      },
       "text": {
         "label": {
           "shape": "plain",
@@ -1242,146 +189,15 @@
       "level": "atom",
       "kind": "coded",
       "control": "input",
-      "props": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          },
-          "checked": {
-            "type": "boolean"
-          },
-          "mixed": {
-            "type": "boolean"
-          },
-          "required": {
-            "type": "boolean"
-          },
-          "field": {
-            "type": "string"
-          },
-          "disabled": {
-            "type": "boolean"
-          },
-          "tap": {
-            "scale": "tap",
-            "enum": [
-              "compact",
-              "roomy"
-            ]
-          },
-          "tone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "size": {
-            "scale": "size",
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "weight": {
-            "scale": "weight",
-            "enum": [
-              "regular",
-              "medium",
-              "semibold",
-              "bold",
-              "heavy"
-            ]
-          },
-          "leading": {
-            "scale": "leading",
-            "enum": [
-              "tight",
-              "snug",
-              "snug-plus",
-              "normal",
-              "normal-plus",
-              "loose"
-            ]
-          },
-          "tracking": {
-            "scale": "tracking",
-            "enum": [
-              "tight",
-              "normal",
-              "wide",
-              "wide-plus",
-              "wider"
-            ]
-          },
-          "gap": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "drawn": {
-            "type": "boolean"
-          },
-          "controlplace": {
-            "enum": [
-              "start",
-              "end"
-            ]
-          },
-          "icon": {
-            "type": "string",
-            "format": "icon"
-          },
-          "labelunseen": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "name"
-        ]
-      },
       "text": {
+        "spokenlabel": {
+          "shape": "plain",
+          "required": false
+        },
+        "description": {
+          "shape": "plain",
+          "required": false
+        },
         "label": {
           "shape": "plain",
           "required": true
@@ -1423,31 +239,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "input",
-      "props": {
-        "type": "object",
-        "properties": {
-          "field": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          },
-          "tap": {
-            "scale": "tap",
-            "enum": [
-              "compact",
-              "roomy"
-            ]
-          }
-        },
-        "required": [
-          "field",
-          "name"
-        ]
-      },
       "events": {
         "change": {
           "type": "object",
@@ -1468,201 +259,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "self",
-      "props": {
-        "type": "object",
-        "properties": {
-          "min": {
-            "enum": [
-              "regular",
-              "wide",
-              "full"
-            ]
-          },
-          "columns": {
-            "type": "string",
-            "format": "columns"
-          },
-          "proportions": {
-            "enum": [
-              "1:1",
-              "1:2",
-              "1:3",
-              "1:4",
-              "2:1",
-              "3:1",
-              "4:1",
-              "3:9",
-              "4:8",
-              "5:7",
-              "6:6",
-              "7:5",
-              "8:4",
-              "9:3",
-              "3:4",
-              "4:3",
-              "side:rest",
-              "rest:side"
-            ]
-          },
-          "sidewidth": {
-            "scale": "maxwidth",
-            "enum": [
-              "tiny",
-              "short",
-              "narrow",
-              "regular",
-              "wide",
-              "full"
-            ]
-          },
-          "split": {
-            "enum": [
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "2xl"
-            ]
-          },
-          "frame": {
-            "scale": "frame",
-            "enum": [
-              "narrow",
-              "regular",
-              "wide",
-              "wider"
-            ]
-          },
-          "stick": {
-            "enum": [
-              "none",
-              "first",
-              "last"
-            ]
-          },
-          "gap": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "gapinline": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "gapblock": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "padding": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddinginline": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingblock": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          }
-        },
-        "required": []
-      },
       "slots": [
         "items"
       ],
@@ -1673,97 +269,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "self",
-      "props": {
-        "type": "object",
-        "properties": {
-          "max": {
-            "enum": [
-              "sm",
-              "md",
-              "lg",
-              "xl",
-              "2xl",
-              "full"
-            ]
-          },
-          "widen": {
-            "enum": [
-              "step",
-              "fill"
-            ]
-          },
-          "frame": {
-            "scale": "frame",
-            "enum": [
-              "narrow",
-              "regular",
-              "wide",
-              "wider"
-            ]
-          },
-          "padding": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddinginline": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingblock": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          }
-        },
-        "required": []
-      },
       "slots": [
         "body"
       ],
@@ -1774,99 +279,11 @@
       "level": "atom",
       "kind": "coded",
       "control": "input",
-      "props": {
-        "type": "object",
-        "properties": {
-          "field": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          },
-          "min": {
-            "type": "string"
-          },
-          "max": {
-            "type": "string"
-          },
-          "required": {
-            "type": "boolean"
-          },
-          "disabled": {
-            "type": "boolean"
-          },
-          "tap": {
-            "scale": "tap",
-            "enum": [
-              "compact",
-              "roomy"
-            ]
-          },
-          "maxwidth": {
-            "scale": "maxwidth",
-            "enum": [
-              "tiny",
-              "short",
-              "narrow",
-              "regular",
-              "wide",
-              "full"
-            ]
-          },
-          "fullwidth": {
-            "type": "boolean"
-          },
-          "look": {
-            "enum": [
-              "outlined",
-              "filled",
-              "underlined"
-            ]
-          },
-          "paddingblock": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "size": {
-            "scale": "size",
-            "responsive": true,
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          }
-        },
-        "required": [
-          "field",
-          "name"
-        ]
-      },
+      "slots": [
+        "start",
+        "end"
+      ],
+      "children": "free",
       "events": {
         "change": {
           "type": "object",
@@ -1881,6 +298,10 @@
         }
       },
       "text": {
+        "label": {
+          "shape": "plain",
+          "required": false
+        },
         "reason": {
           "shape": "plain",
           "required": false
@@ -1892,173 +313,22 @@
       "name": "date-time",
       "level": "atom",
       "kind": "coded",
-      "control": "time",
-      "props": {
-        "type": "object",
-        "properties": {
-          "value": {
-            "type": "string"
-          },
-          "show": {
-            "enum": [
-              "date",
-              "time",
-              "both",
-              "month"
-            ]
-          },
-          "size": {
-            "scale": "size",
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "weight": {
-            "scale": "weight",
-            "enum": [
-              "regular",
-              "medium",
-              "semibold",
-              "bold",
-              "heavy"
-            ]
-          },
-          "face": {
-            "scale": "face",
-            "enum": [
-              "body",
-              "heading",
-              "code",
-              "display"
-            ]
-          },
-          "tone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "align": {
-            "enum": [
-              "start",
-              "center",
-              "end"
-            ]
-          },
-          "clamp": {
-            "enum": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              6
-            ]
-          },
-          "truncate": {
-            "type": "boolean"
-          },
-          "numbers": {
-            "enum": [
-              "tabular",
-              "proportional"
-            ]
-          }
-        },
-        "required": [
-          "value"
-        ]
-      }
+      "control": "time"
     },
     "day-grid": {
       "name": "day-grid",
       "level": "atom",
       "kind": "coded",
       "control": "table",
-      "props": {
-        "type": "object",
-        "properties": {
-          "month": {
-            "type": "string",
-            "format": "changing"
-          },
-          "pick": {
-            "enum": [
-              "one",
-              "range"
-            ]
-          },
-          "start": {
-            "type": "string"
-          },
-          "end": {
-            "type": "string"
-          },
-          "min": {
-            "type": "string"
-          },
-          "max": {
-            "type": "string"
-          },
-          "unavailable": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "date": {
-                  "type": "string"
-                },
-                "to": {
-                  "type": "string"
-                },
-                "reason": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "date",
-                "reason"
-              ]
-            }
-          },
-          "tap": {
-            "scale": "tap",
-            "enum": [
-              "compact",
-              "roomy"
-            ]
-          }
-        },
-        "required": [
-          "month"
-        ]
-      },
       "text": {
+        "weekheading": {
+          "shape": "plain",
+          "required": false
+        },
+        "reason": {
+          "shape": "plain",
+          "required": false
+        },
         "startprompt": {
           "shape": "plain",
           "required": false
@@ -2077,11 +347,18 @@
             },
             "end": {
               "type": "string"
+            },
+            "days": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           "required": [
             "start",
-            "end"
+            "end",
+            "days"
           ]
         },
         "month": {
@@ -2095,12 +372,20 @@
             },
             "next": {
               "type": "string"
+            },
+            "year": {
+              "type": "string"
+            },
+            "monthofyear": {
+              "type": "string"
             }
           },
           "required": [
             "month",
             "previous",
-            "next"
+            "next",
+            "year",
+            "monthofyear"
           ]
         }
       },
@@ -2111,36 +396,14 @@
       "level": "atom",
       "kind": "coded",
       "control": "details",
-      "props": {
-        "type": "object",
-        "properties": {
-          "open": {
-            "type": "boolean"
-          },
-          "group": {
-            "type": "string"
-          },
-          "icon": {
-            "type": "string",
-            "format": "icon"
-          },
-          "disabled": {
-            "type": "boolean"
-          },
-          "tap": {
-            "scale": "tap",
-            "enum": [
-              "compact",
-              "roomy"
-            ]
-          }
-        },
-        "required": []
-      },
       "text": {
         "summary": {
           "shape": "plain",
           "required": true
+        },
+        "description": {
+          "shape": "plain",
+          "required": false
         },
         "reason": {
           "shape": "plain",
@@ -2169,85 +432,13 @@
       "name": "divider",
       "level": "atom",
       "kind": "coded",
-      "control": "hr",
-      "props": {
-        "type": "object",
-        "properties": {
-          "length": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "tone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "line": {
-            "enum": [
-              "solid",
-              "dashed",
-              "gradient"
-            ]
-          },
-          "direction": {
-            "enum": [
-              "across",
-              "down"
-            ]
-          }
-        },
-        "required": []
-      }
+      "control": "hr"
     },
     "field-error": {
       "name": "field-error",
       "level": "atom",
       "kind": "coded",
       "control": "p",
-      "props": {
-        "type": "object",
-        "properties": {
-          "for": {
-            "type": "string",
-            "format": "field"
-          }
-        },
-        "required": [
-          "for"
-        ]
-      },
       "text": {
         "text": {
           "shape": "plain",
@@ -2270,94 +461,6 @@
       "slots": [
         "body"
       ],
-      "props": {
-        "type": "object",
-        "properties": {
-          "look": {
-            "enum": [
-              "framed",
-              "bare"
-            ]
-          },
-          "gap": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "padding": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddinginline": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingblock": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          }
-        },
-        "required": []
-      },
       "children": "stable"
     },
     "field-hint": {
@@ -2365,18 +468,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "p",
-      "props": {
-        "type": "object",
-        "properties": {
-          "for": {
-            "type": "string",
-            "format": "field"
-          }
-        },
-        "required": [
-          "for"
-        ]
-      },
       "text": {
         "text": {
           "shape": "plain",
@@ -2390,87 +481,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "label",
-      "props": {
-        "type": "object",
-        "properties": {
-          "for": {
-            "type": "string",
-            "format": "field"
-          },
-          "required": {
-            "type": "boolean"
-          },
-          "size": {
-            "scale": "size",
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "weight": {
-            "scale": "weight",
-            "enum": [
-              "regular",
-              "medium",
-              "semibold",
-              "bold",
-              "heavy"
-            ]
-          },
-          "face": {
-            "scale": "face",
-            "enum": [
-              "body",
-              "heading",
-              "code",
-              "display"
-            ]
-          },
-          "tone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "align": {
-            "enum": [
-              "start",
-              "center",
-              "end"
-            ]
-          },
-          "unseen": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "for"
-        ]
-      },
       "text": {
         "text": {
           "shape": "plain",
@@ -2500,72 +510,12 @@
       "level": "atom",
       "kind": "coded",
       "control": "input",
-      "props": {
-        "type": "object",
-        "properties": {
-          "field": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "accept": {
-            "type": "string"
-          },
-          "required": {
-            "type": "boolean"
-          },
-          "drawn": {
-            "enum": [
-              "field",
-              "button"
-            ]
-          },
-          "emphasis": {
-            "scale": "emphasis",
-            "enum": [
-              "primary",
-              "secondary",
-              "quiet",
-              "danger",
-              "success",
-              "warning",
-              "text"
-            ]
-          },
-          "icon": {
-            "type": "string",
-            "format": "icon"
-          },
-          "iconalone": {
-            "type": "boolean"
-          },
-          "tap": {
-            "scale": "tap",
-            "enum": [
-              "compact",
-              "roomy"
-            ]
-          },
-          "maxwidth": {
-            "scale": "maxwidth",
-            "enum": [
-              "tiny",
-              "short",
-              "narrow",
-              "regular",
-              "wide",
-              "full"
-            ]
-          }
-        },
-        "required": [
-          "field",
-          "name"
-        ]
-      },
       "text": {
         "button": {
+          "shape": "plain",
+          "required": false
+        },
+        "reason": {
           "shape": "plain",
           "required": false
         }
@@ -2585,6 +535,13 @@
       },
       "print": "hidden"
     },
+    "file-preview": {
+      "name": "file-preview",
+      "level": "atom",
+      "kind": "coded",
+      "control": "self",
+      "print": "hidden"
+    },
     "form": {
       "name": "form",
       "level": "atom",
@@ -2599,6 +556,11 @@
           "type": "object",
           "properties": {},
           "required": []
+        },
+        "reset": {
+          "type": "object",
+          "properties": {},
+          "required": []
         }
       },
       "print": "hidden"
@@ -2608,122 +570,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "h2",
-      "props": {
-        "type": "object",
-        "properties": {
-          "rank": {
-            "enum": [
-              1,
-              2,
-              3,
-              4
-            ]
-          },
-          "size": {
-            "scale": "size",
-            "responsive": true,
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "weight": {
-            "scale": "weight",
-            "enum": [
-              "regular",
-              "medium",
-              "semibold",
-              "bold",
-              "heavy"
-            ]
-          },
-          "face": {
-            "scale": "face",
-            "enum": [
-              "body",
-              "heading",
-              "code",
-              "display"
-            ]
-          },
-          "tone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "leading": {
-            "scale": "leading",
-            "responsive": true,
-            "enum": [
-              "tight",
-              "snug",
-              "snug-plus",
-              "normal",
-              "normal-plus",
-              "loose"
-            ]
-          },
-          "tracking": {
-            "scale": "tracking",
-            "enum": [
-              "tight",
-              "normal",
-              "wide",
-              "wide-plus",
-              "wider"
-            ]
-          },
-          "case": {
-            "enum": [
-              "none",
-              "upper",
-              "lower",
-              "title"
-            ]
-          },
-          "align": {
-            "enum": [
-              "start",
-              "center",
-              "end"
-            ],
-            "responsive": true
-          },
-          "icon": {
-            "type": "string",
-            "format": "icon"
-          },
-          "unseen": {
-            "type": "boolean"
-          }
-        },
-        "required": []
-      },
       "text": {
         "text": {
           "shape": "plain",
@@ -2748,93 +594,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "span",
-      "props": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "format": "icon"
-          },
-          "tone": {
-            "enum": [
-              "none",
-              "info",
-              "success",
-              "warning",
-              "danger"
-            ]
-          },
-          "iconsize": {
-            "scale": "icon",
-            "enum": [
-              "tiny",
-              "small",
-              "regular",
-              "large",
-              "huge"
-            ]
-          },
-          "icontone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "framed": {
-            "type": "boolean"
-          },
-          "wash": {
-            "scale": "wash",
-            "enum": [
-              "muted",
-              "danger",
-              "clear",
-              "action",
-              "success",
-              "warning",
-              "scrim",
-              "solid"
-            ]
-          },
-          "fill": {
-            "scale": "fill",
-            "enum": [
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "cardhover": {
-            "enum": [
-              "none",
-              "nudge",
-              "action"
-            ]
-          }
-        },
-        "required": []
-      },
       "text": {
         "label": {
           "shape": "plain",
@@ -2847,153 +606,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "img",
-      "props": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "format": "image"
-          },
-          "picture": {
-            "type": "object",
-            "properties": {
-              "src": {
-                "type": "string",
-                "format": "address"
-              },
-              "alt": {
-                "type": "string"
-              },
-              "width": {
-                "type": "number"
-              },
-              "height": {
-                "type": "number"
-              }
-            },
-            "required": [
-              "src",
-              "alt"
-            ]
-          },
-          "fit": {
-            "enum": [
-              "cover",
-              "contain"
-            ]
-          },
-          "ratio": {
-            "scale": "ratio",
-            "enum": [
-              "square",
-              "wide",
-              "classic",
-              "tall",
-              "portrait",
-              "logo"
-            ]
-          },
-          "round": {
-            "scale": "radius",
-            "enum": [
-              "none",
-              "control",
-              "card",
-              "round",
-              "none-2",
-              "none-4",
-              "none-5"
-            ]
-          },
-          "width": {
-            "scale": "media",
-            "enum": [
-              "icon",
-              "avatar",
-              "thumb",
-              "card",
-              "full",
-              "logo",
-              "headshot"
-            ]
-          },
-          "maxheight": {
-            "scale": "mediaheight",
-            "enum": [
-              "short",
-              "regular",
-              "tall"
-            ]
-          },
-          "place": {
-            "enum": [
-              "center",
-              "top",
-              "bottom",
-              "start",
-              "end",
-              "top-start",
-              "top-end",
-              "bottom-start",
-              "bottom-end"
-            ]
-          },
-          "ring": {
-            "scale": "ring",
-            "enum": [
-              "none",
-              "thin",
-              "thick"
-            ]
-          },
-          "glow": {
-            "scale": "glow",
-            "enum": [
-              "none",
-              "soft",
-              "strong"
-            ]
-          },
-          "backing": {
-            "scale": "surface",
-            "enum": [
-              "page",
-              "raised",
-              "overlay",
-              "inverse"
-            ]
-          },
-          "padding": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "presses": {
-            "type": "boolean"
-          },
-          "loads": {
-            "type": "boolean"
-          },
-          "fitscreen": {
-            "type": "boolean"
-          }
-        },
-        "required": []
-      },
       "events": {
         "press": {
           "type": "object",
@@ -3017,22 +629,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "code",
-      "props": {
-        "type": "object",
-        "properties": {
-          "weight": {
-            "scale": "weight",
-            "enum": [
-              "regular",
-              "medium",
-              "semibold",
-              "bold",
-              "heavy"
-            ]
-          }
-        },
-        "required": []
-      },
       "text": {
         "code": {
           "shape": "plain",
@@ -3057,52 +653,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "self",
-      "props": {
-        "type": "object",
-        "properties": {
-          "hug": {
-            "type": "boolean"
-          },
-          "width": {
-            "scale": "media",
-            "enum": [
-              "icon",
-              "avatar",
-              "thumb",
-              "card",
-              "full",
-              "logo",
-              "headshot"
-            ]
-          },
-          "inset": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "stretch": {
-            "type": "boolean"
-          },
-          "overhang": {
-            "type": "boolean"
-          }
-        },
-        "required": []
-      },
       "children": "free",
       "slots": [
         "fill",
@@ -3122,172 +672,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "a",
-      "props": {
-        "type": "object",
-        "properties": {
-          "to": {
-            "type": "string",
-            "format": "route"
-          },
-          "size": {
-            "scale": "size",
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "weight": {
-            "scale": "weight",
-            "enum": [
-              "regular",
-              "medium",
-              "semibold",
-              "bold",
-              "heavy"
-            ]
-          },
-          "face": {
-            "scale": "face",
-            "enum": [
-              "body",
-              "heading",
-              "code",
-              "display"
-            ]
-          },
-          "tone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "cover": {
-            "type": "boolean"
-          },
-          "cardhover": {
-            "enum": [
-              "none",
-              "nudge",
-              "action"
-            ]
-          },
-          "opens": {
-            "enum": [
-              "here",
-              "new"
-            ]
-          },
-          "tracking": {
-            "scale": "tracking",
-            "enum": [
-              "tight",
-              "normal",
-              "wide",
-              "wide-plus",
-              "wider"
-            ]
-          },
-          "leading": {
-            "scale": "leading",
-            "responsive": true,
-            "enum": [
-              "tight",
-              "snug",
-              "snug-plus",
-              "normal",
-              "normal-plus",
-              "loose"
-            ]
-          },
-          "case": {
-            "enum": [
-              "none",
-              "upper",
-              "lower",
-              "title"
-            ]
-          },
-          "icon": {
-            "type": "string",
-            "format": "icon"
-          },
-          "iconplace": {
-            "enum": [
-              "start",
-              "end"
-            ]
-          },
-          "iconalone": {
-            "type": "boolean"
-          },
-          "currenticon": {
-            "type": "string",
-            "format": "icon"
-          },
-          "badgecount": {
-            "type": "number"
-          },
-          "badgeplace": {
-            "enum": [
-              "end",
-              "words"
-            ]
-          },
-          "badgetone": {
-            "scale": "wash",
-            "enum": [
-              "muted",
-              "danger",
-              "clear",
-              "action",
-              "success",
-              "warning",
-              "scrim",
-              "solid"
-            ]
-          },
-          "tap": {
-            "scale": "tap",
-            "enum": [
-              "compact",
-              "roomy"
-            ]
-          },
-          "reach": {
-            "enum": [
-              "tap",
-              "words"
-            ]
-          }
-        },
-        "required": [
-          "to"
-        ]
-      },
       "events": {
         "navigate": {
           "type": "object",
@@ -3302,6 +686,14 @@
         }
       },
       "text": {
+        "spokenlabel": {
+          "shape": "plain",
+          "required": false
+        },
+        "description": {
+          "shape": "plain",
+          "required": false
+        },
         "label": {
           "shape": "plain",
           "required": true
@@ -3321,145 +713,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "self",
-      "props": {
-        "type": "object",
-        "properties": {
-          "kind": {
-            "enum": [
-              "bullets",
-              "numbered",
-              "bare",
-              "inline"
-            ]
-          },
-          "size": {
-            "scale": "size",
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "leading": {
-            "scale": "leading",
-            "responsive": true,
-            "enum": [
-              "tight",
-              "snug",
-              "snug-plus",
-              "normal",
-              "normal-plus",
-              "loose"
-            ]
-          },
-          "markertone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "separatortone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "tracking": {
-            "scale": "tracking",
-            "enum": [
-              "tight",
-              "normal",
-              "wide",
-              "wide-plus",
-              "wider"
-            ]
-          },
-          "look": {
-            "enum": [
-              "none",
-              "trail",
-              "pages",
-              "steps"
-            ]
-          },
-          "edges": {
-            "enum": [
-              "words",
-              "icon-only",
-              "icon-only-narrow"
-            ]
-          },
-          "tap": {
-            "scale": "tap",
-            "enum": [
-              "compact",
-              "roomy"
-            ]
-          },
-          "labelledby": {
-            "type": "string"
-          },
-          "gap": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          }
-        },
-        "required": []
-      },
       "text": {
         "separator": {
           "shape": "plain",
@@ -3476,100 +729,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "self",
-      "props": {
-        "type": "object",
-        "properties": {
-          "columns": {
-            "type": "string",
-            "format": "columns"
-          },
-          "gap": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "fill": {
-            "enum": [
-              "shortest",
-              "in-turn"
-            ]
-          },
-          "padding": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddinginline": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingblock": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          }
-        },
-        "required": [
-          "columns"
-        ]
-      },
       "slots": [
         "items"
       ],
@@ -3580,49 +739,14 @@
       "level": "atom",
       "kind": "coded",
       "control": "meter",
-      "props": {
-        "type": "object",
-        "properties": {
-          "value": {
-            "type": "number"
-          },
-          "min": {
-            "type": "number"
-          },
-          "max": {
-            "type": "number"
-          },
-          "low": {
-            "type": "number"
-          },
-          "high": {
-            "type": "number"
-          },
-          "optimum": {
-            "type": "number"
-          },
-          "fill": {
-            "scale": "fill",
-            "enum": [
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          }
-        },
-        "required": [
-          "value"
-        ]
-      },
       "text": {
         "label": {
           "shape": "plain",
           "required": true
+        },
+        "words": {
+          "shape": "plain",
+          "required": false
         }
       }
     },
@@ -3631,111 +755,11 @@
       "level": "atom",
       "kind": "coded",
       "control": "input",
-      "props": {
-        "type": "object",
-        "properties": {
-          "field": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "value": {
-            "type": "number"
-          },
-          "min": {
-            "type": "number"
-          },
-          "max": {
-            "type": "number"
-          },
-          "step": {
-            "type": "number"
-          },
-          "required": {
-            "type": "boolean"
-          },
-          "disabled": {
-            "type": "boolean"
-          },
-          "face": {
-            "scale": "face",
-            "enum": [
-              "body",
-              "heading",
-              "code",
-              "display"
-            ]
-          },
-          "tap": {
-            "scale": "tap",
-            "enum": [
-              "compact",
-              "roomy"
-            ]
-          },
-          "maxwidth": {
-            "scale": "maxwidth",
-            "enum": [
-              "tiny",
-              "short",
-              "narrow",
-              "regular",
-              "wide",
-              "full"
-            ]
-          },
-          "size": {
-            "scale": "size",
-            "responsive": true,
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "fullwidth": {
-            "type": "boolean"
-          },
-          "look": {
-            "enum": [
-              "outlined",
-              "filled",
-              "underlined"
-            ]
-          },
-          "paddingblock": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          }
-        },
-        "required": [
-          "field",
-          "name"
-        ]
-      },
+      "slots": [
+        "start",
+        "end"
+      ],
+      "children": "free",
       "events": {
         "change": {
           "type": "object",
@@ -3750,6 +774,10 @@
         }
       },
       "text": {
+        "label": {
+          "shape": "plain",
+          "required": false
+        },
         "placeholder": {
           "shape": "plain",
           "required": false
@@ -3766,37 +794,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "self",
-      "props": {
-        "type": "object",
-        "properties": {
-          "direction": {
-            "enum": [
-              "column",
-              "row"
-            ]
-          },
-          "gap": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          }
-        },
-        "required": []
-      },
       "text": {
         "label": {
           "shape": "plain",
@@ -3813,21 +810,18 @@
       "level": "atom",
       "kind": "coded",
       "control": "self",
-      "props": {
-        "type": "object",
-        "properties": {
-          "value": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "value"
-        ]
-      },
       "text": {
         "label": {
           "shape": "plain",
           "required": true
+        },
+        "description": {
+          "shape": "plain",
+          "required": false
+        },
+        "reason": {
+          "shape": "plain",
+          "required": false
         }
       },
       "print": "hidden"
@@ -3841,255 +835,6 @@
         "picture"
       ],
       "children": "stable",
-      "props": {
-        "type": "object",
-        "properties": {
-          "href": {
-            "type": "string",
-            "format": "address"
-          },
-          "look": {
-            "enum": [
-              "link",
-              "button"
-            ]
-          },
-          "emphasis": {
-            "scale": "emphasis",
-            "enum": [
-              "primary",
-              "secondary",
-              "quiet",
-              "danger",
-              "success",
-              "warning",
-              "text"
-            ]
-          },
-          "density": {
-            "scale": "density",
-            "enum": [
-              "compact",
-              "regular",
-              "roomy"
-            ]
-          },
-          "gap": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "align": {
-            "enum": [
-              "center",
-              "start"
-            ]
-          },
-          "tone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "download": {
-            "type": "boolean"
-          },
-          "newwindowmark": {
-            "enum": [
-              "show",
-              "none"
-            ]
-          },
-          "opens": {
-            "enum": [
-              "here",
-              "new"
-            ]
-          },
-          "size": {
-            "scale": "size",
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "weight": {
-            "scale": "weight",
-            "enum": [
-              "regular",
-              "medium",
-              "semibold",
-              "bold",
-              "heavy"
-            ]
-          },
-          "face": {
-            "scale": "face",
-            "enum": [
-              "body",
-              "heading",
-              "code",
-              "display"
-            ]
-          },
-          "case": {
-            "enum": [
-              "none",
-              "upper",
-              "lower",
-              "title"
-            ]
-          },
-          "underline": {
-            "enum": [
-              "line",
-              "none"
-            ]
-          },
-          "icon": {
-            "type": "string",
-            "format": "icon"
-          },
-          "iconplace": {
-            "enum": [
-              "start",
-              "end"
-            ]
-          },
-          "iconsize": {
-            "scale": "icon",
-            "enum": [
-              "tiny",
-              "small",
-              "regular",
-              "large",
-              "huge"
-            ]
-          },
-          "icontone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "show": {
-            "enum": [
-              "words",
-              "icon-only"
-            ]
-          },
-          "iconframe": {
-            "enum": [
-              "square",
-              "padded"
-            ]
-          },
-          "round": {
-            "scale": "radius",
-            "enum": [
-              "none",
-              "control",
-              "card",
-              "round",
-              "none-2",
-              "none-4",
-              "none-5"
-            ]
-          },
-          "cover": {
-            "type": "boolean"
-          },
-          "cardhover": {
-            "enum": [
-              "none",
-              "nudge",
-              "action"
-            ]
-          },
-          "leading": {
-            "scale": "leading",
-            "responsive": true,
-            "enum": [
-              "tight",
-              "snug",
-              "snug-plus",
-              "normal",
-              "normal-plus",
-              "loose"
-            ]
-          },
-          "reach": {
-            "enum": [
-              "tap",
-              "words"
-            ]
-          },
-          "tap": {
-            "scale": "tap",
-            "enum": [
-              "compact",
-              "roomy"
-            ]
-          }
-        },
-        "required": [
-          "href"
-        ]
-      },
       "text": {
         "label": {
           "shape": "plain",
@@ -4106,167 +851,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "dialog",
-      "props": {
-        "type": "object",
-        "properties": {
-          "open": {
-            "type": "boolean"
-          },
-          "width": {
-            "scale": "panel",
-            "enum": [
-              "small",
-              "regular",
-              "large",
-              "half",
-              "full"
-            ]
-          },
-          "height": {
-            "scale": "panelheight",
-            "enum": [
-              "fit",
-              "half",
-              "tall",
-              "full"
-            ]
-          },
-          "size": {
-            "scale": "size",
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "padding": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "round": {
-            "scale": "radius",
-            "enum": [
-              "none",
-              "control",
-              "card",
-              "round",
-              "none-2",
-              "none-4",
-              "none-5"
-            ]
-          },
-          "shadow": {
-            "scale": "shadow",
-            "enum": [
-              "none",
-              "low",
-              "raised",
-              "floating",
-              "top"
-            ]
-          },
-          "edge": {
-            "enum": [
-              "card",
-              "line",
-              "strong",
-              "none"
-            ]
-          },
-          "backdropblur": {
-            "scale": "blur",
-            "enum": [
-              "none",
-              "soft",
-              "strong"
-            ]
-          },
-          "labelledby": {
-            "type": "string"
-          },
-          "describedby": {
-            "type": "string"
-          },
-          "alert": {
-            "type": "boolean"
-          },
-          "firstfocus": {
-            "enum": [
-              "start",
-              "body",
-              "footer",
-              "window"
-            ]
-          },
-          "hug": {
-            "type": "boolean"
-          },
-          "footerbar": {
-            "type": "boolean"
-          },
-          "stacking": {
-            "type": "boolean"
-          },
-          "scrolling": {
-            "enum": [
-              "dialog",
-              "body"
-            ]
-          },
-          "resettabs": {
-            "type": "boolean"
-          },
-          "side": {
-            "enum": [
-              "end",
-              "start",
-              "bottom",
-              "top"
-            ]
-          },
-          "motion": {
-            "enum": [
-              "slide",
-              "spring",
-              "fade",
-              "none"
-            ]
-          },
-          "surface": {
-            "scale": "surface",
-            "enum": [
-              "page",
-              "raised",
-              "overlay",
-              "inverse"
-            ]
-          }
-        },
-        "required": []
-      },
       "text": {
         "label": {
           "shape": "plain",
@@ -4292,20 +876,74 @@
       "name": "placeholder",
       "level": "atom",
       "kind": "coded",
+      "control": "div"
+    },
+    "plot": {
+      "name": "plot",
+      "level": "atom",
+      "kind": "coded",
       "control": "div",
-      "props": {
-        "type": "object",
-        "properties": {
-          "shape": {
-            "enum": [
-              "line",
-              "block",
-              "circle",
-              "row"
-            ]
-          }
+      "text": {
+        "label": {
+          "shape": "plain",
+          "required": true
         },
-        "required": []
+        "nameone": {
+          "shape": "plain",
+          "required": false
+        },
+        "nametwo": {
+          "shape": "plain",
+          "required": false
+        },
+        "namethree": {
+          "shape": "plain",
+          "required": false
+        },
+        "namefour": {
+          "shape": "plain",
+          "required": false
+        },
+        "namefive": {
+          "shape": "plain",
+          "required": false
+        },
+        "namesix": {
+          "shape": "plain",
+          "required": false
+        },
+        "nameseven": {
+          "shape": "plain",
+          "required": false
+        },
+        "nameeight": {
+          "shape": "plain",
+          "required": false
+        },
+        "lineone": {
+          "shape": "plain",
+          "required": false
+        },
+        "linetwo": {
+          "shape": "plain",
+          "required": false
+        },
+        "linethree": {
+          "shape": "plain",
+          "required": false
+        },
+        "linefour": {
+          "shape": "plain",
+          "required": false
+        },
+        "xname": {
+          "shape": "plain",
+          "required": false
+        },
+        "middle": {
+          "shape": "plain",
+          "required": false
+        }
       }
     },
     "progress": {
@@ -4313,35 +951,14 @@
       "level": "atom",
       "kind": "coded",
       "control": "progress",
-      "props": {
-        "type": "object",
-        "properties": {
-          "value": {
-            "type": "number"
-          },
-          "max": {
-            "type": "number"
-          },
-          "fill": {
-            "scale": "fill",
-            "enum": [
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          }
-        },
-        "required": []
-      },
       "text": {
         "label": {
           "shape": "plain",
           "required": true
+        },
+        "words": {
+          "shape": "plain",
+          "required": false
         }
       }
     },
@@ -4359,88 +976,6 @@
           "shape": "plain",
           "required": false
         }
-      },
-      "props": {
-        "type": "object",
-        "properties": {
-          "size": {
-            "scale": "size",
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "weight": {
-            "scale": "weight",
-            "enum": [
-              "regular",
-              "medium",
-              "semibold",
-              "bold",
-              "heavy"
-            ]
-          },
-          "face": {
-            "scale": "face",
-            "enum": [
-              "body",
-              "heading",
-              "code",
-              "display"
-            ]
-          },
-          "tone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "align": {
-            "enum": [
-              "start",
-              "center",
-              "end"
-            ]
-          },
-          "clamp": {
-            "enum": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              6
-            ]
-          },
-          "truncate": {
-            "type": "boolean"
-          }
-        },
-        "required": []
       }
     },
     "radio": {
@@ -4448,157 +983,15 @@
       "level": "atom",
       "kind": "coded",
       "control": "input",
-      "props": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          },
-          "checked": {
-            "type": "boolean"
-          },
-          "field": {
-            "type": "string"
-          },
-          "disabled": {
-            "type": "boolean"
-          },
-          "tap": {
-            "scale": "tap",
-            "enum": [
-              "compact",
-              "roomy"
-            ]
-          },
-          "tone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "size": {
-            "scale": "size",
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "weight": {
-            "scale": "weight",
-            "enum": [
-              "regular",
-              "medium",
-              "semibold",
-              "bold",
-              "heavy"
-            ]
-          },
-          "leading": {
-            "scale": "leading",
-            "enum": [
-              "tight",
-              "snug",
-              "snug-plus",
-              "normal",
-              "normal-plus",
-              "loose"
-            ]
-          },
-          "tracking": {
-            "scale": "tracking",
-            "enum": [
-              "tight",
-              "normal",
-              "wide",
-              "wide-plus",
-              "wider"
-            ]
-          },
-          "gap": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "icon": {
-            "type": "string",
-            "format": "icon"
-          },
-          "look": {
-            "enum": [
-              "none",
-              "card"
-            ]
-          },
-          "padding": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "drawn": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "name",
-          "value"
-        ]
-      },
       "text": {
+        "spokenlabel": {
+          "shape": "plain",
+          "required": false
+        },
+        "description": {
+          "shape": "plain",
+          "required": false
+        },
         "label": {
           "shape": "plain",
           "required": true
@@ -4632,41 +1025,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "self",
-      "props": {
-        "type": "object",
-        "properties": {
-          "ratio": {
-            "scale": "ratio",
-            "enum": [
-              "square",
-              "wide",
-              "classic",
-              "tall",
-              "portrait",
-              "logo"
-            ]
-          },
-          "cap": {
-            "enum": [
-              "none",
-              "screen"
-            ]
-          },
-          "round": {
-            "scale": "radius",
-            "enum": [
-              "none",
-              "control",
-              "card",
-              "round",
-              "none-2",
-              "none-4",
-              "none-5"
-            ]
-          }
-        },
-        "required": []
-      },
       "slots": [
         "body"
       ],
@@ -4677,135 +1035,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "main",
-      "props": {
-        "type": "object",
-        "properties": {
-          "kind": {
-            "enum": [
-              "header",
-              "navigation",
-              "main",
-              "side",
-              "footer",
-              "search",
-              "section"
-            ]
-          },
-          "anchor": {
-            "type": "string"
-          },
-          "look": {
-            "enum": [
-              "none",
-              "bar",
-              "side"
-            ]
-          },
-          "padding": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddinginline": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingblock": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingstart": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingend": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          }
-        },
-        "required": [
-          "kind"
-        ]
-      },
       "text": {
         "label": {
           "shape": "plain",
@@ -4822,208 +1051,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "self",
-      "props": {
-        "type": "object",
-        "properties": {
-          "size": {
-            "scale": "size",
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "tone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "leading": {
-            "scale": "leading",
-            "responsive": true,
-            "enum": [
-              "tight",
-              "snug",
-              "snug-plus",
-              "normal",
-              "normal-plus",
-              "loose"
-            ]
-          },
-          "iconsize": {
-            "scale": "icon",
-            "enum": [
-              "tiny",
-              "small",
-              "regular",
-              "large",
-              "huge"
-            ]
-          },
-          "icontone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "value": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "parts": {
-                  "type": "array",
-                  "items": {
-                    "type": "object",
-                    "properties": {
-                      "text": {
-                        "type": "string"
-                      },
-                      "bold": {
-                        "type": "boolean"
-                      },
-                      "emphasis": {
-                        "type": "boolean"
-                      },
-                      "link": {
-                        "type": "string"
-                      },
-                      "opens": {
-                        "enum": [
-                          "here",
-                          "new"
-                        ]
-                      },
-                      "break": {
-                        "type": "boolean"
-                      },
-                      "leftOut": {
-                        "type": "string"
-                      }
-                    },
-                    "required": []
-                  }
-                },
-                "heading": {
-                  "enum": [
-                    2,
-                    3,
-                    4,
-                    5,
-                    6
-                  ]
-                },
-                "item": {
-                  "enum": [
-                    "bullets",
-                    "numbered"
-                  ]
-                },
-                "depth": {
-                  "enum": [
-                    1,
-                    2,
-                    3
-                  ]
-                },
-                "image": {
-                  "type": "string"
-                },
-                "leftOut": {
-                  "type": "string"
-                }
-              },
-              "required": []
-            }
-          },
-          "picturebacking": {
-            "scale": "surface",
-            "enum": [
-              "page",
-              "raised",
-              "overlay",
-              "inverse"
-            ]
-          },
-          "picturepadding": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "pictureround": {
-            "scale": "radius",
-            "enum": [
-              "none",
-              "control",
-              "card",
-              "round",
-              "none-2",
-              "none-4",
-              "none-5"
-            ]
-          },
-          "pictureedge": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "value"
-        ]
-      },
       "text": {
         "newwindowlabel": {
           "shape": "plain",
@@ -5036,337 +1063,88 @@
       "level": "atom",
       "kind": "coded",
       "control": "self",
-      "props": {
-        "type": "object",
-        "properties": {
-          "spread": {
-            "enum": [
-              "start",
-              "center",
-              "end",
-              "apart",
-              "around",
-              "evenly"
-            ],
-            "responsive": true
-          },
-          "align": {
-            "enum": [
-              "start",
-              "center",
-              "end",
-              "baseline",
-              "stretch"
-            ],
-            "responsive": true
-          },
-          "grow": {
-            "enum": [
-              "none",
-              "first",
-              "second",
-              "third",
-              "last",
-              "ends"
-            ]
-          },
-          "narrow": {
-            "enum": [
-              "stack",
-              "wrap",
-              "keep"
-            ]
-          },
-          "push": {
-            "enum": [
-              "none",
-              "last-end"
-            ]
-          },
-          "gap": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "overlap": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "fit": {
-            "type": "boolean"
-          },
-          "look": {
-            "enum": [
-              "none",
-              "brand",
-              "segments",
-              "tabs",
-              "pills",
-              "track",
-              "bar"
-            ]
-          },
-          "overflow": {
-            "enum": [
-              "wrap",
-              "scroll"
-            ]
-          },
-          "numbers": {
-            "type": "boolean"
-          },
-          "tabpadding": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "numbergap": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "numbertone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "tap": {
-            "scale": "tap",
-            "enum": [
-              "compact",
-              "roomy"
-            ]
-          },
-          "density": {
-            "scale": "density",
-            "enum": [
-              "compact",
-              "regular",
-              "roomy"
-            ]
-          },
-          "gapinline": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "gapblock": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "padding": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddinginline": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingblock": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingstart": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingend": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          }
-        },
-        "required": []
-      },
       "slots": [
         "items"
+      ],
+      "children": "free"
+    },
+    "schedule": {
+      "name": "schedule",
+      "level": "atom",
+      "kind": "coded",
+      "control": "div",
+      "events": {
+        "move": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "start": {
+              "type": "string"
+            },
+            "end": {
+              "type": "string"
+            },
+            "resource": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "start",
+            "end",
+            "resource"
+          ]
+        },
+        "make": {
+          "type": "object",
+          "properties": {
+            "start": {
+              "type": "string"
+            },
+            "end": {
+              "type": "string"
+            },
+            "resource": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "start",
+            "end",
+            "resource"
+          ]
+        },
+        "open": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id"
+          ]
+        }
+      },
+      "text": {
+        "label": {
+          "shape": "plain",
+          "required": true
+        },
+        "hint": {
+          "shape": "plain",
+          "required": false
+        }
+      },
+      "slots": [
+        "earlier",
+        "later",
+        "back",
+        "forward",
+        "shorter",
+        "longer"
       ],
       "children": "free"
     },
@@ -5375,46 +1153,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "self",
-      "props": {
-        "type": "object",
-        "properties": {
-          "look": {
-            "enum": [
-              "framed",
-              "bare"
-            ]
-          },
-          "height": {
-            "enum": [
-              "max",
-              "rest",
-              "all"
-            ]
-          },
-          "contentwidth": {
-            "scale": "frame",
-            "enum": [
-              "narrow",
-              "regular",
-              "wide",
-              "wider"
-            ]
-          },
-          "fade": {
-            "scale": "surface",
-            "enum": [
-              "page",
-              "raised",
-              "overlay",
-              "inverse"
-            ]
-          },
-          "follow": {
-            "type": "boolean"
-          }
-        },
-        "required": []
-      },
       "text": {
         "label": {
           "shape": "plain",
@@ -5426,100 +1164,57 @@
       ],
       "children": "free"
     },
+    "segment-field": {
+      "name": "segment-field",
+      "level": "atom",
+      "kind": "coded",
+      "control": "input",
+      "events": {
+        "change": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "end": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "value",
+            "end"
+          ]
+        }
+      },
+      "text": {
+        "emptylabel": {
+          "shape": "plain",
+          "required": true
+        },
+        "startlabel": {
+          "shape": "plain",
+          "required": false
+        },
+        "endlabel": {
+          "shape": "plain",
+          "required": false
+        },
+        "reason": {
+          "shape": "plain",
+          "required": false
+        }
+      },
+      "print": "hidden"
+    },
     "select": {
       "name": "select",
       "level": "atom",
       "kind": "coded",
       "control": "select",
-      "props": {
-        "type": "object",
-        "properties": {
-          "field": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          },
-          "required": {
-            "type": "boolean"
-          },
-          "density": {
-            "scale": "density",
-            "enum": [
-              "compact",
-              "regular",
-              "roomy"
-            ]
-          },
-          "disabled": {
-            "type": "boolean"
-          },
-          "tap": {
-            "scale": "tap",
-            "enum": [
-              "compact",
-              "roomy"
-            ]
-          },
-          "maxwidth": {
-            "scale": "maxwidth",
-            "enum": [
-              "tiny",
-              "short",
-              "narrow",
-              "regular",
-              "wide",
-              "full"
-            ]
-          },
-          "size": {
-            "scale": "size",
-            "responsive": true,
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "fullwidth": {
-            "type": "boolean"
-          },
-          "look": {
-            "enum": [
-              "outlined",
-              "filled",
-              "underlined",
-              "bare"
-            ]
-          },
-          "arrowicon": {
-            "type": "string",
-            "format": "icon"
-          },
-          "labelplace": {
-            "enum": [
-              "inside",
-              "raised"
-            ]
-          }
-        },
-        "required": [
-          "field",
-          "name"
-        ]
-      },
       "slots": [
-        "options"
+        "options",
+        "start",
+        "end"
       ],
       "children": "free",
       "events": {
@@ -5556,25 +1251,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "a",
-      "props": {
-        "type": "object",
-        "properties": {
-          "to": {
-            "type": "string",
-            "format": "address"
-          },
-          "tap": {
-            "scale": "tap",
-            "enum": [
-              "compact",
-              "roomy"
-            ]
-          }
-        },
-        "required": [
-          "to"
-        ]
-      },
       "text": {
         "label": {
           "shape": "plain",
@@ -5588,54 +1264,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "input",
-      "props": {
-        "type": "object",
-        "properties": {
-          "field": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "value": {
-            "type": "number"
-          },
-          "min": {
-            "type": "number"
-          },
-          "max": {
-            "type": "number"
-          },
-          "step": {
-            "type": "number"
-          },
-          "disabled": {
-            "type": "boolean"
-          },
-          "tap": {
-            "scale": "tap",
-            "enum": [
-              "compact",
-              "roomy"
-            ]
-          },
-          "maxwidth": {
-            "scale": "maxwidth",
-            "enum": [
-              "tiny",
-              "short",
-              "narrow",
-              "regular",
-              "wide",
-              "full"
-            ]
-          }
-        },
-        "required": [
-          "field",
-          "name"
-        ]
-      },
       "text": {
         "reason": {
           "shape": "plain",
@@ -5661,258 +1289,13 @@
       "name": "spacer",
       "level": "atom",
       "kind": "coded",
-      "control": "self",
-      "props": {
-        "type": "object",
-        "properties": {
-          "size": {
-            "scale": "space",
-            "extra": [
-              "fill"
-            ],
-            "responsive": true,
-            "enum": [
-              "fill",
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          }
-        },
-        "required": []
-      }
+      "control": "self"
     },
     "stack": {
       "name": "stack",
       "level": "atom",
       "kind": "coded",
       "control": "self",
-      "props": {
-        "type": "object",
-        "properties": {
-          "gap": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "push": {
-            "enum": [
-              "none",
-              "last-down"
-            ]
-          },
-          "align": {
-            "enum": [
-              "start",
-              "center"
-            ],
-            "responsive": true
-          },
-          "look": {
-            "enum": [
-              "none",
-              "quiet",
-              "side",
-              "rail",
-              "menu",
-              "options",
-              "notices",
-              "sections",
-              "label-resting",
-              "label-raised"
-            ]
-          },
-          "edge": {
-            "enum": [
-              "line",
-              "none"
-            ]
-          },
-          "height": {
-            "enum": [
-              "auto",
-              "screen",
-              "stays"
-            ]
-          },
-          "padding": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddinginline": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingblock": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingstart": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingend": {
-            "scale": "space",
-            "responsive": true,
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "wash": {
-            "scale": "wash",
-            "enum": [
-              "muted",
-              "danger",
-              "clear",
-              "action",
-              "success",
-              "warning",
-              "scrim",
-              "solid"
-            ]
-          },
-          "washwords": {
-            "type": "boolean"
-          },
-          "surface": {
-            "scale": "surface",
-            "enum": [
-              "page",
-              "raised",
-              "overlay",
-              "inverse"
-            ]
-          },
-          "round": {
-            "scale": "radius",
-            "responsive": true,
-            "enum": [
-              "none",
-              "control",
-              "card",
-              "round",
-              "none-2",
-              "none-4",
-              "none-5"
-            ]
-          },
-          "shadow": {
-            "scale": "shadow",
-            "responsive": true,
-            "enum": [
-              "none",
-              "low",
-              "raised",
-              "floating",
-              "top"
-            ]
-          }
-        },
-        "required": []
-      },
       "slots": [
         "items"
       ],
@@ -5923,34 +1306,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "span",
-      "props": {
-        "type": "object",
-        "properties": {
-          "state": {
-            "enum": [
-              "online",
-              "away",
-              "offline"
-            ]
-          },
-          "fill": {
-            "scale": "fill",
-            "enum": [
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          }
-        },
-        "required": [
-          "state"
-        ]
-      },
       "text": {
         "label": {
           "shape": "plain",
@@ -5963,17 +1318,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "datalist",
-      "props": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "name"
-        ]
-      },
       "slots": [
         "options"
       ],
@@ -5985,143 +1329,15 @@
       "level": "atom",
       "kind": "coded",
       "control": "input",
-      "props": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "checked": {
-            "type": "boolean"
-          },
-          "field": {
-            "type": "string"
-          },
-          "disabled": {
-            "type": "boolean"
-          },
-          "size": {
-            "scale": "size",
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "weight": {
-            "scale": "weight",
-            "enum": [
-              "regular",
-              "medium",
-              "semibold",
-              "bold",
-              "heavy"
-            ]
-          },
-          "leading": {
-            "scale": "leading",
-            "enum": [
-              "tight",
-              "snug",
-              "snug-plus",
-              "normal",
-              "normal-plus",
-              "loose"
-            ]
-          },
-          "tracking": {
-            "scale": "tracking",
-            "enum": [
-              "tight",
-              "normal",
-              "wide",
-              "wide-plus",
-              "wider"
-            ]
-          },
-          "gap": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "tap": {
-            "scale": "tap",
-            "enum": [
-              "compact",
-              "roomy"
-            ]
-          },
-          "tone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "track": {
-            "scale": "edge",
-            "enum": [
-              "none",
-              "faint",
-              "strong",
-              "tone"
-            ]
-          },
-          "controlplace": {
-            "enum": [
-              "start",
-              "end"
-            ]
-          },
-          "icon": {
-            "type": "string",
-            "format": "icon"
-          },
-          "labelunseen": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "name"
-        ]
-      },
       "text": {
+        "spokenlabel": {
+          "shape": "plain",
+          "required": false
+        },
+        "description": {
+          "shape": "plain",
+          "required": false
+        },
         "label": {
           "shape": "plain",
           "required": true
@@ -6151,167 +1367,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "table",
-      "props": {
-        "type": "object",
-        "properties": {
-          "numeric": {
-            "type": "string"
-          },
-          "captionunseen": {
-            "type": "boolean"
-          },
-          "captionplace": {
-            "enum": [
-              "above",
-              "below"
-            ]
-          },
-          "padding": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddinginline": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingblock": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "rowtones": {
-            "type": "array"
-          },
-          "rowheadercolumn": {
-            "type": "number"
-          },
-          "sortcolumn": {
-            "type": "number"
-          },
-          "direction": {
-            "enum": [
-              "ascending",
-              "descending",
-              "none"
-            ]
-          },
-          "pagescroll": {
-            "type": "boolean"
-          },
-          "rowhover": {
-            "type": "boolean"
-          },
-          "stickycolumns": {
-            "enum": [
-              1,
-              2
-            ]
-          },
-          "stickyheads": {
-            "type": "boolean"
-          },
-          "headlook": {
-            "enum": [
-              "plain",
-              "muted"
-            ]
-          },
-          "headfit": {
-            "type": "boolean"
-          },
-          "rowheader": {
-            "type": "boolean"
-          },
-          "look": {
-            "enum": [
-              "plain",
-              "grid"
-            ]
-          },
-          "minheight": {
-            "scale": "mediaheight",
-            "enum": [
-              "short",
-              "regular",
-              "tall"
-            ]
-          },
-          "firstweight": {
-            "scale": "weight",
-            "enum": [
-              "regular",
-              "medium",
-              "semibold",
-              "bold",
-              "heavy"
-            ]
-          },
-          "widths": {
-            "type": "string",
-            "format": "column-steps"
-          },
-          "cut": {
-            "type": "string"
-          },
-          "nowrap": {
-            "type": "boolean"
-          },
-          "minwidth": {
-            "scale": "frame",
-            "enum": [
-              "narrow",
-              "regular",
-              "wide",
-              "wider"
-            ]
-          }
-        },
-        "required": []
-      },
       "text": {
         "caption": {
           "shape": "plain",
@@ -6320,7 +1375,9 @@
       },
       "slots": [
         "headers",
-        "cells"
+        "cells",
+        "groups",
+        "foot"
       ],
       "children": "stable"
     },
@@ -6335,180 +1392,6 @@
           "required": true
         }
       },
-      "props": {
-        "type": "object",
-        "properties": {
-          "fill": {
-            "scale": "fill",
-            "enum": [
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "tone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "size": {
-            "scale": "size",
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "face": {
-            "scale": "face",
-            "enum": [
-              "body",
-              "heading",
-              "code",
-              "display"
-            ]
-          },
-          "weight": {
-            "scale": "weight",
-            "enum": [
-              "regular",
-              "medium",
-              "semibold",
-              "bold",
-              "heavy"
-            ]
-          },
-          "round": {
-            "scale": "radius",
-            "enum": [
-              "none",
-              "control",
-              "card",
-              "round",
-              "none-2",
-              "none-4",
-              "none-5"
-            ]
-          },
-          "edge": {
-            "enum": [
-              "line",
-              "none"
-            ]
-          },
-          "paddinginline": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "paddingblock": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "wash": {
-            "scale": "wash",
-            "enum": [
-              "muted",
-              "danger",
-              "clear",
-              "action",
-              "success",
-              "warning",
-              "scrim",
-              "solid"
-            ]
-          },
-          "outline": {
-            "scale": "edge",
-            "enum": [
-              "none",
-              "faint",
-              "strong",
-              "tone"
-            ]
-          },
-          "tracking": {
-            "scale": "tracking",
-            "enum": [
-              "tight",
-              "normal",
-              "wide",
-              "wide-plus",
-              "wider"
-            ]
-          },
-          "leading": {
-            "scale": "leading",
-            "enum": [
-              "tight",
-              "snug",
-              "snug-plus",
-              "normal",
-              "normal-plus",
-              "loose"
-            ]
-          }
-        },
-        "required": []
-      },
       "slots": [
         "end"
       ],
@@ -6519,18 +1402,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "self",
-      "props": {
-        "type": "object",
-        "properties": {
-          "nameplace": {
-            "enum": [
-              "beside",
-              "above"
-            ]
-          }
-        },
-        "required": []
-      },
       "slots": [
         "names",
         "values"
@@ -6542,75 +1413,11 @@
       "level": "atom",
       "kind": "coded",
       "control": "textarea",
-      "props": {
-        "type": "object",
-        "properties": {
-          "field": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          },
-          "required": {
-            "type": "boolean"
-          },
-          "disabled": {
-            "type": "boolean"
-          },
-          "tap": {
-            "scale": "tap",
-            "enum": [
-              "compact",
-              "roomy"
-            ]
-          },
-          "maxwidth": {
-            "scale": "maxwidth",
-            "enum": [
-              "tiny",
-              "short",
-              "narrow",
-              "regular",
-              "wide",
-              "full"
-            ]
-          },
-          "size": {
-            "scale": "size",
-            "responsive": true,
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "fullwidth": {
-            "type": "boolean"
-          },
-          "look": {
-            "enum": [
-              "outlined",
-              "filled",
-              "underlined",
-              "bare"
-            ]
-          }
-        },
-        "required": [
-          "field",
-          "name"
-        ]
-      },
+      "slots": [
+        "start",
+        "end"
+      ],
+      "children": "free",
       "events": {
         "change": {
           "type": "object",
@@ -6625,6 +1432,10 @@
         }
       },
       "text": {
+        "label": {
+          "shape": "plain",
+          "required": false
+        },
         "placeholder": {
           "shape": "plain",
           "required": false
@@ -6641,236 +1452,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "input",
-      "props": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          },
-          "kind": {
-            "enum": [
-              "text",
-              "email",
-              "search",
-              "tel",
-              "url",
-              "password"
-            ]
-          },
-          "autocomplete": {
-            "enum": [
-              "name",
-              "given-name",
-              "family-name",
-              "organization",
-              "organization-title",
-              "email",
-              "tel",
-              "url",
-              "username",
-              "new-password",
-              "current-password",
-              "one-time-code",
-              "street-address",
-              "postal-code",
-              "country-name",
-              "off"
-            ]
-          },
-          "field": {
-            "type": "string"
-          },
-          "minlength": {
-            "type": "number"
-          },
-          "maxlength": {
-            "type": "number"
-          },
-          "digits": {
-            "type": "boolean"
-          },
-          "boxes": {
-            "type": "boolean"
-          },
-          "suggestions": {
-            "type": "string"
-          },
-          "required": {
-            "type": "boolean"
-          },
-          "expands": {
-            "type": "boolean"
-          },
-          "density": {
-            "scale": "density",
-            "enum": [
-              "compact",
-              "regular",
-              "roomy"
-            ]
-          },
-          "disabled": {
-            "type": "boolean"
-          },
-          "readonly": {
-            "type": "boolean"
-          },
-          "tap": {
-            "scale": "tap",
-            "enum": [
-              "compact",
-              "roomy"
-            ]
-          },
-          "face": {
-            "scale": "face",
-            "enum": [
-              "body",
-              "heading",
-              "code",
-              "display"
-            ]
-          },
-          "maxwidth": {
-            "scale": "maxwidth",
-            "enum": [
-              "tiny",
-              "short",
-              "narrow",
-              "regular",
-              "wide",
-              "full"
-            ]
-          },
-          "fullwidth": {
-            "type": "boolean"
-          },
-          "look": {
-            "enum": [
-              "outlined",
-              "filled",
-              "underlined",
-              "bare"
-            ]
-          },
-          "labelunseen": {
-            "type": "boolean"
-          },
-          "paddingblock": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "labelsize": {
-            "scale": "size",
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "labelweight": {
-            "scale": "weight",
-            "enum": [
-              "regular",
-              "medium",
-              "semibold",
-              "bold",
-              "heavy"
-            ]
-          },
-          "labelleading": {
-            "scale": "leading",
-            "enum": [
-              "tight",
-              "snug",
-              "snug-plus",
-              "normal",
-              "normal-plus",
-              "loose"
-            ]
-          },
-          "gap": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "size": {
-            "scale": "size",
-            "responsive": true,
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "tracking": {
-            "scale": "tracking",
-            "enum": [
-              "tight",
-              "normal",
-              "wide",
-              "wide-plus",
-              "wider"
-            ]
-          },
-          "labelplace": {
-            "enum": [
-              "above",
-              "inside",
-              "raised"
-            ]
-          }
-        },
-        "required": [
-          "name"
-        ]
-      },
       "text": {
         "label": {
           "shape": "plain",
@@ -6914,147 +1495,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "p",
-      "props": {
-        "type": "object",
-        "properties": {
-          "size": {
-            "scale": "size",
-            "responsive": true,
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          },
-          "weight": {
-            "scale": "weight",
-            "enum": [
-              "regular",
-              "medium",
-              "semibold",
-              "bold",
-              "heavy"
-            ]
-          },
-          "face": {
-            "scale": "face",
-            "enum": [
-              "body",
-              "heading",
-              "code",
-              "display"
-            ]
-          },
-          "tone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "leading": {
-            "scale": "leading",
-            "responsive": true,
-            "enum": [
-              "tight",
-              "snug",
-              "snug-plus",
-              "normal",
-              "normal-plus",
-              "loose"
-            ]
-          },
-          "tracking": {
-            "scale": "tracking",
-            "enum": [
-              "tight",
-              "normal",
-              "wide",
-              "wide-plus",
-              "wider"
-            ]
-          },
-          "case": {
-            "enum": [
-              "none",
-              "upper",
-              "lower",
-              "title"
-            ]
-          },
-          "align": {
-            "enum": [
-              "start",
-              "center",
-              "end"
-            ],
-            "responsive": true
-          },
-          "clamp": {
-            "enum": [
-              1,
-              2,
-              3,
-              4,
-              5,
-              6
-            ]
-          },
-          "truncate": {
-            "type": "boolean"
-          },
-          "numbers": {
-            "enum": [
-              "tabular",
-              "proportional"
-            ]
-          },
-          "struck": {
-            "type": "boolean"
-          },
-          "measure": {
-            "scale": "measure",
-            "enum": [
-              "narrow",
-              "regular",
-              "wide",
-              "none"
-            ]
-          },
-          "unseen": {
-            "type": "boolean"
-          },
-          "keeplines": {
-            "type": "boolean"
-          },
-          "reserve": {
-            "type": "boolean"
-          }
-        },
-        "required": []
-      },
       "text": {
         "text": {
           "shape": "with-blanks",
@@ -7071,99 +1511,11 @@
       "level": "atom",
       "kind": "coded",
       "control": "input",
-      "props": {
-        "type": "object",
-        "properties": {
-          "field": {
-            "type": "string"
-          },
-          "name": {
-            "type": "string"
-          },
-          "value": {
-            "type": "string"
-          },
-          "min": {
-            "type": "string"
-          },
-          "max": {
-            "type": "string"
-          },
-          "required": {
-            "type": "boolean"
-          },
-          "disabled": {
-            "type": "boolean"
-          },
-          "tap": {
-            "scale": "tap",
-            "enum": [
-              "compact",
-              "roomy"
-            ]
-          },
-          "maxwidth": {
-            "scale": "maxwidth",
-            "enum": [
-              "tiny",
-              "short",
-              "narrow",
-              "regular",
-              "wide",
-              "full"
-            ]
-          },
-          "fullwidth": {
-            "type": "boolean"
-          },
-          "look": {
-            "enum": [
-              "outlined",
-              "filled",
-              "underlined"
-            ]
-          },
-          "paddingblock": {
-            "scale": "space",
-            "enum": [
-              0,
-              1,
-              "1-5",
-              2,
-              "2-5",
-              3,
-              "3-5",
-              4,
-              "4-5",
-              5,
-              6,
-              7,
-              "panel",
-              8
-            ]
-          },
-          "size": {
-            "scale": "size",
-            "responsive": true,
-            "enum": [
-              "small",
-              "small-plus",
-              "body",
-              "lede",
-              "lede-plus",
-              "title",
-              "title-plus",
-              "heading",
-              "display",
-              "figure"
-            ]
-          }
-        },
-        "required": [
-          "field",
-          "name"
-        ]
-      },
+      "slots": [
+        "start",
+        "end"
+      ],
+      "children": "free",
       "events": {
         "change": {
           "type": "object",
@@ -7178,6 +1530,10 @@
         }
       },
       "text": {
+        "label": {
+          "shape": "plain",
+          "required": false
+        },
         "reason": {
           "shape": "plain",
           "required": false
@@ -7190,137 +1546,15 @@
       "level": "atom",
       "kind": "coded",
       "control": "button",
-      "props": {
-        "type": "object",
-        "properties": {
-          "pressed": {
-            "type": "boolean"
-          },
-          "mark": {
-            "enum": [
-              "tick",
-              "none",
-              "filled"
-            ]
-          },
-          "icon": {
-            "type": "string",
-            "format": "icon"
-          },
-          "iconsize": {
-            "scale": "icon",
-            "enum": [
-              "tiny",
-              "small",
-              "regular",
-              "large",
-              "huge"
-            ]
-          },
-          "icontone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "pressedtone": {
-            "scale": "tone",
-            "enum": [
-              "text",
-              "muted",
-              "secondary",
-              "action",
-              "accent",
-              "danger",
-              "success",
-              "warning",
-              "disabled",
-              "data-1",
-              "data-2",
-              "data-3",
-              "data-4",
-              "data-5",
-              "data-6",
-              "data-7",
-              "data-8"
-            ]
-          },
-          "pressedwash": {
-            "scale": "wash",
-            "enum": [
-              "muted",
-              "danger",
-              "clear",
-              "action",
-              "success",
-              "warning",
-              "scrim",
-              "solid"
-            ]
-          },
-          "density": {
-            "scale": "density",
-            "enum": [
-              "compact",
-              "regular",
-              "roomy"
-            ]
-          },
-          "disabled": {
-            "type": "boolean"
-          },
-          "tap": {
-            "scale": "tap",
-            "enum": [
-              "compact",
-              "roomy"
-            ]
-          },
-          "wash": {
-            "scale": "wash",
-            "enum": [
-              "muted",
-              "danger",
-              "clear",
-              "action",
-              "success",
-              "warning",
-              "scrim",
-              "solid"
-            ]
-          },
-          "outline": {
-            "scale": "edge",
-            "enum": [
-              "none",
-              "faint",
-              "strong",
-              "tone"
-            ]
-          },
-          "iconalone": {
-            "type": "boolean"
-          }
-        },
-        "required": []
-      },
       "text": {
+        "spokenlabel": {
+          "shape": "plain",
+          "required": false
+        },
+        "description": {
+          "shape": "plain",
+          "required": false
+        },
         "label": {
           "shape": "plain",
           "required": true
@@ -7354,61 +1588,6 @@
       "level": "atom",
       "kind": "coded",
       "control": "video",
-      "props": {
-        "type": "object",
-        "properties": {
-          "src": {
-            "type": "string",
-            "format": "address"
-          },
-          "poster": {
-            "type": "string",
-            "format": "address"
-          },
-          "captions": {
-            "type": "string",
-            "format": "address"
-          },
-          "cap": {
-            "enum": [
-              "none",
-              "screen"
-            ]
-          },
-          "fit": {
-            "enum": [
-              "cover",
-              "contain"
-            ]
-          },
-          "ratio": {
-            "scale": "ratio",
-            "enum": [
-              "square",
-              "wide",
-              "classic",
-              "tall",
-              "portrait",
-              "logo"
-            ]
-          },
-          "round": {
-            "scale": "radius",
-            "enum": [
-              "none",
-              "control",
-              "card",
-              "round",
-              "none-2",
-              "none-4",
-              "none-5"
-            ]
-          }
-        },
-        "required": [
-          "src"
-        ]
-      },
       "text": {
         "label": {
           "shape": "plain",
@@ -10967,6 +5146,9 @@
       "props": {
         "type": "object",
         "properties": {
+          "pressonly": {
+            "type": "boolean"
+          },
           "tabs": {
             "type": "array",
             "items": {
@@ -11389,6 +5571,9 @@
                             "$bind": "local.chosen"
                           }
                         }
+                      },
+                      "silent": {
+                        "$bind": "props.pressonly"
                       }
                     }
                   }
@@ -12879,7 +7064,19 @@
         "properties": {
           "with": {},
           "then": {},
-          "last": {}
+          "last": {},
+          "between": {
+            "type": "string",
+            "enum": [
+              "space",
+              "none",
+              "hyphen",
+              "comma",
+              "slash",
+              "dash",
+              "dot"
+            ]
+          }
         },
         "required": [
           "with"
@@ -13494,6 +7691,245 @@
         "required": []
       },
       "returns": {}
+    },
+    "times": {
+      "value": {
+        "type": "number"
+      },
+      "takes": {
+        "type": "object",
+        "properties": {
+          "by": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "by"
+        ]
+      },
+      "returns": {
+        "type": "number"
+      }
+    },
+    "divided": {
+      "value": {
+        "type": "number"
+      },
+      "takes": {
+        "type": "object",
+        "properties": {
+          "by": {
+            "type": "number"
+          },
+          "round": {
+            "type": "string",
+            "enum": [
+              "down",
+              "up",
+              "nearest"
+            ]
+          }
+        },
+        "required": [
+          "by"
+        ]
+      },
+      "returns": {
+        "type": "number"
+      }
+    },
+    "average": {
+      "value": {
+        "type": "array"
+      },
+      "takes": {
+        "type": "object",
+        "properties": {
+          "of": {
+            "type": "string",
+            "format": "field-of-value"
+          }
+        }
+      },
+      "returns": {
+        "type": "number"
+      }
+    },
+    "least": {
+      "value": {
+        "type": "array"
+      },
+      "takes": {
+        "type": "object",
+        "properties": {
+          "of": {
+            "type": "string",
+            "format": "field-of-value"
+          }
+        }
+      },
+      "returns": {
+        "type": "number"
+      }
+    },
+    "most": {
+      "value": {
+        "type": "array"
+      },
+      "takes": {
+        "type": "object",
+        "properties": {
+          "of": {
+            "type": "string",
+            "format": "field-of-value"
+          }
+        }
+      },
+      "returns": {
+        "type": "number"
+      }
+    },
+    "date-add": {
+      "value": {
+        "type": "string"
+      },
+      "takes": {
+        "type": "object",
+        "properties": {
+          "by": {
+            "type": "integer"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "day",
+              "week",
+              "month",
+              "year"
+            ]
+          }
+        },
+        "required": [
+          "by"
+        ]
+      },
+      "returns": {
+        "type": "string"
+      }
+    },
+    "date-test": {
+      "value": {
+        "type": "string"
+      },
+      "takes": {
+        "type": "object",
+        "properties": {
+          "is": {
+            "type": "string",
+            "enum": [
+              "before",
+              "on-or-before",
+              "same",
+              "on-or-after",
+              "after"
+            ]
+          },
+          "than": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "is",
+          "than"
+        ]
+      },
+      "returns": {
+        "type": "boolean"
+      }
+    },
+    "date-part": {
+      "value": {
+        "type": "string"
+      },
+      "takes": {
+        "type": "object",
+        "properties": {
+          "part": {
+            "type": "string",
+            "enum": [
+              "year",
+              "month",
+              "month-of-year",
+              "day",
+              "weekday",
+              "week"
+            ]
+          }
+        },
+        "required": [
+          "part"
+        ]
+      },
+      "returns": {
+        "type": "string"
+      }
+    },
+    "date-days": {
+      "value": {
+        "type": "string"
+      },
+      "takes": {
+        "type": "object",
+        "properties": {
+          "of": {
+            "type": "string",
+            "enum": [
+              "week",
+              "month"
+            ]
+          },
+          "first": {
+            "type": "string",
+            "enum": [
+              "monday",
+              "tuesday",
+              "wednesday",
+              "thursday",
+              "friday",
+              "saturday",
+              "sunday"
+            ]
+          },
+          "whole": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "of"
+        ]
+      },
+      "returns": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "date": {
+              "type": "string"
+            },
+            "outside": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "key",
+            "date",
+            "outside"
+          ]
+        }
+      }
     }
   },
   "formatters": {
@@ -13552,6 +7988,44 @@
     },
     "unit": {
       "kind": "unit"
+    },
+    "long-date": {
+      "kind": "date",
+      "shows": "date",
+      "display": "long"
+    },
+    "numeric-date": {
+      "kind": "date",
+      "shows": "numeric"
+    },
+    "weekday": {
+      "kind": "date",
+      "shows": "weekday"
+    },
+    "weekday-short": {
+      "kind": "date",
+      "shows": "weekday",
+      "display": "short"
+    },
+    "day-number": {
+      "kind": "date",
+      "shows": "day"
+    },
+    "weekday-date": {
+      "kind": "date",
+      "shows": "weekday-date"
+    },
+    "month-name": {
+      "kind": "date",
+      "shows": "month-name"
+    },
+    "year": {
+      "kind": "date",
+      "shows": "year"
+    },
+    "date-time": {
+      "kind": "date",
+      "shows": "date-time"
     }
   },
   "icons": {
@@ -13940,6 +8414,18 @@
         },
         "autoselect": {
           "type": "boolean"
+        },
+        "multiple": {
+          "type": "boolean"
+        },
+        "chosen": {
+          "type": "list"
+        },
+        "tabtakes": {
+          "type": "boolean"
+        },
+        "openonfocus": {
+          "type": "boolean"
         }
       },
       "items": true
@@ -13978,6 +8464,15 @@
             "tip",
             "panel"
           ]
+        },
+        "space": {
+          "type": "string"
+        },
+        "arrow": {
+          "type": "boolean"
+        },
+        "atpointer": {
+          "type": "boolean"
         },
         "samewidth": {
           "type": "boolean"
@@ -14250,6 +8745,16 @@
         }
       }
     },
+    "join-form": {
+      "name": "join-form",
+      "kind": "behaviour",
+      "reads": {
+        "form": {
+          "type": "string",
+          "required": true
+        }
+      }
+    },
     "keep-apart": {
       "name": "keep-apart",
       "kind": "behaviour",
@@ -14274,6 +8779,18 @@
         "active": {
           "type": "boolean",
           "required": true
+        }
+      }
+    },
+    "list-files": {
+      "name": "list-files",
+      "kind": "behaviour",
+      "reads": {
+        "maxsize": {
+          "type": "number"
+        },
+        "sent": {
+          "type": "number"
         }
       }
     },
@@ -14343,6 +8860,9 @@
           "type": "handle",
           "press": true
         },
+        "hover": {
+          "type": "boolean"
+        },
         "keepopen": {
           "type": "boolean"
         }
@@ -14353,6 +8873,9 @@
       "name": "menubar-role",
       "kind": "behaviour",
       "reads": {
+        "hover": {
+          "type": "boolean"
+        },
         "label": {
           "type": "string"
         },
@@ -14377,6 +8900,16 @@
       },
       "items": true
     },
+    "one-track": {
+      "name": "one-track",
+      "kind": "behaviour",
+      "reads": {
+        "gap": {
+          "type": "number"
+        }
+      },
+      "items": true
+    },
     "open-at-last": {
       "name": "open-at-last",
       "kind": "behaviour",
@@ -14388,6 +8921,9 @@
         "panel": {
           "type": "handle",
           "required": true
+        },
+        "onfocus": {
+          "type": "boolean"
         },
         "popup": {
           "type": "string",
@@ -14405,6 +8941,36 @@
             "below",
             "end"
           ]
+        }
+      }
+    },
+    "open-by-itself": {
+      "name": "open-by-itself",
+      "kind": "behaviour",
+      "reads": {
+        "after": {
+          "type": "string",
+          "enum": [
+            "short",
+            "long"
+          ]
+        },
+        "scrolled": {
+          "type": "string",
+          "enum": [
+            "quarter",
+            "half",
+            "most"
+          ]
+        },
+        "leaving": {
+          "type": "boolean"
+        },
+        "days": {
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
         }
       }
     },
@@ -14461,12 +9027,20 @@
         },
         "by": {
           "type": "handle",
-          "press": true,
-          "required": true
+          "press": true
         },
         "labelledby": {
           "type": "handle",
           "required": true
+        },
+        "multiple": {
+          "type": "boolean"
+        },
+        "chosen": {
+          "type": "list"
+        },
+        "tabtakes": {
+          "type": "boolean"
         }
       },
       "items": true
@@ -14512,8 +9086,7 @@
       "kind": "behaviour",
       "reads": {
         "part": {
-          "type": "handle",
-          "required": true
+          "type": "handle"
         },
         "size": {
           "type": "number",
@@ -14530,6 +9103,12 @@
         },
         "controls": {
           "type": "handle"
+        },
+        "down": {
+          "type": "boolean"
+        },
+        "reset": {
+          "type": "number"
         }
       }
     },
@@ -14547,6 +9126,9 @@
             "vertical",
             "both"
           ]
+        },
+        "silent": {
+          "type": "boolean"
         },
         "wrap": {
           "type": "boolean"
@@ -14576,6 +9158,20 @@
         }
       },
       "items": true
+    },
+    "send-when-full": {
+      "name": "send-when-full",
+      "kind": "behaviour",
+      "reads": {
+        "field": {
+          "type": "handle",
+          "required": true
+        },
+        "notice": {
+          "type": "handle",
+          "required": true
+        }
+      }
     },
     "share-link": {
       "name": "share-link",
@@ -14712,8 +9308,40 @@
         "active": {
           "type": "boolean",
           "required": true
+        },
+        "stay": {
+          "type": "string",
+          "enum": [
+            "normal",
+            "long",
+            "longer",
+            "until-closed"
+          ]
+        },
+        "of": {
+          "type": "string"
         }
       }
+    },
+    "toolbar-role": {
+      "name": "toolbar-role",
+      "kind": "behaviour",
+      "reads": {
+        "label": {
+          "type": "string"
+        },
+        "labelledby": {
+          "type": "handle"
+        },
+        "orientation": {
+          "type": "string",
+          "enum": [
+            "horizontal",
+            "vertical"
+          ]
+        }
+      },
+      "items": true
     },
     "trap-focus": {
       "name": "trap-focus",
@@ -14732,6 +9360,22 @@
         "by": {
           "type": "handle",
           "required": true
+        },
+        "select": {
+          "type": "string",
+          "enum": [
+            "one",
+            "many"
+          ]
+        },
+        "selected": {
+          "type": "list"
+        },
+        "tick": {
+          "type": "boolean"
+        },
+        "ticked": {
+          "type": "list"
         }
       }
     },
@@ -14740,6 +9384,20 @@
       "kind": "behaviour",
       "reads": {},
       "items": true
+    },
+    "unpick-file": {
+      "name": "unpick-file",
+      "kind": "behaviour",
+      "reads": {
+        "field": {
+          "type": "handle",
+          "required": true
+        },
+        "at": {
+          "type": "number",
+          "required": true
+        }
+      }
     },
     "within-count": {
       "name": "within-count",
@@ -14761,16 +9419,16 @@
     "pieces": {
       "app": "5bd4053e229c6c81",
       "assets": "7849a3a44a923505",
-      "atoms": "293d25b4ce64b8a3",
+      "atoms": "bfbaa38f1c02d2c8",
       "block:dialog": "a4fadd5fd90b8bd9",
       "block:drawer": "7497dfda84c4e70d",
       "block:project-card": "8b7ec205915d76cb",
       "block:resume-content": "bcaae8f83b43056f",
       "block:sample-card": "614c05e0d44db754",
       "block:section-title": "765496b3061d8962",
-      "block:tabs": "83a89bede638de6e",
+      "block:tabs": "54c5e00c9b021f38",
       "block:tech-tags": "6af874376decae42",
-      "library": "a5396cb251634e67",
+      "library": "d943dad4471f4433",
       "page:home-page": "7c6f90c0f7837db0",
       "page:not-found-page": "1de202c8ddd218f4",
       "words:en": "7ac91620d5d764aa"
