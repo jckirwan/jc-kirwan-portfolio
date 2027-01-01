@@ -126,6 +126,7 @@
 --color-success: var(--palette-paper-300);
 --color-text: var(--palette-paper-100);
 --color-warning: var(--palette-paper-300);
+--code-keyword: color-mix(in srgb, var(--color-action) 88%, white);
 --data-1: var(--palette-paper-300);
 --data-1-text: var(--palette-ink-950);
 --data-2: var(--palette-cyan-700);
