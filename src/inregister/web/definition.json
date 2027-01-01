@@ -63,6 +63,18 @@
       "level": "atom",
       "kind": "coded",
       "control": "span",
+      "events": {
+        "load": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
+        "error": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        }
+      },
       "text": {
         "name": {
           "shape": "plain",
@@ -166,7 +178,11 @@
           "required": []
         }
       },
-      "print": "hidden"
+      "print": "hidden",
+      "slots": [
+        "picture"
+      ],
+      "children": "stable"
     },
     "card": {
       "name": "card",
@@ -231,8 +247,62 @@
         "code": {
           "shape": "plain",
           "required": true
+        },
+        "markedlabel": {
+          "shape": "plain",
+          "required": false
+        },
+        "addedlabel": {
+          "shape": "plain",
+          "required": false
+        },
+        "removedlabel": {
+          "shape": "plain",
+          "required": false
         }
       }
+    },
+    "colour-area": {
+      "name": "colour-area",
+      "level": "atom",
+      "kind": "coded",
+      "control": "span",
+      "text": {
+        "label": {
+          "shape": "plain",
+          "required": true
+        },
+        "saturationlabel": {
+          "shape": "plain",
+          "required": false
+        },
+        "brightnesslabel": {
+          "shape": "plain",
+          "required": false
+        },
+        "reason": {
+          "shape": "plain",
+          "required": false
+        },
+        "badwords": {
+          "shape": "plain",
+          "required": false
+        }
+      },
+      "events": {
+        "change": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "value"
+          ]
+        }
+      },
+      "print": "hidden"
     },
     "colour-field": {
       "name": "colour-field",
@@ -252,7 +322,13 @@
           ]
         }
       },
-      "print": "hidden"
+      "print": "hidden",
+      "text": {
+        "reason": {
+          "shape": "plain",
+          "required": false
+        }
+      }
     },
     "columns": {
       "name": "columns",
@@ -273,6 +349,153 @@
         "body"
       ],
       "children": "free"
+    },
+    "data-tree": {
+      "name": "data-tree",
+      "level": "atom",
+      "kind": "coded",
+      "control": "div",
+      "slots": [
+        "ends"
+      ],
+      "children": "stable",
+      "events": {
+        "select": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "value",
+            "values"
+          ]
+        },
+        "tick": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "picked": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "key": {
+                    "type": "string"
+                  },
+                  "label": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "key",
+                  "label"
+                ]
+              }
+            }
+          },
+          "required": [
+            "value",
+            "values",
+            "picked"
+          ]
+        },
+        "open": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "open": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "value",
+            "open"
+          ]
+        },
+        "move": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "parent": {
+              "type": "string"
+            },
+            "place": {
+              "type": "number"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "values": {}
+              }
+            }
+          },
+          "required": [
+            "value",
+            "parent",
+            "place",
+            "items"
+          ]
+        }
+      },
+      "text": {
+        "label": {
+          "shape": "plain",
+          "required": true
+        },
+        "placeholder": {
+          "shape": "plain",
+          "required": false
+        },
+        "clear": {
+          "shape": "plain",
+          "required": false
+        },
+        "hint": {
+          "shape": "plain",
+          "required": false
+        },
+        "moved": {
+          "shape": "plain",
+          "required": false
+        },
+        "loading": {
+          "shape": "plain",
+          "required": false
+        },
+        "none": {
+          "shape": "plain",
+          "required": false
+        },
+        "outside": {
+          "shape": "plain",
+          "required": false
+        },
+        "reason": {
+          "shape": "plain",
+          "required": false
+        }
+      }
     },
     "date-field": {
       "name": "date-field",
@@ -305,6 +528,10 @@
         "reason": {
           "shape": "plain",
           "required": false
+        },
+        "description": {
+          "shape": "plain",
+          "required": false
         }
       },
       "print": "hidden"
@@ -321,6 +548,22 @@
       "kind": "coded",
       "control": "table",
       "text": {
+        "firstquarter": {
+          "shape": "plain",
+          "required": false
+        },
+        "secondquarter": {
+          "shape": "plain",
+          "required": false
+        },
+        "thirdquarter": {
+          "shape": "plain",
+          "required": false
+        },
+        "fourthquarter": {
+          "shape": "plain",
+          "required": false
+        },
         "weekheading": {
           "shape": "plain",
           "required": false
@@ -378,6 +621,12 @@
             },
             "monthofyear": {
               "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "above": {
+              "type": "string"
             }
           },
           "required": [
@@ -385,8 +634,55 @@
             "previous",
             "next",
             "year",
-            "monthofyear"
+            "monthofyear",
+            "title",
+            "above"
           ]
+        },
+        "view": {
+          "type": "object",
+          "properties": {
+            "view": {
+              "type": "string"
+            },
+            "month": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "view",
+            "month"
+          ]
+        }
+      },
+      "print": "hidden"
+    },
+    "dial": {
+      "name": "dial",
+      "level": "atom",
+      "kind": "coded",
+      "control": "input",
+      "events": {
+        "change": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "value"
+          ]
+        }
+      },
+      "text": {
+        "label": {
+          "shape": "plain",
+          "required": true
+        },
+        "reason": {
+          "shape": "plain",
+          "required": false
         }
       },
       "print": "hidden"
@@ -432,7 +728,25 @@
       "name": "divider",
       "level": "atom",
       "kind": "coded",
-      "control": "hr"
+      "control": "hr",
+      "text": {
+        "label": {
+          "shape": "plain",
+          "required": false
+        }
+      }
+    },
+    "embed": {
+      "name": "embed",
+      "level": "atom",
+      "kind": "coded",
+      "control": "iframe",
+      "text": {
+        "label": {
+          "shape": "plain",
+          "required": true
+        }
+      }
     },
     "field-error": {
       "name": "field-error",
@@ -456,6 +770,14 @@
         "legend": {
           "shape": "plain",
           "required": true
+        },
+        "invalid": {
+          "shape": "plain",
+          "required": false
+        },
+        "reason": {
+          "shape": "plain",
+          "required": false
         }
       },
       "slots": [
@@ -498,6 +820,10 @@
         "caption": {
           "shape": "plain",
           "required": true
+        },
+        "captionlead": {
+          "shape": "plain",
+          "required": false
         }
       },
       "slots": [
@@ -516,6 +842,14 @@
           "required": false
         },
         "reason": {
+          "shape": "plain",
+          "required": false
+        },
+        "placeholder": {
+          "shape": "plain",
+          "required": false
+        },
+        "hint": {
           "shape": "plain",
           "required": false
         }
@@ -547,6 +881,12 @@
       "level": "atom",
       "kind": "coded",
       "control": "form",
+      "text": {
+        "label": {
+          "shape": "plain",
+          "required": false
+        }
+      },
       "slots": [
         "body"
       ],
@@ -554,8 +894,17 @@
       "events": {
         "submit": {
           "type": "object",
-          "properties": {},
-          "required": []
+          "properties": {
+            "values": {
+              "type": "object",
+              "values": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "values"
+          ]
         },
         "reset": {
           "type": "object",
@@ -564,6 +913,158 @@
         }
       },
       "print": "hidden"
+    },
+    "gradient-field": {
+      "name": "gradient-field",
+      "level": "atom",
+      "kind": "coded",
+      "control": "div",
+      "text": {
+        "label": {
+          "shape": "plain",
+          "required": true
+        },
+        "stoplabel": {
+          "shape": "plain",
+          "required": true
+        },
+        "reason": {
+          "shape": "plain",
+          "required": false
+        }
+      },
+      "events": {
+        "change": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "stops": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "type": "number"
+                  },
+                  "colour": {
+                    "type": "string"
+                  },
+                  "key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "at",
+                  "colour",
+                  "key"
+                ]
+              }
+            },
+            "key": {
+              "type": "string"
+            },
+            "colour": {
+              "type": "string"
+            },
+            "more": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "type": "number"
+                  },
+                  "colour": {
+                    "type": "string"
+                  },
+                  "key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "at",
+                  "colour",
+                  "key"
+                ]
+              }
+            }
+          },
+          "required": [
+            "value",
+            "stops",
+            "key",
+            "colour",
+            "more"
+          ]
+        },
+        "pick": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "stops": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "type": "number"
+                  },
+                  "colour": {
+                    "type": "string"
+                  },
+                  "key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "at",
+                  "colour",
+                  "key"
+                ]
+              }
+            },
+            "key": {
+              "type": "string"
+            },
+            "colour": {
+              "type": "string"
+            },
+            "more": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "at": {
+                    "type": "number"
+                  },
+                  "colour": {
+                    "type": "string"
+                  },
+                  "key": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "at",
+                  "colour",
+                  "key"
+                ]
+              }
+            }
+          },
+          "required": [
+            "value",
+            "stops",
+            "key",
+            "colour",
+            "more"
+          ]
+        }
+      }
     },
     "heading": {
       "name": "heading",
@@ -575,6 +1076,9 @@
           "shape": "plain",
           "required": true
         }
+      },
+      "events": {
+        "press": {}
       }
     },
     "highlight": {
@@ -705,6 +1209,10 @@
         "newwindowlabel": {
           "shape": "plain",
           "required": false
+        },
+        "reason": {
+          "shape": "plain",
+          "required": false
         }
       }
     },
@@ -732,7 +1240,20 @@
       "slots": [
         "items"
       ],
-      "children": "free"
+      "children": "free",
+      "events": {
+        "arrange": {
+          "type": "object",
+          "properties": {
+            "columns": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "columns"
+          ]
+        }
+      }
     },
     "meter": {
       "name": "meter",
@@ -785,6 +1306,10 @@
         "reason": {
           "shape": "plain",
           "required": false
+        },
+        "description": {
+          "shape": "plain",
+          "required": false
         }
       },
       "print": "hidden"
@@ -819,6 +1344,10 @@
           "shape": "plain",
           "required": false
         },
+        "hint": {
+          "shape": "plain",
+          "required": false
+        },
         "reason": {
           "shape": "plain",
           "required": false
@@ -831,6 +1360,13 @@
       "level": "atom",
       "kind": "coded",
       "control": "a",
+      "events": {
+        "press": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        }
+      },
       "slots": [
         "picture"
       ],
@@ -841,6 +1377,14 @@
           "required": false
         },
         "newwindowlabel": {
+          "shape": "plain",
+          "required": false
+        },
+        "reason": {
+          "shape": "plain",
+          "required": false
+        },
+        "spokenlabel": {
           "shape": "plain",
           "required": false
         }
@@ -943,8 +1487,23 @@
         "middle": {
           "shape": "plain",
           "required": false
+        },
+        "xtitle": {
+          "shape": "plain",
+          "required": false
+        },
+        "ytitle": {
+          "shape": "plain",
+          "required": false
         }
-      }
+      },
+      "slots": [
+        "zoomin",
+        "zoomout",
+        "earlier",
+        "later"
+      ],
+      "children": "free"
     },
     "progress": {
       "name": "progress",
@@ -956,9 +1515,25 @@
           "shape": "plain",
           "required": true
         },
+        "valuewords": {
+          "shape": "plain",
+          "required": false
+        },
         "words": {
           "shape": "plain",
           "required": false
+        }
+      }
+    },
+    "qr-code": {
+      "name": "qr-code",
+      "level": "atom",
+      "kind": "coded",
+      "control": "svg",
+      "text": {
+        "label": {
+          "shape": "plain",
+          "required": true
         }
       }
     },
@@ -1046,6 +1621,302 @@
       ],
       "children": "stable"
     },
+    "rich-text-editor": {
+      "name": "rich-text-editor",
+      "level": "atom",
+      "kind": "coded",
+      "control": "self",
+      "events": {
+        "change": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "parts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "text": {
+                          "type": "string"
+                        },
+                        "bold": {
+                          "type": "boolean"
+                        },
+                        "emphasis": {
+                          "type": "boolean"
+                        },
+                        "underline": {
+                          "type": "boolean"
+                        },
+                        "strike": {
+                          "type": "boolean"
+                        },
+                        "code": {
+                          "type": "boolean"
+                        },
+                        "key": {
+                          "type": "boolean"
+                        },
+                        "mark": {
+                          "type": "boolean"
+                        },
+                        "wash": {
+                          "type": "string"
+                        },
+                        "tone": {
+                          "type": "string"
+                        },
+                        "link": {
+                          "type": "string"
+                        },
+                        "opens": {
+                          "enum": [
+                            "here",
+                            "new"
+                          ]
+                        },
+                        "break": {
+                          "type": "boolean"
+                        },
+                        "leftOut": {
+                          "type": "string"
+                        }
+                      },
+                      "required": []
+                    }
+                  },
+                  "heading": {
+                    "enum": [
+                      2,
+                      3,
+                      4,
+                      5,
+                      6
+                    ]
+                  },
+                  "item": {
+                    "enum": [
+                      "bullets",
+                      "numbered"
+                    ]
+                  },
+                  "depth": {
+                    "enum": [
+                      1,
+                      2,
+                      3
+                    ]
+                  },
+                  "image": {
+                    "type": "string"
+                  },
+                  "picture": {
+                    "type": "object",
+                    "properties": {
+                      "src": {
+                        "type": "string"
+                      },
+                      "alt": {
+                        "type": "string"
+                      },
+                      "width": {
+                        "type": "number"
+                      },
+                      "height": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "src",
+                      "alt"
+                    ]
+                  },
+                  "quote": {
+                    "type": "boolean"
+                  },
+                  "code": {
+                    "type": "string"
+                  },
+                  "language": {
+                    "enum": [
+                      "javascript",
+                      "typescript",
+                      "json",
+                      "css",
+                      "html",
+                      "shell",
+                      "python",
+                      "sql"
+                    ]
+                  },
+                  "rule": {
+                    "type": "boolean"
+                  },
+                  "table": {
+                    "type": "object",
+                    "properties": {
+                      "caption": {
+                        "type": "string"
+                      },
+                      "head": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "text": {
+                                "type": "string"
+                              },
+                              "bold": {
+                                "type": "boolean"
+                              },
+                              "emphasis": {
+                                "type": "boolean"
+                              },
+                              "underline": {
+                                "type": "boolean"
+                              },
+                              "strike": {
+                                "type": "boolean"
+                              },
+                              "code": {
+                                "type": "boolean"
+                              },
+                              "key": {
+                                "type": "boolean"
+                              },
+                              "mark": {
+                                "type": "boolean"
+                              },
+                              "wash": {
+                                "type": "string"
+                              },
+                              "tone": {
+                                "type": "string"
+                              },
+                              "link": {
+                                "type": "string"
+                              },
+                              "opens": {
+                                "enum": [
+                                  "here",
+                                  "new"
+                                ]
+                              },
+                              "break": {
+                                "type": "boolean"
+                              },
+                              "leftOut": {
+                                "type": "string"
+                              }
+                            },
+                            "required": []
+                          }
+                        }
+                      },
+                      "rows": {
+                        "type": "array",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string"
+                                },
+                                "bold": {
+                                  "type": "boolean"
+                                },
+                                "emphasis": {
+                                  "type": "boolean"
+                                },
+                                "underline": {
+                                  "type": "boolean"
+                                },
+                                "strike": {
+                                  "type": "boolean"
+                                },
+                                "code": {
+                                  "type": "boolean"
+                                },
+                                "key": {
+                                  "type": "boolean"
+                                },
+                                "mark": {
+                                  "type": "boolean"
+                                },
+                                "wash": {
+                                  "type": "string"
+                                },
+                                "tone": {
+                                  "type": "string"
+                                },
+                                "link": {
+                                  "type": "string"
+                                },
+                                "opens": {
+                                  "enum": [
+                                    "here",
+                                    "new"
+                                  ]
+                                },
+                                "break": {
+                                  "type": "boolean"
+                                },
+                                "leftOut": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": []
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "required": [
+                      "rows"
+                    ]
+                  },
+                  "leftOut": {
+                    "type": "string"
+                  }
+                },
+                "required": []
+              }
+            }
+          },
+          "required": [
+            "value"
+          ]
+        }
+      },
+      "text": {
+        "label": {
+          "shape": "plain",
+          "required": true
+        },
+        "placeholder": {
+          "shape": "plain",
+          "required": false
+        },
+        "reason": {
+          "shape": "plain",
+          "required": false
+        },
+        "invalid": {
+          "shape": "plain",
+          "required": false
+        }
+      },
+      "print": "hidden"
+    },
     "rich-text": {
       "name": "rich-text",
       "level": "atom",
@@ -1053,6 +1924,10 @@
       "control": "self",
       "text": {
         "newwindowlabel": {
+          "shape": "plain",
+          "required": false
+        },
+        "strucklabel": {
           "shape": "plain",
           "required": false
         }
@@ -1066,7 +1941,13 @@
       "slots": [
         "items"
       ],
-      "children": "free"
+      "children": "free",
+      "text": {
+        "reason": {
+          "shape": "plain",
+          "required": false
+        }
+      }
     },
     "schedule": {
       "name": "schedule",
@@ -1136,6 +2017,10 @@
         "hint": {
           "shape": "plain",
           "required": false
+        },
+        "follows": {
+          "shape": "plain",
+          "required": false
         }
       },
       "slots": [
@@ -1187,6 +2072,30 @@
         }
       },
       "text": {
+        "yearplaceholder": {
+          "shape": "plain",
+          "required": false
+        },
+        "monthplaceholder": {
+          "shape": "plain",
+          "required": false
+        },
+        "dayplaceholder": {
+          "shape": "plain",
+          "required": false
+        },
+        "hourplaceholder": {
+          "shape": "plain",
+          "required": false
+        },
+        "minuteplaceholder": {
+          "shape": "plain",
+          "required": false
+        },
+        "secondplaceholder": {
+          "shape": "plain",
+          "required": false
+        },
         "emptylabel": {
           "shape": "plain",
           "required": true
@@ -1202,9 +2111,18 @@
         "reason": {
           "shape": "plain",
           "required": false
+        },
+        "label": {
+          "shape": "plain",
+          "required": false
         }
       },
-      "print": "hidden"
+      "print": "hidden",
+      "slots": [
+        "start",
+        "end"
+      ],
+      "children": "free"
     },
     "select": {
       "name": "select",
@@ -1223,10 +2141,17 @@
           "properties": {
             "value": {
               "type": "string"
+            },
+            "values": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
             }
           },
           "required": [
-            "value"
+            "value",
+            "values"
           ]
         }
       },
@@ -1240,6 +2165,10 @@
           "required": false
         },
         "reason": {
+          "shape": "plain",
+          "required": false
+        },
+        "description": {
           "shape": "plain",
           "required": false
         }
@@ -1268,10 +2197,25 @@
         "reason": {
           "shape": "plain",
           "required": false
+        },
+        "valuewords": {
+          "shape": "plain",
+          "required": false
         }
       },
       "events": {
         "change": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "value"
+          ]
+        },
+        "slide": {
           "type": "object",
           "properties": {
             "value": {
@@ -1345,6 +2289,14 @@
         "reason": {
           "shape": "plain",
           "required": false
+        },
+        "checkedwords": {
+          "shape": "plain",
+          "required": false
+        },
+        "uncheckedwords": {
+          "shape": "plain",
+          "required": false
         }
       },
       "events": {
@@ -1373,6 +2325,23 @@
           "required": true
         }
       },
+      "events": {
+        "expand": {
+          "type": "object",
+          "properties": {
+            "row": {
+              "type": "number"
+            },
+            "open": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "row",
+            "open"
+          ]
+        }
+      },
       "slots": [
         "headers",
         "cells",
@@ -1390,6 +2359,10 @@
         "label": {
           "shape": "plain",
           "required": true
+        },
+        "reason": {
+          "shape": "plain",
+          "required": false
         }
       },
       "slots": [
@@ -1440,7 +2413,15 @@
           "shape": "plain",
           "required": false
         },
+        "invalid": {
+          "shape": "plain",
+          "required": false
+        },
         "reason": {
+          "shape": "plain",
+          "required": false
+        },
+        "description": {
           "shape": "plain",
           "required": false
         }
@@ -1466,6 +2447,10 @@
           "required": false
         },
         "reason": {
+          "shape": "plain",
+          "required": false
+        },
+        "description": {
           "shape": "plain",
           "required": false
         }
@@ -1537,6 +2522,10 @@
         "reason": {
           "shape": "plain",
           "required": false
+        },
+        "description": {
+          "shape": "plain",
+          "required": false
         }
       },
       "print": "hidden"
@@ -1596,6 +2585,18 @@
         "captionslabel": {
           "shape": "plain",
           "required": false
+        }
+      }
+    },
+    "watermark": {
+      "name": "watermark",
+      "level": "atom",
+      "kind": "coded",
+      "control": "self",
+      "text": {
+        "words": {
+          "shape": "plain",
+          "required": true
         }
       }
     },
@@ -1667,6 +2668,27 @@
                           "emphasis": {
                             "type": "boolean"
                           },
+                          "underline": {
+                            "type": "boolean"
+                          },
+                          "strike": {
+                            "type": "boolean"
+                          },
+                          "code": {
+                            "type": "boolean"
+                          },
+                          "key": {
+                            "type": "boolean"
+                          },
+                          "mark": {
+                            "type": "boolean"
+                          },
+                          "wash": {
+                            "type": "string"
+                          },
+                          "tone": {
+                            "type": "string"
+                          },
                           "link": {
                             "type": "string"
                           },
@@ -1730,6 +2752,155 @@
                       "required": [
                         "src",
                         "alt"
+                      ]
+                    },
+                    "quote": {
+                      "type": "boolean"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "language": {
+                      "enum": [
+                        "javascript",
+                        "typescript",
+                        "json",
+                        "css",
+                        "html",
+                        "shell",
+                        "python",
+                        "sql"
+                      ]
+                    },
+                    "rule": {
+                      "type": "boolean"
+                    },
+                    "table": {
+                      "type": "object",
+                      "properties": {
+                        "caption": {
+                          "type": "string"
+                        },
+                        "head": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string"
+                                },
+                                "bold": {
+                                  "type": "boolean"
+                                },
+                                "emphasis": {
+                                  "type": "boolean"
+                                },
+                                "underline": {
+                                  "type": "boolean"
+                                },
+                                "strike": {
+                                  "type": "boolean"
+                                },
+                                "code": {
+                                  "type": "boolean"
+                                },
+                                "key": {
+                                  "type": "boolean"
+                                },
+                                "mark": {
+                                  "type": "boolean"
+                                },
+                                "wash": {
+                                  "type": "string"
+                                },
+                                "tone": {
+                                  "type": "string"
+                                },
+                                "link": {
+                                  "type": "string"
+                                },
+                                "opens": {
+                                  "enum": [
+                                    "here",
+                                    "new"
+                                  ]
+                                },
+                                "break": {
+                                  "type": "boolean"
+                                },
+                                "leftOut": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": []
+                            }
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "text": {
+                                    "type": "string"
+                                  },
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "emphasis": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "key": {
+                                    "type": "boolean"
+                                  },
+                                  "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "wash": {
+                                    "type": "string"
+                                  },
+                                  "tone": {
+                                    "type": "string"
+                                  },
+                                  "link": {
+                                    "type": "string"
+                                  },
+                                  "opens": {
+                                    "enum": [
+                                      "here",
+                                      "new"
+                                    ]
+                                  },
+                                  "break": {
+                                    "type": "boolean"
+                                  },
+                                  "leftOut": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": []
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "rows"
                       ]
                     },
                     "leftOut": {
@@ -1758,6 +2929,27 @@
                           "emphasis": {
                             "type": "boolean"
                           },
+                          "underline": {
+                            "type": "boolean"
+                          },
+                          "strike": {
+                            "type": "boolean"
+                          },
+                          "code": {
+                            "type": "boolean"
+                          },
+                          "key": {
+                            "type": "boolean"
+                          },
+                          "mark": {
+                            "type": "boolean"
+                          },
+                          "wash": {
+                            "type": "string"
+                          },
+                          "tone": {
+                            "type": "string"
+                          },
                           "link": {
                             "type": "string"
                           },
@@ -1821,6 +3013,155 @@
                       "required": [
                         "src",
                         "alt"
+                      ]
+                    },
+                    "quote": {
+                      "type": "boolean"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "language": {
+                      "enum": [
+                        "javascript",
+                        "typescript",
+                        "json",
+                        "css",
+                        "html",
+                        "shell",
+                        "python",
+                        "sql"
+                      ]
+                    },
+                    "rule": {
+                      "type": "boolean"
+                    },
+                    "table": {
+                      "type": "object",
+                      "properties": {
+                        "caption": {
+                          "type": "string"
+                        },
+                        "head": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string"
+                                },
+                                "bold": {
+                                  "type": "boolean"
+                                },
+                                "emphasis": {
+                                  "type": "boolean"
+                                },
+                                "underline": {
+                                  "type": "boolean"
+                                },
+                                "strike": {
+                                  "type": "boolean"
+                                },
+                                "code": {
+                                  "type": "boolean"
+                                },
+                                "key": {
+                                  "type": "boolean"
+                                },
+                                "mark": {
+                                  "type": "boolean"
+                                },
+                                "wash": {
+                                  "type": "string"
+                                },
+                                "tone": {
+                                  "type": "string"
+                                },
+                                "link": {
+                                  "type": "string"
+                                },
+                                "opens": {
+                                  "enum": [
+                                    "here",
+                                    "new"
+                                  ]
+                                },
+                                "break": {
+                                  "type": "boolean"
+                                },
+                                "leftOut": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": []
+                            }
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "text": {
+                                    "type": "string"
+                                  },
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "emphasis": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "key": {
+                                    "type": "boolean"
+                                  },
+                                  "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "wash": {
+                                    "type": "string"
+                                  },
+                                  "tone": {
+                                    "type": "string"
+                                  },
+                                  "link": {
+                                    "type": "string"
+                                  },
+                                  "opens": {
+                                    "enum": [
+                                      "here",
+                                      "new"
+                                    ]
+                                  },
+                                  "break": {
+                                    "type": "boolean"
+                                  },
+                                  "leftOut": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": []
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "rows"
                       ]
                     },
                     "leftOut": {
@@ -1849,6 +3190,27 @@
                           "emphasis": {
                             "type": "boolean"
                           },
+                          "underline": {
+                            "type": "boolean"
+                          },
+                          "strike": {
+                            "type": "boolean"
+                          },
+                          "code": {
+                            "type": "boolean"
+                          },
+                          "key": {
+                            "type": "boolean"
+                          },
+                          "mark": {
+                            "type": "boolean"
+                          },
+                          "wash": {
+                            "type": "string"
+                          },
+                          "tone": {
+                            "type": "string"
+                          },
                           "link": {
                             "type": "string"
                           },
@@ -1912,6 +3274,155 @@
                       "required": [
                         "src",
                         "alt"
+                      ]
+                    },
+                    "quote": {
+                      "type": "boolean"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "language": {
+                      "enum": [
+                        "javascript",
+                        "typescript",
+                        "json",
+                        "css",
+                        "html",
+                        "shell",
+                        "python",
+                        "sql"
+                      ]
+                    },
+                    "rule": {
+                      "type": "boolean"
+                    },
+                    "table": {
+                      "type": "object",
+                      "properties": {
+                        "caption": {
+                          "type": "string"
+                        },
+                        "head": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string"
+                                },
+                                "bold": {
+                                  "type": "boolean"
+                                },
+                                "emphasis": {
+                                  "type": "boolean"
+                                },
+                                "underline": {
+                                  "type": "boolean"
+                                },
+                                "strike": {
+                                  "type": "boolean"
+                                },
+                                "code": {
+                                  "type": "boolean"
+                                },
+                                "key": {
+                                  "type": "boolean"
+                                },
+                                "mark": {
+                                  "type": "boolean"
+                                },
+                                "wash": {
+                                  "type": "string"
+                                },
+                                "tone": {
+                                  "type": "string"
+                                },
+                                "link": {
+                                  "type": "string"
+                                },
+                                "opens": {
+                                  "enum": [
+                                    "here",
+                                    "new"
+                                  ]
+                                },
+                                "break": {
+                                  "type": "boolean"
+                                },
+                                "leftOut": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": []
+                            }
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "text": {
+                                    "type": "string"
+                                  },
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "emphasis": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "key": {
+                                    "type": "boolean"
+                                  },
+                                  "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "wash": {
+                                    "type": "string"
+                                  },
+                                  "tone": {
+                                    "type": "string"
+                                  },
+                                  "link": {
+                                    "type": "string"
+                                  },
+                                  "opens": {
+                                    "enum": [
+                                      "here",
+                                      "new"
+                                    ]
+                                  },
+                                  "break": {
+                                    "type": "boolean"
+                                  },
+                                  "leftOut": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": []
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "rows"
                       ]
                     },
                     "leftOut": {
@@ -2361,6 +3872,27 @@
                             "emphasis": {
                               "type": "boolean"
                             },
+                            "underline": {
+                              "type": "boolean"
+                            },
+                            "strike": {
+                              "type": "boolean"
+                            },
+                            "code": {
+                              "type": "boolean"
+                            },
+                            "key": {
+                              "type": "boolean"
+                            },
+                            "mark": {
+                              "type": "boolean"
+                            },
+                            "wash": {
+                              "type": "string"
+                            },
+                            "tone": {
+                              "type": "string"
+                            },
                             "link": {
                               "type": "string"
                             },
@@ -2424,6 +3956,155 @@
                         "required": [
                           "src",
                           "alt"
+                        ]
+                      },
+                      "quote": {
+                        "type": "boolean"
+                      },
+                      "code": {
+                        "type": "string"
+                      },
+                      "language": {
+                        "enum": [
+                          "javascript",
+                          "typescript",
+                          "json",
+                          "css",
+                          "html",
+                          "shell",
+                          "python",
+                          "sql"
+                        ]
+                      },
+                      "rule": {
+                        "type": "boolean"
+                      },
+                      "table": {
+                        "type": "object",
+                        "properties": {
+                          "caption": {
+                            "type": "string"
+                          },
+                          "head": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "text": {
+                                    "type": "string"
+                                  },
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "emphasis": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "key": {
+                                    "type": "boolean"
+                                  },
+                                  "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "wash": {
+                                    "type": "string"
+                                  },
+                                  "tone": {
+                                    "type": "string"
+                                  },
+                                  "link": {
+                                    "type": "string"
+                                  },
+                                  "opens": {
+                                    "enum": [
+                                      "here",
+                                      "new"
+                                    ]
+                                  },
+                                  "break": {
+                                    "type": "boolean"
+                                  },
+                                  "leftOut": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": []
+                              }
+                            }
+                          },
+                          "rows": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "text": {
+                                      "type": "string"
+                                    },
+                                    "bold": {
+                                      "type": "boolean"
+                                    },
+                                    "emphasis": {
+                                      "type": "boolean"
+                                    },
+                                    "underline": {
+                                      "type": "boolean"
+                                    },
+                                    "strike": {
+                                      "type": "boolean"
+                                    },
+                                    "code": {
+                                      "type": "boolean"
+                                    },
+                                    "key": {
+                                      "type": "boolean"
+                                    },
+                                    "mark": {
+                                      "type": "boolean"
+                                    },
+                                    "wash": {
+                                      "type": "string"
+                                    },
+                                    "tone": {
+                                      "type": "string"
+                                    },
+                                    "link": {
+                                      "type": "string"
+                                    },
+                                    "opens": {
+                                      "enum": [
+                                        "here",
+                                        "new"
+                                      ]
+                                    },
+                                    "break": {
+                                      "type": "boolean"
+                                    },
+                                    "leftOut": {
+                                      "type": "string"
+                                    }
+                                  },
+                                  "required": []
+                                }
+                              }
+                            }
+                          }
+                        },
+                        "required": [
+                          "rows"
                         ]
                       },
                       "leftOut": {
@@ -3084,6 +4765,27 @@
                           "emphasis": {
                             "type": "boolean"
                           },
+                          "underline": {
+                            "type": "boolean"
+                          },
+                          "strike": {
+                            "type": "boolean"
+                          },
+                          "code": {
+                            "type": "boolean"
+                          },
+                          "key": {
+                            "type": "boolean"
+                          },
+                          "mark": {
+                            "type": "boolean"
+                          },
+                          "wash": {
+                            "type": "string"
+                          },
+                          "tone": {
+                            "type": "string"
+                          },
                           "link": {
                             "type": "string"
                           },
@@ -3147,6 +4849,155 @@
                       "required": [
                         "src",
                         "alt"
+                      ]
+                    },
+                    "quote": {
+                      "type": "boolean"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "language": {
+                      "enum": [
+                        "javascript",
+                        "typescript",
+                        "json",
+                        "css",
+                        "html",
+                        "shell",
+                        "python",
+                        "sql"
+                      ]
+                    },
+                    "rule": {
+                      "type": "boolean"
+                    },
+                    "table": {
+                      "type": "object",
+                      "properties": {
+                        "caption": {
+                          "type": "string"
+                        },
+                        "head": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string"
+                                },
+                                "bold": {
+                                  "type": "boolean"
+                                },
+                                "emphasis": {
+                                  "type": "boolean"
+                                },
+                                "underline": {
+                                  "type": "boolean"
+                                },
+                                "strike": {
+                                  "type": "boolean"
+                                },
+                                "code": {
+                                  "type": "boolean"
+                                },
+                                "key": {
+                                  "type": "boolean"
+                                },
+                                "mark": {
+                                  "type": "boolean"
+                                },
+                                "wash": {
+                                  "type": "string"
+                                },
+                                "tone": {
+                                  "type": "string"
+                                },
+                                "link": {
+                                  "type": "string"
+                                },
+                                "opens": {
+                                  "enum": [
+                                    "here",
+                                    "new"
+                                  ]
+                                },
+                                "break": {
+                                  "type": "boolean"
+                                },
+                                "leftOut": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": []
+                            }
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "text": {
+                                    "type": "string"
+                                  },
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "emphasis": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "key": {
+                                    "type": "boolean"
+                                  },
+                                  "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "wash": {
+                                    "type": "string"
+                                  },
+                                  "tone": {
+                                    "type": "string"
+                                  },
+                                  "link": {
+                                    "type": "string"
+                                  },
+                                  "opens": {
+                                    "enum": [
+                                      "here",
+                                      "new"
+                                    ]
+                                  },
+                                  "break": {
+                                    "type": "boolean"
+                                  },
+                                  "leftOut": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": []
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "rows"
                       ]
                     },
                     "leftOut": {
@@ -4244,6 +6095,14 @@
               "strong"
             ]
           },
+          "backdrop": {
+            "enum": [
+              "dim",
+              "solid",
+              "none",
+              "scrim"
+            ]
+          },
           "titlesize": {
             "scale": "size",
             "responsive": true,
@@ -4424,6 +6283,15 @@
               "footer",
               "window"
             ]
+          },
+          "modal": {
+            "type": "boolean"
+          },
+          "bare": {
+            "type": "boolean"
+          },
+          "giveway": {
+            "type": "boolean"
           }
         },
         "required": []
@@ -4464,6 +6332,9 @@
             "backdropblur": {
               "$bind": "props.backdropblur"
             },
+            "backdrop": {
+              "$bind": "props.backdrop"
+            },
             "padding": {
               "$bind": "props.padding"
             },
@@ -4496,6 +6367,15 @@
             },
             "firstfocus": {
               "$bind": "props.firstfocus"
+            },
+            "modal": {
+              "$bind": "props.modal"
+            },
+            "bare": {
+              "$bind": "props.bare"
+            },
+            "giveway": {
+              "$bind": "props.giveway"
             }
           },
           "slots": {
@@ -4699,6 +6579,23 @@
       "props": {
         "type": "object",
         "properties": {
+          "modal": {
+            "type": "boolean"
+          },
+          "backdrop": {
+            "enum": [
+              "dim",
+              "solid",
+              "none",
+              "scrim"
+            ]
+          },
+          "bare": {
+            "type": "boolean"
+          },
+          "giveway": {
+            "type": "boolean"
+          },
           "side": {
             "enum": [
               "end",
@@ -4714,6 +6611,15 @@
               "regular",
               "large",
               "half",
+              "full"
+            ]
+          },
+          "height": {
+            "scale": "panelheight",
+            "enum": [
+              "fit",
+              "half",
+              "tall",
               "full"
             ]
           },
@@ -4928,6 +6834,9 @@
             "width": {
               "$bind": "props.width"
             },
+            "height": {
+              "$bind": "props.height"
+            },
             "motion": {
               "$bind": "props.motion"
             },
@@ -4939,6 +6848,18 @@
             },
             "padding": {
               "$bind": "props.padding"
+            },
+            "modal": {
+              "$bind": "props.modal"
+            },
+            "backdrop": {
+              "$bind": "props.backdrop"
+            },
+            "bare": {
+              "$bind": "props.bare"
+            },
+            "giveway": {
+              "$bind": "props.giveway"
             },
             "footerbar": {
               "$bind": "props.footerbar"
@@ -5952,6 +7873,27 @@
                           "emphasis": {
                             "type": "boolean"
                           },
+                          "underline": {
+                            "type": "boolean"
+                          },
+                          "strike": {
+                            "type": "boolean"
+                          },
+                          "code": {
+                            "type": "boolean"
+                          },
+                          "key": {
+                            "type": "boolean"
+                          },
+                          "mark": {
+                            "type": "boolean"
+                          },
+                          "wash": {
+                            "type": "string"
+                          },
+                          "tone": {
+                            "type": "string"
+                          },
                           "link": {
                             "type": "string"
                           },
@@ -6015,6 +7957,155 @@
                       "required": [
                         "src",
                         "alt"
+                      ]
+                    },
+                    "quote": {
+                      "type": "boolean"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "language": {
+                      "enum": [
+                        "javascript",
+                        "typescript",
+                        "json",
+                        "css",
+                        "html",
+                        "shell",
+                        "python",
+                        "sql"
+                      ]
+                    },
+                    "rule": {
+                      "type": "boolean"
+                    },
+                    "table": {
+                      "type": "object",
+                      "properties": {
+                        "caption": {
+                          "type": "string"
+                        },
+                        "head": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string"
+                                },
+                                "bold": {
+                                  "type": "boolean"
+                                },
+                                "emphasis": {
+                                  "type": "boolean"
+                                },
+                                "underline": {
+                                  "type": "boolean"
+                                },
+                                "strike": {
+                                  "type": "boolean"
+                                },
+                                "code": {
+                                  "type": "boolean"
+                                },
+                                "key": {
+                                  "type": "boolean"
+                                },
+                                "mark": {
+                                  "type": "boolean"
+                                },
+                                "wash": {
+                                  "type": "string"
+                                },
+                                "tone": {
+                                  "type": "string"
+                                },
+                                "link": {
+                                  "type": "string"
+                                },
+                                "opens": {
+                                  "enum": [
+                                    "here",
+                                    "new"
+                                  ]
+                                },
+                                "break": {
+                                  "type": "boolean"
+                                },
+                                "leftOut": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": []
+                            }
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "text": {
+                                    "type": "string"
+                                  },
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "emphasis": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "key": {
+                                    "type": "boolean"
+                                  },
+                                  "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "wash": {
+                                    "type": "string"
+                                  },
+                                  "tone": {
+                                    "type": "string"
+                                  },
+                                  "link": {
+                                    "type": "string"
+                                  },
+                                  "opens": {
+                                    "enum": [
+                                      "here",
+                                      "new"
+                                    ]
+                                  },
+                                  "break": {
+                                    "type": "boolean"
+                                  },
+                                  "leftOut": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": []
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "rows"
                       ]
                     },
                     "leftOut": {
@@ -6043,6 +8134,27 @@
                           "emphasis": {
                             "type": "boolean"
                           },
+                          "underline": {
+                            "type": "boolean"
+                          },
+                          "strike": {
+                            "type": "boolean"
+                          },
+                          "code": {
+                            "type": "boolean"
+                          },
+                          "key": {
+                            "type": "boolean"
+                          },
+                          "mark": {
+                            "type": "boolean"
+                          },
+                          "wash": {
+                            "type": "string"
+                          },
+                          "tone": {
+                            "type": "string"
+                          },
                           "link": {
                             "type": "string"
                           },
@@ -6106,6 +8218,155 @@
                       "required": [
                         "src",
                         "alt"
+                      ]
+                    },
+                    "quote": {
+                      "type": "boolean"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "language": {
+                      "enum": [
+                        "javascript",
+                        "typescript",
+                        "json",
+                        "css",
+                        "html",
+                        "shell",
+                        "python",
+                        "sql"
+                      ]
+                    },
+                    "rule": {
+                      "type": "boolean"
+                    },
+                    "table": {
+                      "type": "object",
+                      "properties": {
+                        "caption": {
+                          "type": "string"
+                        },
+                        "head": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string"
+                                },
+                                "bold": {
+                                  "type": "boolean"
+                                },
+                                "emphasis": {
+                                  "type": "boolean"
+                                },
+                                "underline": {
+                                  "type": "boolean"
+                                },
+                                "strike": {
+                                  "type": "boolean"
+                                },
+                                "code": {
+                                  "type": "boolean"
+                                },
+                                "key": {
+                                  "type": "boolean"
+                                },
+                                "mark": {
+                                  "type": "boolean"
+                                },
+                                "wash": {
+                                  "type": "string"
+                                },
+                                "tone": {
+                                  "type": "string"
+                                },
+                                "link": {
+                                  "type": "string"
+                                },
+                                "opens": {
+                                  "enum": [
+                                    "here",
+                                    "new"
+                                  ]
+                                },
+                                "break": {
+                                  "type": "boolean"
+                                },
+                                "leftOut": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": []
+                            }
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "text": {
+                                    "type": "string"
+                                  },
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "emphasis": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "key": {
+                                    "type": "boolean"
+                                  },
+                                  "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "wash": {
+                                    "type": "string"
+                                  },
+                                  "tone": {
+                                    "type": "string"
+                                  },
+                                  "link": {
+                                    "type": "string"
+                                  },
+                                  "opens": {
+                                    "enum": [
+                                      "here",
+                                      "new"
+                                    ]
+                                  },
+                                  "break": {
+                                    "type": "boolean"
+                                  },
+                                  "leftOut": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": []
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "rows"
                       ]
                     },
                     "leftOut": {
@@ -6134,6 +8395,27 @@
                           "emphasis": {
                             "type": "boolean"
                           },
+                          "underline": {
+                            "type": "boolean"
+                          },
+                          "strike": {
+                            "type": "boolean"
+                          },
+                          "code": {
+                            "type": "boolean"
+                          },
+                          "key": {
+                            "type": "boolean"
+                          },
+                          "mark": {
+                            "type": "boolean"
+                          },
+                          "wash": {
+                            "type": "string"
+                          },
+                          "tone": {
+                            "type": "string"
+                          },
                           "link": {
                             "type": "string"
                           },
@@ -6197,6 +8479,155 @@
                       "required": [
                         "src",
                         "alt"
+                      ]
+                    },
+                    "quote": {
+                      "type": "boolean"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "language": {
+                      "enum": [
+                        "javascript",
+                        "typescript",
+                        "json",
+                        "css",
+                        "html",
+                        "shell",
+                        "python",
+                        "sql"
+                      ]
+                    },
+                    "rule": {
+                      "type": "boolean"
+                    },
+                    "table": {
+                      "type": "object",
+                      "properties": {
+                        "caption": {
+                          "type": "string"
+                        },
+                        "head": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string"
+                                },
+                                "bold": {
+                                  "type": "boolean"
+                                },
+                                "emphasis": {
+                                  "type": "boolean"
+                                },
+                                "underline": {
+                                  "type": "boolean"
+                                },
+                                "strike": {
+                                  "type": "boolean"
+                                },
+                                "code": {
+                                  "type": "boolean"
+                                },
+                                "key": {
+                                  "type": "boolean"
+                                },
+                                "mark": {
+                                  "type": "boolean"
+                                },
+                                "wash": {
+                                  "type": "string"
+                                },
+                                "tone": {
+                                  "type": "string"
+                                },
+                                "link": {
+                                  "type": "string"
+                                },
+                                "opens": {
+                                  "enum": [
+                                    "here",
+                                    "new"
+                                  ]
+                                },
+                                "break": {
+                                  "type": "boolean"
+                                },
+                                "leftOut": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": []
+                            }
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "text": {
+                                    "type": "string"
+                                  },
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "emphasis": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "key": {
+                                    "type": "boolean"
+                                  },
+                                  "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "wash": {
+                                    "type": "string"
+                                  },
+                                  "tone": {
+                                    "type": "string"
+                                  },
+                                  "link": {
+                                    "type": "string"
+                                  },
+                                  "opens": {
+                                    "enum": [
+                                      "here",
+                                      "new"
+                                    ]
+                                  },
+                                  "break": {
+                                    "type": "boolean"
+                                  },
+                                  "leftOut": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": []
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "rows"
                       ]
                     },
                     "leftOut": {
@@ -6304,6 +8735,27 @@
                           "emphasis": {
                             "type": "boolean"
                           },
+                          "underline": {
+                            "type": "boolean"
+                          },
+                          "strike": {
+                            "type": "boolean"
+                          },
+                          "code": {
+                            "type": "boolean"
+                          },
+                          "key": {
+                            "type": "boolean"
+                          },
+                          "mark": {
+                            "type": "boolean"
+                          },
+                          "wash": {
+                            "type": "string"
+                          },
+                          "tone": {
+                            "type": "string"
+                          },
                           "link": {
                             "type": "string"
                           },
@@ -6367,6 +8819,155 @@
                       "required": [
                         "src",
                         "alt"
+                      ]
+                    },
+                    "quote": {
+                      "type": "boolean"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "language": {
+                      "enum": [
+                        "javascript",
+                        "typescript",
+                        "json",
+                        "css",
+                        "html",
+                        "shell",
+                        "python",
+                        "sql"
+                      ]
+                    },
+                    "rule": {
+                      "type": "boolean"
+                    },
+                    "table": {
+                      "type": "object",
+                      "properties": {
+                        "caption": {
+                          "type": "string"
+                        },
+                        "head": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string"
+                                },
+                                "bold": {
+                                  "type": "boolean"
+                                },
+                                "emphasis": {
+                                  "type": "boolean"
+                                },
+                                "underline": {
+                                  "type": "boolean"
+                                },
+                                "strike": {
+                                  "type": "boolean"
+                                },
+                                "code": {
+                                  "type": "boolean"
+                                },
+                                "key": {
+                                  "type": "boolean"
+                                },
+                                "mark": {
+                                  "type": "boolean"
+                                },
+                                "wash": {
+                                  "type": "string"
+                                },
+                                "tone": {
+                                  "type": "string"
+                                },
+                                "link": {
+                                  "type": "string"
+                                },
+                                "opens": {
+                                  "enum": [
+                                    "here",
+                                    "new"
+                                  ]
+                                },
+                                "break": {
+                                  "type": "boolean"
+                                },
+                                "leftOut": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": []
+                            }
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "text": {
+                                    "type": "string"
+                                  },
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "emphasis": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "key": {
+                                    "type": "boolean"
+                                  },
+                                  "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "wash": {
+                                    "type": "string"
+                                  },
+                                  "tone": {
+                                    "type": "string"
+                                  },
+                                  "link": {
+                                    "type": "string"
+                                  },
+                                  "opens": {
+                                    "enum": [
+                                      "here",
+                                      "new"
+                                    ]
+                                  },
+                                  "break": {
+                                    "type": "boolean"
+                                  },
+                                  "leftOut": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": []
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "rows"
                       ]
                     },
                     "leftOut": {
@@ -6395,6 +8996,27 @@
                           "emphasis": {
                             "type": "boolean"
                           },
+                          "underline": {
+                            "type": "boolean"
+                          },
+                          "strike": {
+                            "type": "boolean"
+                          },
+                          "code": {
+                            "type": "boolean"
+                          },
+                          "key": {
+                            "type": "boolean"
+                          },
+                          "mark": {
+                            "type": "boolean"
+                          },
+                          "wash": {
+                            "type": "string"
+                          },
+                          "tone": {
+                            "type": "string"
+                          },
                           "link": {
                             "type": "string"
                           },
@@ -6458,6 +9080,155 @@
                       "required": [
                         "src",
                         "alt"
+                      ]
+                    },
+                    "quote": {
+                      "type": "boolean"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "language": {
+                      "enum": [
+                        "javascript",
+                        "typescript",
+                        "json",
+                        "css",
+                        "html",
+                        "shell",
+                        "python",
+                        "sql"
+                      ]
+                    },
+                    "rule": {
+                      "type": "boolean"
+                    },
+                    "table": {
+                      "type": "object",
+                      "properties": {
+                        "caption": {
+                          "type": "string"
+                        },
+                        "head": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string"
+                                },
+                                "bold": {
+                                  "type": "boolean"
+                                },
+                                "emphasis": {
+                                  "type": "boolean"
+                                },
+                                "underline": {
+                                  "type": "boolean"
+                                },
+                                "strike": {
+                                  "type": "boolean"
+                                },
+                                "code": {
+                                  "type": "boolean"
+                                },
+                                "key": {
+                                  "type": "boolean"
+                                },
+                                "mark": {
+                                  "type": "boolean"
+                                },
+                                "wash": {
+                                  "type": "string"
+                                },
+                                "tone": {
+                                  "type": "string"
+                                },
+                                "link": {
+                                  "type": "string"
+                                },
+                                "opens": {
+                                  "enum": [
+                                    "here",
+                                    "new"
+                                  ]
+                                },
+                                "break": {
+                                  "type": "boolean"
+                                },
+                                "leftOut": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": []
+                            }
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "text": {
+                                    "type": "string"
+                                  },
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "emphasis": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "key": {
+                                    "type": "boolean"
+                                  },
+                                  "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "wash": {
+                                    "type": "string"
+                                  },
+                                  "tone": {
+                                    "type": "string"
+                                  },
+                                  "link": {
+                                    "type": "string"
+                                  },
+                                  "opens": {
+                                    "enum": [
+                                      "here",
+                                      "new"
+                                    ]
+                                  },
+                                  "break": {
+                                    "type": "boolean"
+                                  },
+                                  "leftOut": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": []
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "rows"
                       ]
                     },
                     "leftOut": {
@@ -6486,6 +9257,27 @@
                           "emphasis": {
                             "type": "boolean"
                           },
+                          "underline": {
+                            "type": "boolean"
+                          },
+                          "strike": {
+                            "type": "boolean"
+                          },
+                          "code": {
+                            "type": "boolean"
+                          },
+                          "key": {
+                            "type": "boolean"
+                          },
+                          "mark": {
+                            "type": "boolean"
+                          },
+                          "wash": {
+                            "type": "string"
+                          },
+                          "tone": {
+                            "type": "string"
+                          },
                           "link": {
                             "type": "string"
                           },
@@ -6549,6 +9341,155 @@
                       "required": [
                         "src",
                         "alt"
+                      ]
+                    },
+                    "quote": {
+                      "type": "boolean"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "language": {
+                      "enum": [
+                        "javascript",
+                        "typescript",
+                        "json",
+                        "css",
+                        "html",
+                        "shell",
+                        "python",
+                        "sql"
+                      ]
+                    },
+                    "rule": {
+                      "type": "boolean"
+                    },
+                    "table": {
+                      "type": "object",
+                      "properties": {
+                        "caption": {
+                          "type": "string"
+                        },
+                        "head": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string"
+                                },
+                                "bold": {
+                                  "type": "boolean"
+                                },
+                                "emphasis": {
+                                  "type": "boolean"
+                                },
+                                "underline": {
+                                  "type": "boolean"
+                                },
+                                "strike": {
+                                  "type": "boolean"
+                                },
+                                "code": {
+                                  "type": "boolean"
+                                },
+                                "key": {
+                                  "type": "boolean"
+                                },
+                                "mark": {
+                                  "type": "boolean"
+                                },
+                                "wash": {
+                                  "type": "string"
+                                },
+                                "tone": {
+                                  "type": "string"
+                                },
+                                "link": {
+                                  "type": "string"
+                                },
+                                "opens": {
+                                  "enum": [
+                                    "here",
+                                    "new"
+                                  ]
+                                },
+                                "break": {
+                                  "type": "boolean"
+                                },
+                                "leftOut": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": []
+                            }
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "text": {
+                                    "type": "string"
+                                  },
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "emphasis": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "key": {
+                                    "type": "boolean"
+                                  },
+                                  "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "wash": {
+                                    "type": "string"
+                                  },
+                                  "tone": {
+                                    "type": "string"
+                                  },
+                                  "link": {
+                                    "type": "string"
+                                  },
+                                  "opens": {
+                                    "enum": [
+                                      "here",
+                                      "new"
+                                    ]
+                                  },
+                                  "break": {
+                                    "type": "boolean"
+                                  },
+                                  "leftOut": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": []
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "rows"
                       ]
                     },
                     "leftOut": {
@@ -6656,6 +9597,27 @@
                           "emphasis": {
                             "type": "boolean"
                           },
+                          "underline": {
+                            "type": "boolean"
+                          },
+                          "strike": {
+                            "type": "boolean"
+                          },
+                          "code": {
+                            "type": "boolean"
+                          },
+                          "key": {
+                            "type": "boolean"
+                          },
+                          "mark": {
+                            "type": "boolean"
+                          },
+                          "wash": {
+                            "type": "string"
+                          },
+                          "tone": {
+                            "type": "string"
+                          },
                           "link": {
                             "type": "string"
                           },
@@ -6719,6 +9681,155 @@
                       "required": [
                         "src",
                         "alt"
+                      ]
+                    },
+                    "quote": {
+                      "type": "boolean"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "language": {
+                      "enum": [
+                        "javascript",
+                        "typescript",
+                        "json",
+                        "css",
+                        "html",
+                        "shell",
+                        "python",
+                        "sql"
+                      ]
+                    },
+                    "rule": {
+                      "type": "boolean"
+                    },
+                    "table": {
+                      "type": "object",
+                      "properties": {
+                        "caption": {
+                          "type": "string"
+                        },
+                        "head": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string"
+                                },
+                                "bold": {
+                                  "type": "boolean"
+                                },
+                                "emphasis": {
+                                  "type": "boolean"
+                                },
+                                "underline": {
+                                  "type": "boolean"
+                                },
+                                "strike": {
+                                  "type": "boolean"
+                                },
+                                "code": {
+                                  "type": "boolean"
+                                },
+                                "key": {
+                                  "type": "boolean"
+                                },
+                                "mark": {
+                                  "type": "boolean"
+                                },
+                                "wash": {
+                                  "type": "string"
+                                },
+                                "tone": {
+                                  "type": "string"
+                                },
+                                "link": {
+                                  "type": "string"
+                                },
+                                "opens": {
+                                  "enum": [
+                                    "here",
+                                    "new"
+                                  ]
+                                },
+                                "break": {
+                                  "type": "boolean"
+                                },
+                                "leftOut": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": []
+                            }
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "text": {
+                                    "type": "string"
+                                  },
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "emphasis": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "key": {
+                                    "type": "boolean"
+                                  },
+                                  "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "wash": {
+                                    "type": "string"
+                                  },
+                                  "tone": {
+                                    "type": "string"
+                                  },
+                                  "link": {
+                                    "type": "string"
+                                  },
+                                  "opens": {
+                                    "enum": [
+                                      "here",
+                                      "new"
+                                    ]
+                                  },
+                                  "break": {
+                                    "type": "boolean"
+                                  },
+                                  "leftOut": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": []
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "rows"
                       ]
                     },
                     "leftOut": {
@@ -6853,6 +9964,27 @@
                           "emphasis": {
                             "type": "boolean"
                           },
+                          "underline": {
+                            "type": "boolean"
+                          },
+                          "strike": {
+                            "type": "boolean"
+                          },
+                          "code": {
+                            "type": "boolean"
+                          },
+                          "key": {
+                            "type": "boolean"
+                          },
+                          "mark": {
+                            "type": "boolean"
+                          },
+                          "wash": {
+                            "type": "string"
+                          },
+                          "tone": {
+                            "type": "string"
+                          },
                           "link": {
                             "type": "string"
                           },
@@ -6916,6 +10048,155 @@
                       "required": [
                         "src",
                         "alt"
+                      ]
+                    },
+                    "quote": {
+                      "type": "boolean"
+                    },
+                    "code": {
+                      "type": "string"
+                    },
+                    "language": {
+                      "enum": [
+                        "javascript",
+                        "typescript",
+                        "json",
+                        "css",
+                        "html",
+                        "shell",
+                        "python",
+                        "sql"
+                      ]
+                    },
+                    "rule": {
+                      "type": "boolean"
+                    },
+                    "table": {
+                      "type": "object",
+                      "properties": {
+                        "caption": {
+                          "type": "string"
+                        },
+                        "head": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "text": {
+                                  "type": "string"
+                                },
+                                "bold": {
+                                  "type": "boolean"
+                                },
+                                "emphasis": {
+                                  "type": "boolean"
+                                },
+                                "underline": {
+                                  "type": "boolean"
+                                },
+                                "strike": {
+                                  "type": "boolean"
+                                },
+                                "code": {
+                                  "type": "boolean"
+                                },
+                                "key": {
+                                  "type": "boolean"
+                                },
+                                "mark": {
+                                  "type": "boolean"
+                                },
+                                "wash": {
+                                  "type": "string"
+                                },
+                                "tone": {
+                                  "type": "string"
+                                },
+                                "link": {
+                                  "type": "string"
+                                },
+                                "opens": {
+                                  "enum": [
+                                    "here",
+                                    "new"
+                                  ]
+                                },
+                                "break": {
+                                  "type": "boolean"
+                                },
+                                "leftOut": {
+                                  "type": "string"
+                                }
+                              },
+                              "required": []
+                            }
+                          }
+                        },
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "array",
+                            "items": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "text": {
+                                    "type": "string"
+                                  },
+                                  "bold": {
+                                    "type": "boolean"
+                                  },
+                                  "emphasis": {
+                                    "type": "boolean"
+                                  },
+                                  "underline": {
+                                    "type": "boolean"
+                                  },
+                                  "strike": {
+                                    "type": "boolean"
+                                  },
+                                  "code": {
+                                    "type": "boolean"
+                                  },
+                                  "key": {
+                                    "type": "boolean"
+                                  },
+                                  "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "wash": {
+                                    "type": "string"
+                                  },
+                                  "tone": {
+                                    "type": "string"
+                                  },
+                                  "link": {
+                                    "type": "string"
+                                  },
+                                  "opens": {
+                                    "enum": [
+                                      "here",
+                                      "new"
+                                    ]
+                                  },
+                                  "break": {
+                                    "type": "boolean"
+                                  },
+                                  "leftOut": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": []
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "required": [
+                        "rows"
                       ]
                     },
                     "leftOut": {
@@ -7074,7 +10355,8 @@
               "comma",
               "slash",
               "dash",
-              "dot"
+              "dot",
+              "colon"
             ]
           }
         },
@@ -7147,7 +10429,13 @@
           "count": {},
           "part": {},
           "run": {},
-          "to": {}
+          "to": {},
+          "siblings": {
+            "type": "integer"
+          },
+          "boundaries": {
+            "type": "integer"
+          }
         },
         "required": [
           "count",
@@ -7171,6 +10459,13 @@
           "total": {
             "type": "string",
             "format": "field-of-value"
+          },
+          "part": {
+            "type": "string",
+            "enum": [
+              "day",
+              "month"
+            ]
           }
         },
         "required": [
@@ -7462,6 +10757,10 @@
           "of": {
             "type": "string",
             "format": "field-of-value"
+          },
+          "times": {
+            "type": "string",
+            "format": "field-of-value"
           }
         },
         "required": []
@@ -7609,7 +10908,10 @@
                     "not-one-of",
                     "has",
                     "contains",
-                    "filled"
+                    "filled",
+                    "starts",
+                    "ends",
+                    "empty"
                   ]
                 },
                 "to": {}
@@ -7862,7 +11164,13 @@
               "month-of-year",
               "day",
               "weekday",
-              "week"
+              "week",
+              "quarter",
+              "date",
+              "time",
+              "hour",
+              "minute",
+              "second"
             ]
           }
         },
@@ -7885,7 +11193,11 @@
             "type": "string",
             "enum": [
               "week",
-              "month"
+              "month",
+              "days",
+              "months",
+              "quarters",
+              "decade"
             ]
           },
           "first": {
@@ -7902,6 +11214,9 @@
           },
           "whole": {
             "type": "boolean"
+          },
+          "count": {
+            "type": "integer"
           }
         },
         "required": [
@@ -7929,6 +11244,416 @@
             "outside"
           ]
         }
+      }
+    },
+    "now": {
+      "takes": {
+        "type": "object",
+        "properties": {
+          "part": {
+            "type": "string",
+            "enum": [
+              "date",
+              "time",
+              "moment"
+            ]
+          },
+          "at": {
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "returns": {
+        "type": "string"
+      }
+    },
+    "date-at": {
+      "takes": {
+        "type": "object",
+        "properties": {
+          "time": {
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "returns": {
+        "type": "string"
+      }
+    },
+    "date-gap": {
+      "value": {
+        "type": "string"
+      },
+      "takes": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "seconds",
+              "minutes",
+              "hours",
+              "days"
+            ]
+          }
+        },
+        "required": [
+          "to"
+        ]
+      },
+      "returns": {
+        "type": "integer"
+      }
+    },
+    "number-run": {
+      "value": {
+        "type": "integer"
+      },
+      "takes": {
+        "type": "object",
+        "properties": {
+          "to": {
+            "type": "integer"
+          },
+          "step": {
+            "type": "integer"
+          }
+        },
+        "required": [
+          "to"
+        ]
+      },
+      "returns": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "number": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "key",
+            "number"
+          ]
+        }
+      }
+    },
+    "appended": {
+      "value": {
+        "type": "array"
+      },
+      "keepsShape": true,
+      "takes": {
+        "type": "object",
+        "properties": {
+          "item": {}
+        },
+        "required": [
+          "item"
+        ]
+      },
+      "returns": {
+        "type": "array"
+      }
+    },
+    "changed": {
+      "value": {
+        "type": "array"
+      },
+      "keepsShape": true,
+      "takes": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "with": {}
+        },
+        "required": [
+          "key",
+          "with"
+        ]
+      },
+      "returns": {
+        "type": "array"
+      }
+    },
+    "by-day": {
+      "value": {
+        "type": "array"
+      },
+      "takes": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string",
+            "format": "field-of-value"
+          },
+          "to": {
+            "type": "string",
+            "format": "field-of-value"
+          },
+          "every": {
+            "type": "string",
+            "format": "field-of-value"
+          },
+          "until": {
+            "type": "string",
+            "format": "field-of-value"
+          },
+          "first": {
+            "type": "string"
+          },
+          "last": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "from"
+        ]
+      },
+      "returns": {
+        "type": "array"
+      }
+    },
+    "computed": {
+      "value": {
+        "type": "array"
+      },
+      "takes": {
+        "type": "object",
+        "properties": {
+          "first": {
+            "type": "string",
+            "format": "field-of-value"
+          },
+          "second": {
+            "type": "string",
+            "format": "field-of-value"
+          },
+          "is": {
+            "type": "string",
+            "enum": [
+              "plus",
+              "minus",
+              "times",
+              "divided"
+            ]
+          },
+          "as": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "first",
+          "second",
+          "is"
+        ]
+      },
+      "returns": {
+        "type": "array"
+      }
+    },
+    "share-cells": {
+      "value": {
+        "type": "array"
+      },
+      "takes": {
+        "type": "object",
+        "properties": {
+          "of": {
+            "type": "string",
+            "format": "field-of-value"
+          },
+          "count": {
+            "type": "integer"
+          }
+        },
+        "required": []
+      },
+      "returns": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "item": {
+              "type": "string"
+            },
+            "place": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "key",
+            "item",
+            "place"
+          ]
+        }
+      }
+    },
+    "text-direction": {
+      "returns": {
+        "type": "string"
+      }
+    },
+    "numbered": {
+      "value": {
+        "type": "array"
+      },
+      "takes": {
+        "type": "object",
+        "properties": {
+          "next": {
+            "type": "string",
+            "format": "field-of-value"
+          }
+        },
+        "required": []
+      },
+      "returns": {
+        "type": "array"
+      }
+    },
+    "text-changes": {
+      "takes": {
+        "type": "object",
+        "properties": {
+          "with": {}
+        },
+        "required": [
+          "with"
+        ]
+      },
+      "returns": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "kind": {
+              "enum": [
+                "same",
+                "added",
+                "removed"
+              ]
+            },
+            "text": {
+              "type": "string"
+            },
+            "parts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  },
+                  "changed": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "text",
+                  "changed"
+                ]
+              }
+            }
+          },
+          "required": [
+            "key",
+            "kind",
+            "text",
+            "parts"
+          ]
+        }
+      },
+      "value": {
+        "type": "string"
+      }
+    },
+    "grouped-levels": {
+      "value": {
+        "type": "array"
+      },
+      "takes": {
+        "type": "object",
+        "properties": {
+          "by": {},
+          "total": {},
+          "leaf": {
+            "type": "string",
+            "format": "field-of-value"
+          },
+          "leaves": {
+            "type": "boolean"
+          },
+          "open": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "by"
+        ]
+      },
+      "returns": {
+        "type": "array"
+      }
+    },
+    "column-groups": {
+      "value": {
+        "type": "array"
+      },
+      "takes": {
+        "type": "object",
+        "properties": {
+          "by": {},
+          "part": {
+            "type": "string",
+            "enum": [
+              "runs",
+              "keys"
+            ]
+          }
+        },
+        "required": [
+          "by"
+        ]
+      },
+      "returns": {
+        "type": "array"
+      }
+    },
+    "first-unread": {
+      "value": {
+        "type": "array"
+      },
+      "takes": {
+        "type": "object",
+        "properties": {
+          "count": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "count"
+        ]
+      },
+      "returns": {
+        "type": "string"
       }
     }
   },
@@ -8026,6 +11751,31 @@
     "date-time": {
       "kind": "date",
       "shows": "date-time"
+    },
+    "signed": {
+      "kind": "number",
+      "sign": "always"
+    },
+    "clock": {
+      "kind": "duration",
+      "unit": "seconds",
+      "clock": true
+    },
+    "time-seconds": {
+      "kind": "date",
+      "shows": "time",
+      "seconds": true
+    },
+    "month-name-short": {
+      "kind": "date",
+      "shows": "month-name",
+      "display": "short"
+    },
+    "long-date-ordinal": {
+      "kind": "date",
+      "shows": "date",
+      "display": "long",
+      "word": "format.ordinal"
     }
   },
   "icons": {
@@ -8426,9 +12176,37 @@
         },
         "openonfocus": {
           "type": "boolean"
+        },
+        "value": {
+          "type": "string"
+        },
+        "sends": {
+          "type": "string"
+        },
+        "labelledby": {
+          "type": "handle"
+        },
+        "homeend": {
+          "type": "boolean"
+        },
+        "escapekeeps": {
+          "type": "boolean"
+        },
+        "showfirst": {
+          "type": "boolean"
         }
       },
       "items": true
+    },
+    "advance-value": {
+      "name": "advance-value",
+      "kind": "behaviour",
+      "reads": {
+        "active": {
+          "type": "boolean",
+          "required": true
+        }
+      }
     },
     "anchor-position": {
       "name": "anchor-position",
@@ -8468,7 +12246,16 @@
         "space": {
           "type": "string"
         },
+        "alignoffset": {
+          "type": "string"
+        },
+        "edgepadding": {
+          "type": "string"
+        },
         "arrow": {
+          "type": "boolean"
+        },
+        "spotlight": {
           "type": "boolean"
         },
         "atpointer": {
@@ -8476,6 +12263,31 @@
         },
         "samewidth": {
           "type": "boolean"
+        }
+      }
+    },
+    "check-on-leave": {
+      "name": "check-on-leave",
+      "kind": "behaviour",
+      "reads": {
+        "error": {
+          "type": "handle",
+          "required": true
+        }
+      }
+    },
+    "colour-scheme": {
+      "name": "colour-scheme",
+      "kind": "behaviour",
+      "reads": {
+        "choice": {
+          "type": "string",
+          "enum": [
+            "light",
+            "dark",
+            "auto"
+          ],
+          "required": true
         }
       }
     },
@@ -8509,6 +12321,25 @@
         "by": {
           "type": "handle",
           "press": true
+        },
+        "alert": {
+          "type": "boolean"
+        },
+        "title": {
+          "type": "handle"
+        },
+        "describedby": {
+          "type": "handle"
+        }
+      }
+    },
+    "dictate": {
+      "name": "dictate",
+      "kind": "behaviour",
+      "reads": {
+        "field": {
+          "type": "handle",
+          "required": true
         }
       }
     },
@@ -8537,7 +12368,38 @@
         "startfolded": {
           "type": "boolean"
         },
+        "motion": {
+          "type": "string",
+          "enum": [
+            "fade",
+            "rise",
+            "slide",
+            "scale",
+            "unfold",
+            "drop"
+          ]
+        },
+        "pace": {
+          "type": "string",
+          "enum": [
+            "quick",
+            "steady",
+            "slow"
+          ]
+        },
         "escape": {
+          "type": "boolean"
+        },
+        "hover": {
+          "type": "boolean"
+        },
+        "onfocus": {
+          "type": "boolean"
+        },
+        "from": {
+          "type": "handle"
+        },
+        "fromfocus": {
           "type": "boolean"
         }
       }
@@ -8546,6 +12408,9 @@
       "name": "dismiss",
       "kind": "behaviour",
       "reads": {
+        "stays": {
+          "type": "boolean"
+        },
         "active": {
           "type": "boolean",
           "required": true
@@ -8562,6 +12427,9 @@
             "below",
             "end"
           ]
+        },
+        "onpick": {
+          "type": "boolean"
         }
       }
     },
@@ -8572,6 +12440,9 @@
         "field": {
           "type": "handle",
           "required": true
+        },
+        "words": {
+          "type": "boolean"
         }
       }
     },
@@ -8580,15 +12451,56 @@
       "kind": "behaviour",
       "reads": {}
     },
+    "field-helper": {
+      "name": "field-helper",
+      "kind": "behaviour",
+      "reads": {
+        "field": {
+          "type": "handle",
+          "required": true
+        },
+        "key": {
+          "type": "string",
+          "enum": [
+            "escape",
+            "up",
+            "down"
+          ],
+          "required": true
+        },
+        "repeat": {
+          "type": "boolean"
+        },
+        "quiet": {
+          "type": "boolean"
+        }
+      }
+    },
     "filter": {
       "name": "filter",
       "kind": "behaviour",
       "reads": {
         "typed": {
           "type": "string"
+        },
+        "description": {
+          "type": "boolean"
         }
       },
       "items": true
+    },
+    "focus-place": {
+      "name": "focus-place",
+      "kind": "behaviour",
+      "reads": {
+        "keys": {
+          "type": "string"
+        },
+        "label": {
+          "type": "string",
+          "required": true
+        }
+      }
     },
     "focus-restore": {
       "name": "focus-restore",
@@ -8603,6 +12515,9 @@
         },
         "to": {
           "type": "handle"
+        },
+        "back": {
+          "type": "handle"
         }
       }
     },
@@ -8613,6 +12528,21 @@
         "more": {
           "type": "handle",
           "required": true
+        },
+        "rows": {
+          "type": "string",
+          "enum": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        "from": {
+          "type": "string",
+          "enum": [
+            "end",
+            "start"
+          ]
         }
       },
       "items": true
@@ -8646,6 +12576,43 @@
             "xl",
             "2xl"
           ]
+        }
+      }
+    },
+    "format-text": {
+      "name": "format-text",
+      "kind": "behaviour",
+      "reads": {
+        "editor": {
+          "type": "handle",
+          "required": true
+        },
+        "command": {
+          "type": "string",
+          "required": true,
+          "enum": [
+            "bold",
+            "emphasis",
+            "underline",
+            "strike",
+            "code",
+            "link",
+            "paragraph",
+            "heading-2",
+            "heading-3",
+            "heading-4",
+            "quote",
+            "bullets",
+            "numbered",
+            "code-block",
+            "indent",
+            "outdent",
+            "undo",
+            "redo"
+          ]
+        },
+        "address": {
+          "type": "string"
         }
       }
     },
@@ -8688,8 +12655,53 @@
             "none"
           ]
         },
+        "startrow": {
+          "type": "number"
+        },
+        "startcolumn": {
+          "type": "number"
+        },
         "sortable": {
           "type": "boolean"
+        },
+        "rows": {
+          "type": "boolean"
+        },
+        "typeahead": {
+          "type": "boolean"
+        }
+      }
+    },
+    "grid-list": {
+      "name": "grid-list",
+      "kind": "behaviour",
+      "reads": {
+        "label": {
+          "type": "string"
+        },
+        "labelledby": {
+          "type": "handle"
+        },
+        "orientation": {
+          "type": "string",
+          "enum": [
+            "vertical",
+            "horizontal"
+          ]
+        },
+        "current": {
+          "type": "string"
+        }
+      },
+      "items": true
+    },
+    "hold-focus": {
+      "name": "hold-focus",
+      "kind": "behaviour",
+      "reads": {
+        "to": {
+          "type": "handle",
+          "required": true
         }
       }
     },
@@ -8706,7 +12718,8 @@
           "required": true,
           "enum": [
             "menu",
-            "select"
+            "select",
+            "popover"
           ]
         }
       }
@@ -8742,6 +12755,29 @@
         "trigger": {
           "type": "handle",
           "required": true
+        },
+        "focusonly": {
+          "type": "boolean"
+        },
+        "wait": {
+          "type": "string",
+          "enum": [
+            "none",
+            "short",
+            "regular",
+            "long"
+          ]
+        },
+        "linger": {
+          "type": "string",
+          "enum": [
+            "short",
+            "regular",
+            "long"
+          ]
+        },
+        "warm": {
+          "type": "boolean"
         }
       }
     },
@@ -8804,6 +12840,17 @@
             "polite",
             "assertive"
           ]
+        },
+        "newonly": {
+          "type": "boolean"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "status",
+            "alert",
+            "log"
+          ]
         }
       }
     },
@@ -8850,7 +12897,52 @@
     "mark-in-view": {
       "name": "mark-in-view",
       "kind": "behaviour",
-      "reads": {}
+      "reads": {
+        "box": {
+          "type": "handle"
+        }
+      }
+    },
+    "marquee": {
+      "name": "marquee",
+      "kind": "behaviour",
+      "reads": {
+        "playing": {
+          "type": "boolean",
+          "required": true
+        },
+        "play": {
+          "type": "handle",
+          "press": true,
+          "required": true
+        },
+        "pace": {
+          "type": "string",
+          "enum": [
+            "quick",
+            "steady",
+            "slow"
+          ]
+        },
+        "fade": {
+          "type": "boolean"
+        }
+      },
+      "items": true
+    },
+    "mentions": {
+      "name": "mentions",
+      "kind": "behaviour",
+      "reads": {
+        "field": {
+          "type": "handle",
+          "required": true
+        },
+        "signs": {
+          "type": "string"
+        }
+      },
+      "items": true
     },
     "menu-role": {
       "name": "menu-role",
@@ -8900,12 +12992,25 @@
       },
       "items": true
     },
+    "move-panel": {
+      "name": "move-panel",
+      "kind": "behaviour",
+      "reads": {
+        "part": {
+          "type": "handle",
+          "required": true
+        }
+      }
+    },
     "one-track": {
       "name": "one-track",
       "kind": "behaviour",
       "reads": {
         "gap": {
           "type": "number"
+        },
+        "pass": {
+          "type": "boolean"
         }
       },
       "items": true
@@ -8925,6 +13030,9 @@
         "onfocus": {
           "type": "boolean"
         },
+        "itself": {
+          "type": "boolean"
+        },
         "popup": {
           "type": "string",
           "enum": [
@@ -8932,7 +13040,8 @@
             "listbox",
             "tree",
             "grid",
-            "dialog"
+            "dialog",
+            "none"
           ]
         },
         "side": {
@@ -9012,6 +13121,16 @@
         },
         "labelledby": {
           "type": "handle"
+        },
+        "orientation": {
+          "type": "string",
+          "enum": [
+            "horizontal",
+            "vertical"
+          ]
+        },
+        "holdenter": {
+          "type": "boolean"
         }
       }
     },
@@ -9041,6 +13160,18 @@
         },
         "tabtakes": {
           "type": "boolean"
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "invalid": {
+          "type": "string"
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
         }
       },
       "items": true
@@ -9060,6 +13191,31 @@
         }
       },
       "items": true
+    },
+    "print-part": {
+      "name": "print-part",
+      "kind": "behaviour",
+      "reads": {
+        "part": {
+          "type": "handle",
+          "required": true
+        }
+      }
+    },
+    "reading-direction": {
+      "name": "reading-direction",
+      "kind": "behaviour",
+      "reads": {
+        "way": {
+          "type": "string",
+          "enum": [
+            "ltr",
+            "rtl",
+            "auto"
+          ],
+          "required": true
+        }
+      }
     },
     "remove-item": {
       "name": "remove-item",
@@ -9109,6 +13265,43 @@
         },
         "reset": {
           "type": "number"
+        },
+        "ofgroup": {
+          "type": "boolean"
+        },
+        "collapsible": {
+          "type": "boolean"
+        },
+        "points": {
+          "type": "list"
+        }
+      }
+    },
+    "reveal": {
+      "name": "reveal",
+      "kind": "behaviour",
+      "reads": {
+        "part": {
+          "type": "handle",
+          "required": true
+        }
+      }
+    },
+    "revert-after": {
+      "name": "revert-after",
+      "kind": "behaviour",
+      "reads": {
+        "active": {
+          "type": "boolean",
+          "required": true
+        },
+        "after": {
+          "type": "string",
+          "enum": [
+            "brief",
+            "short",
+            "medium"
+          ]
         }
       }
     },
@@ -9132,6 +13325,80 @@
         },
         "wrap": {
           "type": "boolean"
+        },
+        "eachstop": {
+          "type": "boolean"
+        },
+        "pageends": {
+          "type": "boolean"
+        }
+      },
+      "items": true
+    },
+    "save-file": {
+      "name": "save-file",
+      "kind": "behaviour",
+      "reads": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "text",
+            "csv",
+            "json",
+            "picture"
+          ],
+          "required": true
+        },
+        "name": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "rows": {
+          "type": "list"
+        },
+        "columns": {
+          "type": "list"
+        },
+        "headings": {
+          "type": "list"
+        },
+        "part": {
+          "type": "handle"
+        }
+      }
+    },
+    "scroll-strip": {
+      "name": "scroll-strip",
+      "kind": "behaviour",
+      "reads": {
+        "box": {
+          "type": "handle"
+        },
+        "previous": {
+          "type": "handle",
+          "press": true
+        },
+        "next": {
+          "type": "handle",
+          "press": true
+        },
+        "by": {
+          "type": "string",
+          "enum": [
+            "view",
+            "item"
+          ]
+        },
+        "snap": {
+          "type": "boolean"
+        },
+        "drag": {
+          "type": "boolean"
+        },
+        "fade": {
+          "type": "boolean"
         }
       },
       "items": true
@@ -9139,7 +13406,56 @@
     "scroll-to-top": {
       "name": "scroll-to-top",
       "kind": "behaviour",
-      "reads": {}
+      "reads": {
+        "box": {
+          "type": "handle"
+        },
+        "edge": {
+          "type": "string",
+          "enum": [
+            "top",
+            "end"
+          ]
+        },
+        "after": {
+          "type": "string",
+          "enum": [
+            "half",
+            "start"
+          ]
+        },
+        "motion": {
+          "type": "string",
+          "enum": [
+            "none",
+            "slide"
+          ]
+        }
+      }
+    },
+    "scroll-to": {
+      "name": "scroll-to",
+      "kind": "behaviour",
+      "reads": {
+        "to": {
+          "type": "handle"
+        },
+        "key": {
+          "type": "string"
+        },
+        "place": {
+          "type": "string",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ]
+        },
+        "keeps": {
+          "type": "boolean"
+        }
+      },
+      "items": true
     },
     "select-one": {
       "name": "select-one",
@@ -9159,6 +13475,15 @@
       },
       "items": true
     },
+    "send-on-enter": {
+      "name": "send-on-enter",
+      "kind": "behaviour",
+      "reads": {
+        "notice": {
+          "type": "handle"
+        }
+      }
+    },
     "send-when-full": {
       "name": "send-when-full",
       "kind": "behaviour",
@@ -9169,6 +13494,20 @@
         },
         "notice": {
           "type": "handle",
+          "required": true
+        }
+      }
+    },
+    "share-box": {
+      "name": "share-box",
+      "kind": "behaviour",
+      "reads": {
+        "active": {
+          "type": "boolean",
+          "required": true
+        },
+        "group": {
+          "type": "string",
           "required": true
         }
       }
@@ -9192,6 +13531,9 @@
         "keys": {
           "type": "string",
           "required": true
+        },
+        "within": {
+          "type": "handle"
         }
       }
     },
@@ -9210,7 +13552,25 @@
     "skip-offscreen": {
       "name": "skip-offscreen",
       "kind": "behaviour",
-      "reads": {}
+      "reads": {
+        "rows": {
+          "type": "boolean"
+        }
+      }
+    },
+    "slide-mark": {
+      "name": "slide-mark",
+      "kind": "behaviour",
+      "reads": {
+        "look": {
+          "type": "string",
+          "enum": [
+            "plate",
+            "line"
+          ]
+        }
+      },
+      "items": true
     },
     "slides": {
       "name": "slides",
@@ -9225,21 +13585,55 @@
         },
         "previous": {
           "type": "handle",
-          "press": true,
-          "required": true
+          "press": true
         },
         "next": {
           "type": "handle",
-          "press": true,
-          "required": true
+          "press": true
         },
         "play": {
           "type": "handle",
-          "press": true,
-          "required": true
+          "press": true
         },
         "controls": {
           "type": "handle"
+        },
+        "tabs": {
+          "type": "handle"
+        },
+        "perview": {
+          "type": "number"
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "down": {
+          "type": "boolean"
+        },
+        "effect": {
+          "type": "string",
+          "enum": [
+            "slide",
+            "fade"
+          ]
+        },
+        "pace": {
+          "type": "string",
+          "enum": [
+            "quick",
+            "steady"
+          ]
+        },
+        "arrowkeys": {
+          "type": "boolean"
+        },
+        "stay": {
+          "type": "string",
+          "enum": [
+            "regular",
+            "long",
+            "longer"
+          ]
         }
       },
       "items": true
@@ -9269,14 +13663,52 @@
       "reads": {
         "before": {
           "type": "handle"
+        },
+        "split": {
+          "type": "string"
+        },
+        "leaving": {
+          "type": "boolean"
+        },
+        "closed": {
+          "type": "boolean"
         }
       }
+    },
+    "tell-arrival": {
+      "name": "tell-arrival",
+      "kind": "behaviour",
+      "reads": {}
+    },
+    "tell-pointed": {
+      "name": "tell-pointed",
+      "kind": "behaviour",
+      "reads": {}
     },
     "tick-range": {
       "name": "tick-range",
       "kind": "behaviour",
       "reads": {
         "active": {
+          "type": "boolean"
+        }
+      }
+    },
+    "tilt": {
+      "name": "tilt",
+      "kind": "behaviour",
+      "reads": {
+        "amount": {
+          "type": "string",
+          "enum": [
+            "slight",
+            "regular"
+          ]
+        },
+        "glare": {
+          "type": "boolean"
+        },
+        "depth": {
           "type": "boolean"
         }
       }
@@ -9296,6 +13728,9 @@
         "warn": {
           "type": "number"
         },
+        "paused": {
+          "type": "boolean"
+        },
         "round": {
           "type": "number"
         }
@@ -9312,7 +13747,7 @@
         "stay": {
           "type": "string",
           "enum": [
-            "normal",
+            "regular",
             "long",
             "longer",
             "until-closed"
@@ -9320,6 +13755,12 @@
         },
         "of": {
           "type": "string"
+        },
+        "paused": {
+          "type": "boolean"
+        },
+        "counted": {
+          "type": "boolean"
         }
       }
     },
@@ -9337,8 +13778,15 @@
           "type": "string",
           "enum": [
             "horizontal",
-            "vertical"
+            "vertical",
+            "both"
           ]
+        },
+        "wrap": {
+          "type": "boolean"
+        },
+        "current": {
+          "type": "handle"
         }
       },
       "items": true
@@ -9385,6 +13833,20 @@
       "reads": {},
       "items": true
     },
+    "unfold-cut": {
+      "name": "unfold-cut",
+      "kind": "behaviour",
+      "reads": {
+        "open": {
+          "type": "boolean",
+          "required": true
+        },
+        "panel": {
+          "type": "handle",
+          "required": true
+        }
+      }
+    },
     "unpick-file": {
       "name": "unpick-file",
       "kind": "behaviour",
@@ -9396,6 +13858,46 @@
         "at": {
           "type": "number",
           "required": true
+        }
+      }
+    },
+    "watch-in-view": {
+      "name": "watch-in-view",
+      "kind": "behaviour",
+      "reads": {
+        "pinned": {
+          "type": "boolean"
+        },
+        "again": {
+          "type": "number"
+        }
+      }
+    },
+    "watch-value": {
+      "name": "watch-value",
+      "kind": "behaviour",
+      "reads": {
+        "of": {
+          "type": "string"
+        },
+        "start": {
+          "type": "boolean"
+        }
+      }
+    },
+    "watch-width": {
+      "name": "watch-width",
+      "kind": "behaviour",
+      "reads": {
+        "below": {
+          "type": "string",
+          "enum": [
+            "sm",
+            "md",
+            "lg",
+            "xl",
+            "2xl"
+          ]
         }
       }
     },
@@ -9417,18 +13919,18 @@
   },
   "index": {
     "pieces": {
-      "app": "5bd4053e229c6c81",
+      "app": "3dc1e6632d0d7ac7",
       "assets": "7849a3a44a923505",
-      "atoms": "bfbaa38f1c02d2c8",
-      "block:dialog": "a4fadd5fd90b8bd9",
-      "block:drawer": "7497dfda84c4e70d",
-      "block:project-card": "8b7ec205915d76cb",
-      "block:resume-content": "bcaae8f83b43056f",
-      "block:sample-card": "614c05e0d44db754",
+      "atoms": "2337700c335f031f",
+      "block:dialog": "00e54672bcd60ca0",
+      "block:drawer": "90c0b3ff250f4b53",
+      "block:project-card": "0cb378139620b0ce",
+      "block:resume-content": "96d305115c662f99",
+      "block:sample-card": "151cfe51ae790164",
       "block:section-title": "765496b3061d8962",
       "block:tabs": "54c5e00c9b021f38",
       "block:tech-tags": "6af874376decae42",
-      "library": "d943dad4471f4433",
+      "library": "d9e61fdf975f3a1c",
       "page:home-page": "7c6f90c0f7837db0",
       "page:not-found-page": "1de202c8ddd218f4",
       "words:en": "7ac91620d5d764aa"
