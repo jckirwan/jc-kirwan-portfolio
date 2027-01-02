@@ -60,15 +60,14 @@
                   "outside-link": {
                     "href": "/jc-kirwan-resume-current.pdf",
                     "look": "button",
-                    "emphasis": "text",
+                    "emphasis": "quiet",
                     "icon": "download",
                     "show": "icon-only",
                     "opens": "new",
                     "label": "#resume.download",
                     "newwindowlabel": "#links.newWindow",
                     "print": "hide",
-                    "iconsize": "large",
-                    "icontone": "data-3"
+                    "iconsize": "large"
                   }
                 }
               ]

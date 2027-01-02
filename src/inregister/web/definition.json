@@ -64,6 +64,11 @@
       "kind": "coded",
       "control": "span",
       "events": {
+        "loading": {
+          "type": "object",
+          "properties": {},
+          "required": []
+        },
         "load": {
           "type": "object",
           "properties": {},
@@ -107,6 +112,19 @@
       "level": "atom",
       "kind": "coded",
       "control": "self",
+      "events": {
+        "pin": {
+          "type": "object",
+          "properties": {
+            "pinned": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "pinned"
+          ]
+        }
+      },
       "children": "free",
       "slots": [
         "body"
@@ -223,6 +241,10 @@
           "required": false
         }
       },
+      "slots": [
+        "content"
+      ],
+      "children": "stable",
       "events": {
         "change": {
           "type": "object",
@@ -371,11 +393,28 @@
               "items": {
                 "type": "string"
               }
+            },
+            "path": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "paths": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
             }
           },
           "required": [
             "value",
-            "values"
+            "values",
+            "path",
+            "paths"
           ]
         },
         "tick": {
@@ -407,12 +446,52 @@
                   "label"
                 ]
               }
+            },
+            "path": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "paths": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
             }
           },
           "required": [
             "value",
             "values",
-            "picked"
+            "picked",
+            "path",
+            "paths"
+          ]
+        },
+        "rename": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "string"
+            },
+            "label": {
+              "type": "string"
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "values": {}
+              }
+            }
+          },
+          "required": [
+            "value",
+            "label",
+            "items"
           ]
         },
         "open": {
@@ -476,6 +555,22 @@
           "required": false
         },
         "moved": {
+          "shape": "plain",
+          "required": false
+        },
+        "renamelabel": {
+          "shape": "plain",
+          "required": false
+        },
+        "renamebutton": {
+          "shape": "plain",
+          "required": false
+        },
+        "removelabel": {
+          "shape": "plain",
+          "required": false
+        },
+        "removed": {
           "shape": "plain",
           "required": false
         },
@@ -547,7 +642,15 @@
       "level": "atom",
       "kind": "coded",
       "control": "table",
+      "slots": [
+        "content"
+      ],
+      "children": "free",
       "text": {
+        "error": {
+          "shape": "plain",
+          "required": false
+        },
         "firstquarter": {
           "shape": "plain",
           "required": false
@@ -673,12 +776,30 @@
           "required": [
             "value"
           ]
+        },
+        "done": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "value"
+          ]
         }
       },
       "text": {
         "label": {
           "shape": "plain",
           "required": true
+        },
+        "valuewords": {
+          "shape": "plain",
+          "blanks": [
+            "value"
+          ],
+          "required": false
         },
         "reason": {
           "shape": "plain",
@@ -820,6 +941,10 @@
         "caption": {
           "shape": "plain",
           "required": true
+        },
+        "captiontail": {
+          "shape": "plain",
+          "required": false
         },
         "captionlead": {
           "shape": "plain",
@@ -1074,12 +1199,16 @@
       "text": {
         "text": {
           "shape": "plain",
-          "required": true
+          "required": false
         }
       },
       "events": {
         "press": {}
-      }
+      },
+      "slots": [
+        "link"
+      ],
+      "children": "stable"
     },
     "highlight": {
       "name": "highlight",
@@ -1353,6 +1482,10 @@
           "required": false
         }
       },
+      "slots": [
+        "content"
+      ],
+      "children": "stable",
       "print": "hidden"
     },
     "outside-link": {
@@ -1404,7 +1537,8 @@
       "slots": [
         "top",
         "body",
-        "footer"
+        "footer",
+        "corner"
       ],
       "children": "stable",
       "events": {
@@ -1517,6 +1651,10 @@
         },
         "valuewords": {
           "shape": "plain",
+          "blanks": [
+            "value",
+            "max"
+          ],
           "required": false
         },
         "words": {
@@ -1664,6 +1802,12 @@
                         "mark": {
                           "type": "boolean"
                         },
+                        "sub": {
+                          "type": "boolean"
+                        },
+                        "sup": {
+                          "type": "boolean"
+                        },
                         "wash": {
                           "type": "string"
                         },
@@ -1738,6 +1882,13 @@
                   "quote": {
                     "type": "boolean"
                   },
+                  "align": {
+                    "enum": [
+                      "center",
+                      "end",
+                      "justify"
+                    ]
+                  },
                   "code": {
                     "type": "string"
                   },
@@ -1791,6 +1942,12 @@
                                 "type": "boolean"
                               },
                               "mark": {
+                                "type": "boolean"
+                              },
+                              "sub": {
+                                "type": "boolean"
+                              },
+                              "sup": {
                                 "type": "boolean"
                               },
                               "wash": {
@@ -1850,6 +2007,12 @@
                                   "type": "boolean"
                                 },
                                 "mark": {
+                                  "type": "boolean"
+                                },
+                                "sub": {
+                                  "type": "boolean"
+                                },
+                                "sup": {
                                   "type": "boolean"
                                 },
                                 "wash": {
@@ -2007,6 +2170,17 @@
           "required": [
             "id"
           ]
+        },
+        "day": {
+          "type": "object",
+          "properties": {
+            "date": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "date"
+          ]
         }
       },
       "text": {
@@ -2015,6 +2189,14 @@
           "required": true
         },
         "hint": {
+          "shape": "plain",
+          "required": false
+        },
+        "allday": {
+          "shape": "plain",
+          "required": false
+        },
+        "resourcehead": {
           "shape": "plain",
           "required": false
         },
@@ -2093,6 +2275,10 @@
           "required": false
         },
         "secondplaceholder": {
+          "shape": "plain",
+          "required": false
+        },
+        "periodplaceholder": {
           "shape": "plain",
           "required": false
         },
@@ -2200,6 +2386,9 @@
         },
         "valuewords": {
           "shape": "plain",
+          "blanks": [
+            "value"
+          ],
           "required": false
         }
       },
@@ -2594,6 +2783,10 @@
       "kind": "coded",
       "control": "self",
       "text": {
+        "more": {
+          "shape": "plain",
+          "required": false
+        },
         "words": {
           "shape": "plain",
           "required": true
@@ -2683,6 +2876,12 @@
                           "mark": {
                             "type": "boolean"
                           },
+                          "sub": {
+                            "type": "boolean"
+                          },
+                          "sup": {
+                            "type": "boolean"
+                          },
                           "wash": {
                             "type": "string"
                           },
@@ -2757,6 +2956,13 @@
                     "quote": {
                       "type": "boolean"
                     },
+                    "align": {
+                      "enum": [
+                        "center",
+                        "end",
+                        "justify"
+                      ]
+                    },
                     "code": {
                       "type": "string"
                     },
@@ -2810,6 +3016,12 @@
                                   "type": "boolean"
                                 },
                                 "mark": {
+                                  "type": "boolean"
+                                },
+                                "sub": {
+                                  "type": "boolean"
+                                },
+                                "sup": {
                                   "type": "boolean"
                                 },
                                 "wash": {
@@ -2869,6 +3081,12 @@
                                     "type": "boolean"
                                   },
                                   "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "sub": {
+                                    "type": "boolean"
+                                  },
+                                  "sup": {
                                     "type": "boolean"
                                   },
                                   "wash": {
@@ -2944,6 +3162,12 @@
                           "mark": {
                             "type": "boolean"
                           },
+                          "sub": {
+                            "type": "boolean"
+                          },
+                          "sup": {
+                            "type": "boolean"
+                          },
                           "wash": {
                             "type": "string"
                           },
@@ -3018,6 +3242,13 @@
                     "quote": {
                       "type": "boolean"
                     },
+                    "align": {
+                      "enum": [
+                        "center",
+                        "end",
+                        "justify"
+                      ]
+                    },
                     "code": {
                       "type": "string"
                     },
@@ -3071,6 +3302,12 @@
                                   "type": "boolean"
                                 },
                                 "mark": {
+                                  "type": "boolean"
+                                },
+                                "sub": {
+                                  "type": "boolean"
+                                },
+                                "sup": {
                                   "type": "boolean"
                                 },
                                 "wash": {
@@ -3130,6 +3367,12 @@
                                     "type": "boolean"
                                   },
                                   "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "sub": {
+                                    "type": "boolean"
+                                  },
+                                  "sup": {
                                     "type": "boolean"
                                   },
                                   "wash": {
@@ -3205,6 +3448,12 @@
                           "mark": {
                             "type": "boolean"
                           },
+                          "sub": {
+                            "type": "boolean"
+                          },
+                          "sup": {
+                            "type": "boolean"
+                          },
                           "wash": {
                             "type": "string"
                           },
@@ -3279,6 +3528,13 @@
                     "quote": {
                       "type": "boolean"
                     },
+                    "align": {
+                      "enum": [
+                        "center",
+                        "end",
+                        "justify"
+                      ]
+                    },
                     "code": {
                       "type": "string"
                     },
@@ -3332,6 +3588,12 @@
                                   "type": "boolean"
                                 },
                                 "mark": {
+                                  "type": "boolean"
+                                },
+                                "sub": {
+                                  "type": "boolean"
+                                },
+                                "sup": {
                                   "type": "boolean"
                                 },
                                 "wash": {
@@ -3391,6 +3653,12 @@
                                     "type": "boolean"
                                   },
                                   "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "sub": {
+                                    "type": "boolean"
+                                  },
+                                  "sup": {
                                     "type": "boolean"
                                   },
                                   "wash": {
@@ -3887,6 +4155,12 @@
                             "mark": {
                               "type": "boolean"
                             },
+                            "sub": {
+                              "type": "boolean"
+                            },
+                            "sup": {
+                              "type": "boolean"
+                            },
                             "wash": {
                               "type": "string"
                             },
@@ -3961,6 +4235,13 @@
                       "quote": {
                         "type": "boolean"
                       },
+                      "align": {
+                        "enum": [
+                          "center",
+                          "end",
+                          "justify"
+                        ]
+                      },
                       "code": {
                         "type": "string"
                       },
@@ -4014,6 +4295,12 @@
                                     "type": "boolean"
                                   },
                                   "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "sub": {
+                                    "type": "boolean"
+                                  },
+                                  "sup": {
                                     "type": "boolean"
                                   },
                                   "wash": {
@@ -4073,6 +4360,12 @@
                                       "type": "boolean"
                                     },
                                     "mark": {
+                                      "type": "boolean"
+                                    },
+                                    "sub": {
+                                      "type": "boolean"
+                                    },
+                                    "sup": {
                                       "type": "boolean"
                                     },
                                     "wash": {
@@ -4195,12 +4488,11 @@
                       "props": {
                         "href": "/jc-kirwan-resume-current.pdf",
                         "look": "button",
-                        "emphasis": "text",
+                        "emphasis": "quiet",
                         "icon": "download",
                         "show": "icon-only",
                         "opens": "new",
-                        "iconsize": "large",
-                        "icontone": "data-3"
+                        "iconsize": "large"
                       },
                       "text": {
                         "label": {
@@ -4780,6 +5072,12 @@
                           "mark": {
                             "type": "boolean"
                           },
+                          "sub": {
+                            "type": "boolean"
+                          },
+                          "sup": {
+                            "type": "boolean"
+                          },
                           "wash": {
                             "type": "string"
                           },
@@ -4854,6 +5152,13 @@
                     "quote": {
                       "type": "boolean"
                     },
+                    "align": {
+                      "enum": [
+                        "center",
+                        "end",
+                        "justify"
+                      ]
+                    },
                     "code": {
                       "type": "string"
                     },
@@ -4907,6 +5212,12 @@
                                   "type": "boolean"
                                 },
                                 "mark": {
+                                  "type": "boolean"
+                                },
+                                "sub": {
+                                  "type": "boolean"
+                                },
+                                "sup": {
                                   "type": "boolean"
                                 },
                                 "wash": {
@@ -4966,6 +5277,12 @@
                                     "type": "boolean"
                                   },
                                   "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "sub": {
+                                    "type": "boolean"
+                                  },
+                                  "sup": {
                                     "type": "boolean"
                                   },
                                   "wash": {
@@ -6063,9 +6380,17 @@
               "full"
             ]
           },
+          "place": {
+            "enum": [
+              "center",
+              "top",
+              "beside"
+            ]
+          },
           "size": {
             "scale": "size",
             "enum": [
+              "tiny",
               "small",
               "small-plus",
               "body",
@@ -6100,13 +6425,16 @@
               "dim",
               "solid",
               "none",
-              "scrim"
+              "scrim",
+              "faint",
+              "deep"
             ]
           },
           "titlesize": {
             "scale": "size",
             "responsive": true,
             "enum": [
+              "tiny",
               "small",
               "small-plus",
               "body",
@@ -6217,6 +6545,8 @@
             "scale": "radius",
             "enum": [
               "none",
+              "small",
+              "medium",
               "control",
               "card",
               "round",
@@ -6284,6 +6614,9 @@
               "window"
             ]
           },
+          "outside": {
+            "type": "boolean"
+          },
           "modal": {
             "type": "boolean"
           },
@@ -6322,6 +6655,9 @@
           "props": {
             "width": {
               "$bind": "props.width"
+            },
+            "place": {
+              "$bind": "props.place"
             },
             "height": {
               "$bind": "props.height"
@@ -6555,7 +6891,21 @@
                   "args": {
                     "to": true,
                     "then": false,
-                    "else": true
+                    "else": {
+                      "$bind": "props.outside",
+                      "via": "or",
+                      "args": {
+                        "else": {
+                          "$bind": "props.modal",
+                          "via": "match",
+                          "args": {
+                            "to": false,
+                            "then": false,
+                            "else": true
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               }
@@ -6579,6 +6929,9 @@
       "props": {
         "type": "object",
         "properties": {
+          "outside": {
+            "type": "boolean"
+          },
           "modal": {
             "type": "boolean"
           },
@@ -6587,13 +6940,18 @@
               "dim",
               "solid",
               "none",
-              "scrim"
+              "scrim",
+              "faint",
+              "deep"
             ]
           },
           "bare": {
             "type": "boolean"
           },
           "giveway": {
+            "type": "boolean"
+          },
+          "drawback": {
             "type": "boolean"
           },
           "side": {
@@ -6652,6 +7010,7 @@
             "scale": "size",
             "responsive": true,
             "enum": [
+              "tiny",
               "small",
               "small-plus",
               "body",
@@ -6766,6 +7125,8 @@
             "scale": "radius",
             "enum": [
               "none",
+              "small",
+              "medium",
               "control",
               "card",
               "round",
@@ -6860,6 +7221,9 @@
             },
             "giveway": {
               "$bind": "props.giveway"
+            },
+            "drawback": {
+              "$bind": "props.drawback"
             },
             "footerbar": {
               "$bind": "props.footerbar"
@@ -7030,6 +7394,21 @@
               "with": {
                 "active": {
                   "$bind": "open.window"
+                },
+                "outside": {
+                  "$bind": "props.outside",
+                  "via": "or",
+                  "args": {
+                    "else": {
+                      "$bind": "props.modal",
+                      "via": "match",
+                      "args": {
+                        "to": false,
+                        "then": false,
+                        "else": true
+                      }
+                    }
+                  }
                 }
               }
             },
@@ -7060,6 +7439,279 @@
         }
       ]
     },
+    "closable-tabs": {
+      "name": "closable-tabs",
+      "level": "block",
+      "kind": "composition",
+      "props": {
+        "type": "object",
+        "properties": {
+          "tabs": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "key": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "body": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "key",
+                "label"
+              ]
+            }
+          },
+          "selected": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tabs"
+        ]
+      },
+      "local": {
+        "chosen": {
+          "shape": {
+            "type": "string"
+          },
+          "start": ""
+        }
+      },
+      "text": {
+        "label": {
+          "shape": "plain",
+          "required": true
+        },
+        "add": {
+          "shape": "plain",
+          "required": true
+        }
+      },
+      "events": {
+        "change": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "key"
+          ]
+        },
+        "close": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "key"
+          ]
+        },
+        "add": {}
+      },
+      "composition": [
+        {
+          "use": "stack",
+          "props": {
+            "gap": 4
+          },
+          "slots": {
+            "items": [
+              {
+                "use": "text",
+                "props": {
+                  "unseen": true
+                },
+                "text": {
+                  "text": {
+                    "$bind": "text.label"
+                  }
+                },
+                "handle": "name"
+              },
+              {
+                "use": "row",
+                "props": {
+                  "align": "center",
+                  "narrow": "wrap",
+                  "gap": 2
+                },
+                "slots": {
+                  "items": [
+                    {
+                      "use": "row",
+                      "props": {
+                        "look": "tabs",
+                        "fit": true
+                      },
+                      "slots": {
+                        "items": [
+                          {
+                            "use": "button",
+                            "props": {
+                              "emphasis": "text",
+                              "icon": "close",
+                              "iconplace": "end"
+                            },
+                            "text": {
+                              "label": {
+                                "$bind": "tab.label"
+                              }
+                            },
+                            "each": {
+                              "$bind": "props.tabs"
+                            },
+                            "as": "tab",
+                            "key": {
+                              "$bind": "tab.key"
+                            }
+                          }
+                        ]
+                      },
+                      "on": {
+                        "choose": [
+                          {
+                            "set": {
+                              "local.chosen": {
+                                "$bind": "event.key"
+                              }
+                            }
+                          },
+                          {
+                            "raise": "change",
+                            "args": {
+                              "key": {
+                                "$bind": "event.key"
+                              }
+                            }
+                          }
+                        ],
+                        "move": [
+                          {
+                            "set": {
+                              "local.chosen": {
+                                "$bind": "event.key"
+                              }
+                            }
+                          },
+                          {
+                            "raise": "change",
+                            "args": {
+                              "key": {
+                                "$bind": "event.key"
+                              }
+                            }
+                          }
+                        ],
+                        "dropitem": {
+                          "raise": "close",
+                          "args": {
+                            "key": {
+                              "$bind": "event.key"
+                            }
+                          }
+                        }
+                      },
+                      "behaviours": [
+                        {
+                          "use": "select-one",
+                          "with": {
+                            "selected": {
+                              "$bind": "props.selected",
+                              "via": "or",
+                              "args": {
+                                "else": {
+                                  "$bind": "local.chosen"
+                                }
+                              }
+                            },
+                            "panels": {
+                              "$bind": "handle.panel"
+                            },
+                            "labelledby": {
+                              "$bind": "handle.name"
+                            }
+                          }
+                        },
+                        {
+                          "use": "roving-focus",
+                          "with": {
+                            "current": {
+                              "$bind": "props.selected",
+                              "via": "or",
+                              "args": {
+                                "else": {
+                                  "$bind": "local.chosen"
+                                }
+                              }
+                            }
+                          }
+                        },
+                        {
+                          "use": "remove-item",
+                          "with": {
+                            "mark": true
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "use": "button",
+                      "props": {
+                        "emphasis": "text",
+                        "icon": "add"
+                      },
+                      "text": {
+                        "label": {
+                          "$bind": "text.add"
+                        }
+                      },
+                      "on": {
+                        "press": {
+                          "raise": "add"
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              {
+                "use": "stack",
+                "slots": {
+                  "items": [
+                    {
+                      "use": "text",
+                      "text": {
+                        "text": {
+                          "$bind": "tab.body"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "each": {
+                  "$bind": "props.tabs"
+                },
+                "as": "tab",
+                "key": {
+                  "$bind": "tab.key"
+                },
+                "handle": "panel"
+              }
+            ]
+          }
+        }
+      ]
+    },
     "tabs": {
       "name": "tabs",
       "level": "block",
@@ -7080,6 +7732,12 @@
                 },
                 "label": {
                   "type": "string"
+                },
+                "disabled": {
+                  "type": "boolean"
+                },
+                "done": {
+                  "type": "boolean"
                 }
               },
               "required": [
@@ -7099,11 +7757,57 @@
               "roomy"
             ]
           },
+          "tabweight": {
+            "scale": "weight",
+            "enum": [
+              "regular",
+              "medium",
+              "semibold",
+              "bold",
+              "heavy"
+            ]
+          },
+          "chosenweight": {
+            "scale": "weight",
+            "enum": [
+              "regular",
+              "medium",
+              "semibold",
+              "bold",
+              "heavy"
+            ]
+          },
+          "barthickness": {
+            "scale": "thickness",
+            "enum": [
+              "hairline",
+              "thin",
+              "regular",
+              "thick",
+              "heavy"
+            ]
+          },
+          "railthickness": {
+            "scale": "thickness",
+            "extra": [
+              "none"
+            ],
+            "enum": [
+              "none",
+              "hairline",
+              "thin",
+              "regular",
+              "thick",
+              "heavy"
+            ]
+          },
           "look": {
             "enum": [
               "underline",
               "pill",
-              "track"
+              "track",
+              "cards",
+              "steps"
             ]
           },
           "labels": {
@@ -7184,6 +7888,7 @@
           "size": {
             "scale": "size",
             "enum": [
+              "tiny",
               "small",
               "small-plus",
               "body",
@@ -7249,6 +7954,31 @@
               "roomy"
             ]
           },
+          "itempadding": {
+            "scale": "space",
+            "enum": [
+              0,
+              1,
+              "1-5",
+              2,
+              "2-5",
+              3,
+              "3-5",
+              4,
+              "4-5",
+              5,
+              6,
+              7,
+              "panel",
+              8
+            ]
+          },
+          "barside": {
+            "enum": [
+              "start",
+              "end"
+            ]
+          },
           "panelgap": {
             "scale": "space",
             "enum": [
@@ -7285,6 +8015,14 @@
         "label": {
           "shape": "plain",
           "required": true
+        },
+        "reason": {
+          "shape": "plain",
+          "required": false
+        },
+        "done": {
+          "shape": "plain",
+          "required": false
         }
       },
       "slots": [
@@ -7336,6 +8074,9 @@
               {
                 "use": "row",
                 "props": {
+                  "itempadding": {
+                    "$bind": "props.itempadding"
+                  },
                   "look": {
                     "$bind": "props.look",
                     "via": "match",
@@ -7348,13 +8089,32 @@
                         "args": {
                           "to": "track",
                           "then": "track",
-                          "else": "tabs"
+                          "else": {
+                            "$bind": "props.look",
+                            "via": "match",
+                            "args": {
+                              "to": "cards",
+                              "then": "cards",
+                              "else": {
+                                "$bind": "props.look",
+                                "via": "match",
+                                "args": {
+                                  "to": "steps",
+                                  "then": "steps",
+                                  "else": "tabs"
+                                }
+                              }
+                            }
+                          }
                         }
                       }
                     }
                   },
                   "overflow": {
                     "$bind": "props.overflow"
+                  },
+                  "barside": {
+                    "$bind": "props.barside"
                   },
                   "numbers": {
                     "$bind": "props.labels",
@@ -7376,6 +8136,18 @@
                   },
                   "numbertone": {
                     "$bind": "props.numbertone"
+                  },
+                  "tabweight": {
+                    "$bind": "props.tabweight"
+                  },
+                  "chosenweight": {
+                    "$bind": "props.chosenweight"
+                  },
+                  "barthickness": {
+                    "$bind": "props.barthickness"
+                  },
+                  "railthickness": {
+                    "$bind": "props.railthickness"
                   }
                 },
                 "slots": {
@@ -7401,11 +8173,23 @@
                         },
                         "size": {
                           "$bind": "props.size"
+                        },
+                        "disabled": {
+                          "$bind": "tab.disabled"
+                        },
+                        "done": {
+                          "$bind": "tab.done"
                         }
                       },
                       "text": {
                         "label": {
                           "$bind": "tab.label"
+                        },
+                        "donelabel": {
+                          "$bind": "text.done"
+                        },
+                        "reason": {
+                          "$bind": "text.reason"
                         }
                       },
                       "each": {
@@ -7580,6 +8364,7 @@
         "few": "{count}rd",
         "other": "{count}th"
       },
+      "format.quarter": "Q{quarter} {year}",
       "constraint.required": "Fill in this field.",
       "constraint.min-length": {
         "one": "Type at least {length} character.",
@@ -7596,6 +8381,7 @@
       "constraint.at-most": "The most allowed is {max}.",
       "constraint.not-past": "Choose today or a later day.",
       "constraint.matches": "These two do not match.",
+      "constraint.not-below": "This cannot be less or earlier than the other value.",
       "constraint.open-day": "This day is closed.",
       "constraint.file-type": "This kind of file is not accepted.",
       "constraint.file-size": "This file is too large."
@@ -7888,6 +8674,12 @@
                           "mark": {
                             "type": "boolean"
                           },
+                          "sub": {
+                            "type": "boolean"
+                          },
+                          "sup": {
+                            "type": "boolean"
+                          },
                           "wash": {
                             "type": "string"
                           },
@@ -7962,6 +8754,13 @@
                     "quote": {
                       "type": "boolean"
                     },
+                    "align": {
+                      "enum": [
+                        "center",
+                        "end",
+                        "justify"
+                      ]
+                    },
                     "code": {
                       "type": "string"
                     },
@@ -8015,6 +8814,12 @@
                                   "type": "boolean"
                                 },
                                 "mark": {
+                                  "type": "boolean"
+                                },
+                                "sub": {
+                                  "type": "boolean"
+                                },
+                                "sup": {
                                   "type": "boolean"
                                 },
                                 "wash": {
@@ -8074,6 +8879,12 @@
                                     "type": "boolean"
                                   },
                                   "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "sub": {
+                                    "type": "boolean"
+                                  },
+                                  "sup": {
                                     "type": "boolean"
                                   },
                                   "wash": {
@@ -8149,6 +8960,12 @@
                           "mark": {
                             "type": "boolean"
                           },
+                          "sub": {
+                            "type": "boolean"
+                          },
+                          "sup": {
+                            "type": "boolean"
+                          },
                           "wash": {
                             "type": "string"
                           },
@@ -8223,6 +9040,13 @@
                     "quote": {
                       "type": "boolean"
                     },
+                    "align": {
+                      "enum": [
+                        "center",
+                        "end",
+                        "justify"
+                      ]
+                    },
                     "code": {
                       "type": "string"
                     },
@@ -8276,6 +9100,12 @@
                                   "type": "boolean"
                                 },
                                 "mark": {
+                                  "type": "boolean"
+                                },
+                                "sub": {
+                                  "type": "boolean"
+                                },
+                                "sup": {
                                   "type": "boolean"
                                 },
                                 "wash": {
@@ -8335,6 +9165,12 @@
                                     "type": "boolean"
                                   },
                                   "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "sub": {
+                                    "type": "boolean"
+                                  },
+                                  "sup": {
                                     "type": "boolean"
                                   },
                                   "wash": {
@@ -8410,6 +9246,12 @@
                           "mark": {
                             "type": "boolean"
                           },
+                          "sub": {
+                            "type": "boolean"
+                          },
+                          "sup": {
+                            "type": "boolean"
+                          },
                           "wash": {
                             "type": "string"
                           },
@@ -8484,6 +9326,13 @@
                     "quote": {
                       "type": "boolean"
                     },
+                    "align": {
+                      "enum": [
+                        "center",
+                        "end",
+                        "justify"
+                      ]
+                    },
                     "code": {
                       "type": "string"
                     },
@@ -8537,6 +9386,12 @@
                                   "type": "boolean"
                                 },
                                 "mark": {
+                                  "type": "boolean"
+                                },
+                                "sub": {
+                                  "type": "boolean"
+                                },
+                                "sup": {
                                   "type": "boolean"
                                 },
                                 "wash": {
@@ -8596,6 +9451,12 @@
                                     "type": "boolean"
                                   },
                                   "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "sub": {
+                                    "type": "boolean"
+                                  },
+                                  "sup": {
                                     "type": "boolean"
                                   },
                                   "wash": {
@@ -8750,6 +9611,12 @@
                           "mark": {
                             "type": "boolean"
                           },
+                          "sub": {
+                            "type": "boolean"
+                          },
+                          "sup": {
+                            "type": "boolean"
+                          },
                           "wash": {
                             "type": "string"
                           },
@@ -8824,6 +9691,13 @@
                     "quote": {
                       "type": "boolean"
                     },
+                    "align": {
+                      "enum": [
+                        "center",
+                        "end",
+                        "justify"
+                      ]
+                    },
                     "code": {
                       "type": "string"
                     },
@@ -8877,6 +9751,12 @@
                                   "type": "boolean"
                                 },
                                 "mark": {
+                                  "type": "boolean"
+                                },
+                                "sub": {
+                                  "type": "boolean"
+                                },
+                                "sup": {
                                   "type": "boolean"
                                 },
                                 "wash": {
@@ -8936,6 +9816,12 @@
                                     "type": "boolean"
                                   },
                                   "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "sub": {
+                                    "type": "boolean"
+                                  },
+                                  "sup": {
                                     "type": "boolean"
                                   },
                                   "wash": {
@@ -9011,6 +9897,12 @@
                           "mark": {
                             "type": "boolean"
                           },
+                          "sub": {
+                            "type": "boolean"
+                          },
+                          "sup": {
+                            "type": "boolean"
+                          },
                           "wash": {
                             "type": "string"
                           },
@@ -9085,6 +9977,13 @@
                     "quote": {
                       "type": "boolean"
                     },
+                    "align": {
+                      "enum": [
+                        "center",
+                        "end",
+                        "justify"
+                      ]
+                    },
                     "code": {
                       "type": "string"
                     },
@@ -9138,6 +10037,12 @@
                                   "type": "boolean"
                                 },
                                 "mark": {
+                                  "type": "boolean"
+                                },
+                                "sub": {
+                                  "type": "boolean"
+                                },
+                                "sup": {
                                   "type": "boolean"
                                 },
                                 "wash": {
@@ -9197,6 +10102,12 @@
                                     "type": "boolean"
                                   },
                                   "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "sub": {
+                                    "type": "boolean"
+                                  },
+                                  "sup": {
                                     "type": "boolean"
                                   },
                                   "wash": {
@@ -9272,6 +10183,12 @@
                           "mark": {
                             "type": "boolean"
                           },
+                          "sub": {
+                            "type": "boolean"
+                          },
+                          "sup": {
+                            "type": "boolean"
+                          },
                           "wash": {
                             "type": "string"
                           },
@@ -9346,6 +10263,13 @@
                     "quote": {
                       "type": "boolean"
                     },
+                    "align": {
+                      "enum": [
+                        "center",
+                        "end",
+                        "justify"
+                      ]
+                    },
                     "code": {
                       "type": "string"
                     },
@@ -9399,6 +10323,12 @@
                                   "type": "boolean"
                                 },
                                 "mark": {
+                                  "type": "boolean"
+                                },
+                                "sub": {
+                                  "type": "boolean"
+                                },
+                                "sup": {
                                   "type": "boolean"
                                 },
                                 "wash": {
@@ -9458,6 +10388,12 @@
                                     "type": "boolean"
                                   },
                                   "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "sub": {
+                                    "type": "boolean"
+                                  },
+                                  "sup": {
                                     "type": "boolean"
                                   },
                                   "wash": {
@@ -9612,6 +10548,12 @@
                           "mark": {
                             "type": "boolean"
                           },
+                          "sub": {
+                            "type": "boolean"
+                          },
+                          "sup": {
+                            "type": "boolean"
+                          },
                           "wash": {
                             "type": "string"
                           },
@@ -9686,6 +10628,13 @@
                     "quote": {
                       "type": "boolean"
                     },
+                    "align": {
+                      "enum": [
+                        "center",
+                        "end",
+                        "justify"
+                      ]
+                    },
                     "code": {
                       "type": "string"
                     },
@@ -9739,6 +10688,12 @@
                                   "type": "boolean"
                                 },
                                 "mark": {
+                                  "type": "boolean"
+                                },
+                                "sub": {
+                                  "type": "boolean"
+                                },
+                                "sup": {
                                   "type": "boolean"
                                 },
                                 "wash": {
@@ -9798,6 +10753,12 @@
                                     "type": "boolean"
                                   },
                                   "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "sub": {
+                                    "type": "boolean"
+                                  },
+                                  "sup": {
                                     "type": "boolean"
                                   },
                                   "wash": {
@@ -9979,6 +10940,12 @@
                           "mark": {
                             "type": "boolean"
                           },
+                          "sub": {
+                            "type": "boolean"
+                          },
+                          "sup": {
+                            "type": "boolean"
+                          },
                           "wash": {
                             "type": "string"
                           },
@@ -10053,6 +11020,13 @@
                     "quote": {
                       "type": "boolean"
                     },
+                    "align": {
+                      "enum": [
+                        "center",
+                        "end",
+                        "justify"
+                      ]
+                    },
                     "code": {
                       "type": "string"
                     },
@@ -10106,6 +11080,12 @@
                                   "type": "boolean"
                                 },
                                 "mark": {
+                                  "type": "boolean"
+                                },
+                                "sub": {
+                                  "type": "boolean"
+                                },
+                                "sup": {
                                   "type": "boolean"
                                 },
                                 "wash": {
@@ -10165,6 +11145,12 @@
                                     "type": "boolean"
                                   },
                                   "mark": {
+                                    "type": "boolean"
+                                  },
+                                  "sub": {
+                                    "type": "boolean"
+                                  },
+                                  "sup": {
                                     "type": "boolean"
                                   },
                                   "wash": {
@@ -10530,7 +11516,8 @@
           "direction": {},
           "page": {},
           "size": {},
-          "part": {}
+          "part": {},
+          "level": {}
         },
         "required": [
           "columns",
@@ -10945,6 +11932,10 @@
           },
           "direction": {
             "type": "string"
+          },
+          "level": {
+            "type": "string",
+            "format": "field-of-value"
           }
         },
         "required": [
@@ -11117,6 +12108,33 @@
       },
       "returns": {
         "type": "string"
+      }
+    },
+    "time-out": {
+      "takes": {
+        "type": "object",
+        "properties": {
+          "min": {
+            "type": "string"
+          },
+          "max": {
+            "type": "string"
+          },
+          "period": {
+            "type": "string",
+            "enum": [
+              "am",
+              "pm"
+            ]
+          },
+          "hour": {
+            "type": "string"
+          }
+        },
+        "required": []
+      },
+      "returns": {
+        "type": "boolean"
       }
     },
     "date-test": {
@@ -11518,6 +12536,9 @@
           "next": {
             "type": "string",
             "format": "field-of-value"
+          },
+          "reverse": {
+            "type": "boolean"
           }
         },
         "required": []
@@ -11655,6 +12676,43 @@
       "returns": {
         "type": "string"
       }
+    },
+    "pivot": {
+      "value": {
+        "type": "array"
+      },
+      "takes": {
+        "type": "object",
+        "properties": {
+          "by": {},
+          "across": {},
+          "values": {},
+          "is": {},
+          "total": {
+            "type": "boolean"
+          },
+          "open": {
+            "type": "number"
+          },
+          "part": {
+            "type": "string",
+            "enum": [
+              "rows",
+              "columns",
+              "keys",
+              "groups",
+              "totals"
+            ]
+          }
+        },
+        "required": [
+          "by",
+          "values"
+        ]
+      },
+      "returns": {
+        "type": "array"
+      }
     }
   },
   "formatters": {
@@ -11776,6 +12834,11 @@
       "shows": "date",
       "display": "long",
       "word": "format.ordinal"
+    },
+    "quarter": {
+      "kind": "date",
+      "shows": "quarter",
+      "word": "format.quarter"
     }
   },
   "icons": {
@@ -12180,11 +13243,17 @@
         "value": {
           "type": "string"
         },
+        "picked": {
+          "type": "string"
+        },
         "sends": {
           "type": "string"
         },
         "labelledby": {
           "type": "handle"
+        },
+        "lettertakes": {
+          "type": "boolean"
         },
         "homeend": {
           "type": "boolean"
@@ -12276,6 +13345,42 @@
         }
       }
     },
+    "colour-entry": {
+      "name": "colour-entry",
+      "kind": "behaviour",
+      "reads": {
+        "colour": {
+          "type": "string",
+          "required": true
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "hex",
+            "hexa",
+            "rgb",
+            "rgba",
+            "hsl",
+            "hsla",
+            "hsb",
+            "hsba"
+          ]
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "hue",
+            "saturation",
+            "brightness",
+            "lightness",
+            "red",
+            "green",
+            "blue",
+            "alpha"
+          ]
+        }
+      }
+    },
     "colour-scheme": {
       "name": "colour-scheme",
       "kind": "behaviour",
@@ -12318,6 +13423,9 @@
       "name": "dialog-role",
       "kind": "behaviour",
       "reads": {
+        "active": {
+          "type": "boolean"
+        },
         "by": {
           "type": "handle",
           "press": true
@@ -12376,6 +13484,7 @@
             "slide",
             "scale",
             "unfold",
+            "unfold-across",
             "drop"
           ]
         },
@@ -12393,7 +13502,27 @@
         "hover": {
           "type": "boolean"
         },
+        "wait": {
+          "type": "string",
+          "enum": [
+            "none",
+            "short",
+            "regular",
+            "long"
+          ]
+        },
+        "linger": {
+          "type": "string",
+          "enum": [
+            "short",
+            "regular",
+            "long"
+          ]
+        },
         "onfocus": {
+          "type": "boolean"
+        },
+        "picker": {
           "type": "boolean"
         },
         "from": {
@@ -12430,6 +13559,20 @@
         },
         "onpick": {
           "type": "boolean"
+        },
+        "group": {
+          "type": "string"
+        }
+      }
+    },
+    "double-press": {
+      "name": "double-press",
+      "kind": "behaviour",
+      "reads": {
+        "button": {
+          "type": "handle",
+          "required": true,
+          "press": true
         }
       }
     },
@@ -12438,11 +13581,13 @@
       "kind": "behaviour",
       "reads": {
         "field": {
-          "type": "handle",
-          "required": true
+          "type": "handle"
         },
         "words": {
           "type": "boolean"
+        },
+        "kinds": {
+          "type": "list"
         }
       }
     },
@@ -12518,6 +13663,9 @@
         },
         "back": {
           "type": "handle"
+        },
+        "giveback": {
+          "type": "boolean"
         }
       }
     },
@@ -12559,6 +13707,13 @@
         "open": {
           "type": "boolean",
           "required": true
+        },
+        "over": {
+          "type": "string",
+          "enum": [
+            "start",
+            "end"
+          ]
         },
         "within": {
           "type": "string",
@@ -12608,7 +13763,16 @@
             "indent",
             "outdent",
             "undo",
-            "redo"
+            "redo",
+            "highlight",
+            "subscript",
+            "superscript",
+            "clear",
+            "rule",
+            "align-start",
+            "align-center",
+            "align-end",
+            "align-justify"
           ]
         },
         "address": {
@@ -12691,6 +13855,9 @@
         },
         "current": {
           "type": "string"
+        },
+        "typeahead": {
+          "type": "boolean"
         }
       },
       "items": true
@@ -12702,6 +13869,9 @@
         "to": {
           "type": "handle",
           "required": true
+        },
+        "move": {
+          "type": "boolean"
         }
       }
     },
@@ -12786,8 +13956,7 @@
       "kind": "behaviour",
       "reads": {
         "form": {
-          "type": "string",
-          "required": true
+          "type": "string"
         }
       }
     },
@@ -12898,6 +14067,14 @@
       "name": "mark-in-view",
       "kind": "behaviour",
       "reads": {
+        "line": {
+          "type": "string",
+          "enum": [
+            "top",
+            "third",
+            "middle"
+          ]
+        },
         "box": {
           "type": "handle"
         }
@@ -13161,11 +14338,21 @@
         "tabtakes": {
           "type": "boolean"
         },
+        "lettertakes": {
+          "type": "boolean"
+        },
         "required": {
           "type": "boolean"
         },
         "invalid": {
           "type": "string"
+        },
+        "chosenat": {
+          "type": "string",
+          "enum": [
+            "top",
+            "middle"
+          ]
         },
         "disabled": {
           "type": "boolean"
@@ -13175,6 +14362,11 @@
         }
       },
       "items": true
+    },
+    "pick-screen-colour": {
+      "name": "pick-screen-colour",
+      "kind": "behaviour",
+      "reads": {}
     },
     "press-one": {
       "name": "press-one",
@@ -13202,6 +14394,19 @@
         }
       }
     },
+    "print-when-asked": {
+      "name": "print-when-asked",
+      "kind": "behaviour",
+      "reads": {
+        "asked": {
+          "type": "number",
+          "required": true
+        },
+        "part": {
+          "type": "handle"
+        }
+      }
+    },
     "reading-direction": {
       "name": "reading-direction",
       "kind": "behaviour",
@@ -13220,7 +14425,11 @@
     "remove-item": {
       "name": "remove-item",
       "kind": "behaviour",
-      "reads": {},
+      "reads": {
+        "mark": {
+          "type": "boolean"
+        }
+      },
       "items": true
     },
     "reorder": {
@@ -13266,6 +14475,9 @@
         "reset": {
           "type": "number"
         },
+        "onrelease": {
+          "type": "boolean"
+        },
         "ofgroup": {
           "type": "boolean"
         },
@@ -13284,6 +14496,9 @@
         "part": {
           "type": "handle",
           "required": true
+        },
+        "onpicture": {
+          "type": "boolean"
         }
       }
     },
@@ -13309,6 +14524,9 @@
       "name": "roving-focus",
       "kind": "behaviour",
       "reads": {
+        "from": {
+          "type": "handle"
+        },
         "current": {
           "type": "string"
         },
@@ -13453,6 +14671,9 @@
         },
         "keeps": {
           "type": "boolean"
+        },
+        "peek": {
+          "type": "number"
         }
       },
       "items": true
@@ -13567,6 +14788,13 @@
           "enum": [
             "plate",
             "line"
+          ]
+        },
+        "marks": {
+          "type": "string",
+          "enum": [
+            "chosen",
+            "open"
           ]
         }
       },
@@ -13685,6 +14913,16 @@
       "kind": "behaviour",
       "reads": {}
     },
+    "tick-all": {
+      "name": "tick-all",
+      "kind": "behaviour",
+      "reads": {
+        "over": {
+          "type": "handle",
+          "required": true
+        }
+      }
+    },
     "tick-range": {
       "name": "tick-range",
       "kind": "behaviour",
@@ -13708,6 +14946,9 @@
         "glare": {
           "type": "boolean"
         },
+        "device": {
+          "type": "boolean"
+        },
         "depth": {
           "type": "boolean"
         }
@@ -13722,8 +14963,13 @@
           "required": true
         },
         "seconds": {
-          "type": "number",
-          "required": true
+          "type": "number"
+        },
+        "until": {
+          "type": "string"
+        },
+        "since": {
+          "type": "string"
         },
         "warn": {
           "type": "number"
@@ -13787,6 +15033,9 @@
         },
         "current": {
           "type": "handle"
+        },
+        "first": {
+          "type": "string"
         }
       },
       "items": true
@@ -13844,6 +15093,9 @@
         "panel": {
           "type": "handle",
           "required": true
+        },
+        "inline": {
+          "type": "boolean"
         }
       }
     },
@@ -13919,21 +15171,22 @@
   },
   "index": {
     "pieces": {
-      "app": "3dc1e6632d0d7ac7",
+      "app": "97728f31c426a50f",
       "assets": "7849a3a44a923505",
-      "atoms": "2337700c335f031f",
-      "block:dialog": "00e54672bcd60ca0",
-      "block:drawer": "90c0b3ff250f4b53",
-      "block:project-card": "0cb378139620b0ce",
-      "block:resume-content": "96d305115c662f99",
-      "block:sample-card": "151cfe51ae790164",
+      "atoms": "ea10bcff17a3e62c",
+      "block:closable-tabs": "56b03c40e51dbd6d",
+      "block:dialog": "8d42436ddbf97d86",
+      "block:drawer": "41be680a1a13113b",
+      "block:project-card": "7b0a49babe4f09ba",
+      "block:resume-content": "0be781d1d7b7d652",
+      "block:sample-card": "7d67883cd7940031",
       "block:section-title": "765496b3061d8962",
-      "block:tabs": "54c5e00c9b021f38",
+      "block:tabs": "df64aa7d6b2613a9",
       "block:tech-tags": "6af874376decae42",
-      "library": "d9e61fdf975f3a1c",
+      "library": "fcfa7fe2dd3f4d40",
       "page:home-page": "7c6f90c0f7837db0",
       "page:not-found-page": "1de202c8ddd218f4",
-      "words:en": "7ac91620d5d764aa"
+      "words:en": "27555825615c5813"
     }
   }
 }
