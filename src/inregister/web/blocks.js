@@ -19,3 +19,9 @@ import '@inregister/release/blocks/spacer';
 import '@inregister/release/blocks/stack';
 import '@inregister/release/blocks/tag';
 import '@inregister/release/blocks/text';
+// The 5 behaviours those pages use.
+import '@inregister/release/behaviours/dismiss';
+import '@inregister/release/behaviours/roving-focus';
+import '@inregister/release/behaviours/select-one';
+import '@inregister/release/behaviours/swipe-dismiss';
+import '@inregister/release/behaviours/trap-focus';

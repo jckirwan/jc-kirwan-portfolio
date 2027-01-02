@@ -13,7 +13,7 @@
     "inregister:scan": "inregisterai-scan . --preset inregister --definition inregister/definition --fail-on overrides --no-report"
   },
   "dependencies": {
-    "@inregister/release": "npm:@inregisterai/release@0.25.0",
+    "@inregister/release": "npm:@inregisterai/release@0.26.0",
     "eslint": "8.50.0",
     "eslint-config-next": "15.1.3",
     "next": "15.1.11",

@@ -23,8 +23,8 @@
 /* Steps added to a scale, or given a value the site uses. capture.md lists each with where it is used. */
 --radius-none-2: 6px;
 --radius-none-4: 8px;
---text-figure: clamp(30px, calc(11.1vw - 13px), 72px);
---text-lede: 18px;
+--text-figure: clamp(1.875rem, calc(11.1vw - 0.8125rem), 4.5rem);
+--text-lede: 1.125rem;
 
 /* Measured on the site. */
 --button-border-width: 1px;
@@ -32,17 +32,17 @@
 --button-quiet-surface: var(--palette-ink-950);
 --button-secondary-text: var(--palette-paper-300);
 --button-shadow: var(--shadow-none);
---button-size: 14px;
+--button-size: 0.875rem;
 --button-tracking: 0;
 --button-weight: 400;
 --color-line: #f4f2ee14;
 --color-scheme: dark;
 --color-surface: #121114;
---display-size: clamp(48px, 7.8vw, 60px);
+--display-size: clamp(3rem, 7.8vw, 3.75rem);
 --font-body: "Instrument Sans", "Instrument Sans Fallback", sans-serif;
 --font-heading: Fraunces, "Fraunces Fallback", serif;
 --heading-case: none;
---heading-size: 48px;
+--heading-size: 3rem;
 --heading-style: normal;
 --heading-tracking: 0;
 --heading-weight: 900;
@@ -61,9 +61,9 @@
 --space-7: 32px;
 --tap-min: 38px;
 --tab-height: 44px;
---text-body: 16px;
---text-small: 12px;
---text-title: 24px;
+--text-body: 1rem;
+--text-small: 0.75rem;
+--text-title: 1.5rem;
 --tracking-normal: 0em;
 --tracking-wide: 0.025em;
 --tracking-wider: 0.3em;
@@ -168,9 +168,9 @@
 --button-bare-hover-text: var(--palette-crimson-hover);
 --control-height-compact: 24px;
 --tap-compact: 24px;
---text-lede-plus: 20px;
---text-title-plus: 30px;
---text-small-plus: 14px;
+--text-lede-plus: 1.25rem;
+--text-title-plus: 1.875rem;
+--text-small-plus: 0.875rem;
 --leading-snug-plus: 1.4;
 --tracking-wide-plus: 0.1em;
 --media-logo: 80px;
@@ -208,6 +208,11 @@
 --inverse-raised: #e5e7eb;
 --inverse-accent: #155e75;
 --inverse-line: #9ca3af;
+/* The download button there. The crimson is darker than the page's, to reach 4.5 to 1 on the grey. */
+--inverse-quiet-surface: var(--inverse-panel);
+--inverse-quiet-text: #c1272d;
+--inverse-quiet-hover-surface: var(--inverse-panel);
+--inverse-quiet-hover-text: #a31d23;
 
 --footer-surface: var(--palette-ink-900);
 --font-code: "JetBrains Mono", "JetBrains Mono Fallback", monospace;

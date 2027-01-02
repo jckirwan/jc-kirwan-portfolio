@@ -13,7 +13,7 @@ interface BlockElements {
     kind?: "number" | "money" | "percent";
     /** The three-letter code of the currency, such as EUR. Needed for money. */
     currency?: string;
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
     face?: "body" | "heading" | "code" | "display";
     tone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
@@ -44,13 +44,15 @@ interface BlockElements {
   }>;
   /** A person's picture, or their initials. It takes no press of its own. For an avatar that is a button, or one that opens a menu such as an account menu, or a popover, put it in a card with emphasis bare, in a row beside a button with cover, emphasis text and iconalone, or a menu with trigger.cover: a press on the picture presses it. The button keeps a symbol beside the picture, and its label is its name. Do not use overlap, which draws the picture over the button. */
   "ir-avatar": BlockElement<{
+    /** A registered picture drawn in it, such as a team's mark. The person is still named once, by name. */
+    image?: string;
     boxwidth?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "full";
     /** The address of the picture. A path on this site, or an https: address on a host in pictureHosts in inregister.json. Without it the initials are shown. */
     src?: string;
     fill?: "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
     width?: "icon" | "avatar" | "thumb" | "card" | "full" | "logo" | "headshot";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
     outline?: "none" | "faint" | "strong" | "tone";
     ring?: "none" | "thin" | "thick";
@@ -64,6 +66,7 @@ interface BlockElements {
     name: string;
     /** One or two letters to show when there is no picture. */
     initials?: string;
+    onloading?: (event: CustomEvent<Record<string, unknown>>) => void;
     onload?: (event: CustomEvent<Record<string, unknown>>) => void;
     onerror?: (event: CustomEvent<Record<string, unknown>>) => void;
   }>;
@@ -74,10 +77,10 @@ interface BlockElements {
     /** With wash, draws a thin edge in the colour that matches it (--wash-<step>-edge), or in the line colour for a wash with none. */
     washedge?: 'true' | 'false';
     fill?: "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     face?: "body" | "heading" | "code" | "display";
     weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
     paddinginline?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
     paddingblock?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
     /** Draws the badge's edge dashed, such as for a draft. It is drawn at least as thick as the brand's rule, so a brand with no badge edge still shows the dashes. */
@@ -85,6 +88,8 @@ interface BlockElements {
     wash?: "muted" | "danger" | "clear" | "action" | "success" | "warning" | "scrim" | "solid" | "info" | "pale" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8" | "faint" | "success-solid" | "warning-solid" | "danger-solid" | "info-solid" | "secondary-solid";
     outline?: "none" | "faint" | "strong" | "tone";
     tone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
+    /** Which side of the letters the symbol is drawn on. Start is the default. */
+    iconplace?: "start" | "end";
     /** A symbol drawn before the words, at the brand's badge icon size, by name from the brand's icon set. It is hidden from a screen reader. */
     icon?: string;
     maxwidth?: "tiny" | "short" | "narrow" | "regular" | "wide" | "full";
@@ -109,6 +114,8 @@ interface BlockElements {
     stick?: "top" | "bottom";
     /** With true it stays on the screen wherever the page is scrolled to. Without hug it goes across the whole edge, such as a header or a bottom navigation, and takes its own room in the page, so it covers nothing; write it directly on the page, not inside another block (IR196). With hug it is a small box at a corner that may be written anywhere; it makes no room, so it can stand over the end of the page. It scrolls inside itself past most of the screen's height. */
     fixed?: 'true' | 'false';
+    /** With true it stands where it is written, inside whatever holds it, and once the page scrolls past that place it is held to its edge of the screen: the top, or with stick bottom the bottom, while its place is still below. Its place is kept, so nothing jumps. The page hears pin, with pinned true or false. */
+    pinpast?: 'true' | 'false';
     hug?: 'true' | 'false';
     /** Nothing is drawn behind what the bar holds, so the page shows round it. Only with hug, and only for filled buttons: each brings its own surface, so it stays readable over anything that scrolls under it. */
     bare?: 'true' | 'false';
@@ -118,6 +125,7 @@ interface BlockElements {
     padding?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8" | `${string} ${string}`;
     paddinginline?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8" | `${string} ${string}`;
     paddingblock?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8" | `${string} ${string}`;
+    onpin?: (event: CustomEvent<{ pinned: boolean }>) => void;
   }>;
   /** Puts everything inside it in a named brand, so one page can show or switch more than one whole brand. It is never a way to restyle one part: a look for one use is a step on the block's own settings. */
   "ir-brand-section": BlockElement<{
@@ -130,7 +138,9 @@ interface BlockElements {
   /** Shows that something is loading. */
   "ir-busy": BlockElement<{
     tone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
-    size?: "tiny" | "small" | "regular" | "large" | "huge";
+    /** The data colour it is drawn in. */
+    fill?: "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
+    size?: "tiny" | "small" | "small-5" | "small-75" | "regular" | "regular-5" | "large" | "huge";
     /** A turning ring, the default, three dots or three bars that take turns, or four dots in a square that turns. They stand still for a person who asked for less motion. */
     look?: "ring" | "dots" | "bars" | "square";
     thickness?: "hairline" | "thin" | "regular" | "thick" | "heavy";
@@ -139,8 +149,10 @@ interface BlockElements {
     /** What a screen reader says. Required, because nothing else names it. */
     label: string;
   }>;
-  /** Starts an action when pressed. A search button with a key hint is a card with maxwidth holding a row of an icon, this button with cover, and a key, the card in a row with grow first when it is in a bar. A grey second button, or one filled in any colour but the action colour, is emphasis secondary with the brand's --button-secondary-surface, whose edge must be seen at 3 to 1, or emphasis quiet with --button-quiet-surface, which has no edge. A bell with a number is icon with iconframe, badgecount and badgelabel: the count sits over the corner of the icon. With an image in its picture slot the picture is the whole button, named by its label. */
+  /** Starts an action when pressed. A search button with a key hint is a card with maxwidth holding a row of an icon, this button with cover, and a key, the card in a row with grow first when it is in a bar. A grey second button, or one filled in any colour but the action colour, is emphasis secondary with the brand's --button-secondary-surface, whose edge must be seen at 3 to 1, or emphasis quiet with --button-quiet-surface, which has no edge. A bell with a number is icon with iconframe, badgecount and badgelabel: the count sits over the corner of the icon. With an image or a colour-area chip or an avatar in its picture slot the picture is the whole button, named by its label, such as the last circle of a group of avatars that opens the rest. */
   "ir-button": BlockElement<{
+    /** Words drawn as chips inside the button, such as the choices picked from a list of several. The label is then read and not drawn, so give it the same words. With none, the label shows. */
+    chips?: string;
     leastwidth?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "full";
     /** Puts it into the waiting state from outside, as while a file is being made or another part saves: a spinner, its width kept, and presses do nothing. A press that runs an action of its own waits by itself, with no setting. */
     waiting?: 'true' | 'false';
@@ -158,7 +170,7 @@ interface BlockElements {
     cover?: 'true' | 'false';
     density?: "compact" | "regular" | "roomy";
     emphasis?: "primary" | "secondary" | "quiet" | "danger" | "success" | "warning" | "text";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     wash?: "muted" | "danger" | "clear" | "action" | "success" | "warning" | "scrim" | "solid" | "info" | "pale" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8" | "faint" | "success-solid" | "warning-solid" | "danger-solid" | "info-solid" | "secondary-solid";
     outline?: "none" | "faint" | "strong" | "tone";
     weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
@@ -178,18 +190,18 @@ interface BlockElements {
     iconalone?: 'true' | 'false';
     /** Shows only the icon, in a frame of its own; the label stays as the name a screen reader says, and with no label nothing is drawn. square is at least the tap size each way with the second space step all round, as a close button is; with the text emphasis it is the bare symbol, with no fill and no edge, and under a pointer a wash of its own colour as strong as the brand's --symbol-hover-wash. padded is the tap height with room to the sides, as an icon button in a toolbar is, and less room at the compact density. Disabled, its reason is not drawn beside it: it is heard with the button, and shown in a box on focus, under a resting pointer or on a touch press. */
     iconframe?: "square" | "padded";
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
     /** Draws the product's own symbol for moving an item one place up or down a list, from the brand's set, so a block that moves items types no icon name. The reorder behaviour listens for it. Give icon or move, not both. */
     move?: "up" | "down";
     /** With fieldheight, the button that opens a field's list is drawn as a text field with that look is: a line all round, the brand's filled field surface with a line under it, or a line under it alone. */
     look?: "outlined" | "filled" | "underlined";
     /** Draws the button at the brand's field height instead of its button height, so a button drawn as a field, such as the trigger of a select, stands at the height of the text fields beside it. Not for the text emphasis. */
     fieldheight?: 'true' | 'false';
-    iconsize?: "tiny" | "small" | "regular" | "large" | "huge";
+    iconsize?: "tiny" | "small" | "small-5" | "small-75" | "regular" | "regular-5" | "large" | "huge";
     icontone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     /** What the button's icon does when the card it sits in is hovered or something in it has focus. With nudge the icon slides a little toward the reading end, by the brand's nudge, and the words stay still. The move does not run for a person who asked for less motion. The default is none. */
     cardhover?: "none" | "nudge";
-    /** How tall a text button is. Tap keeps the tap height. Words makes it only as tall as its words, which may be under 24px: WCAG 2.2 allows that only when a 24px circle round it touches no other target (2.5.8), and the WCAG gate measures that on every page. Only for the text emphasis, with no density and no tap. Tap is the default. */
+    /** How tall a text button is. Tap keeps the tap height. Words makes it only as tall as its words, and where its line is under 24px, unseen room above and below keeps other targets out of reach, as WCAG 2.2 asks (2.5.8). Only for the text emphasis, with no density and no tap. Tap is the default. */
     reach?: "tap" | "words";
     /** The control cannot be used. It stays in the Tab order and says why, in its reason: beside it, or for a button drawn as its icon alone, such as a pager's end arrow, in a box shown on focus, under a pointer or on a touch press. Not for a save under way: while the action a press runs is running, the button waits by itself. For a pager's arrows on the first and last page, use the pagination recipe with keepends, which needs no reason. */
     disabled?: 'true' | 'false';
@@ -197,6 +209,8 @@ interface BlockElements {
     dashed?: 'true' | 'false';
     /** Gives a text button the room round its words that the brand's buttons have, so a button drawn as a link lines up with the buttons beside it. Only for the text emphasis. */
     padded?: 'true' | 'false';
+    /** Gives a text button, or its icon alone, the colour of the words round it in place of the brand's own, such as on a filled bar or an area washed in a colour. It has no box; under a pointer its words are underlined, and an icon alone is edged. Only for the text emphasis. */
+    inheritink?: 'true' | 'false';
     /** A count shown in a badge after the words, such as how many columns are hidden. Give badgelabel with it: the button is heard as its words, the count and those words, such as "Columns, 2 hidden". With 0 nothing is shown. With iconframe it sits over the corner of the icon and covers a quarter of it at most. It looks as a badge does; badgetone gives the count alone a step of the washes, such as danger for a red count, so a status badge keeps the brand's look. */
     badgecount?: number | `${number}`;
     badgetone?: "muted" | "danger" | "clear" | "action" | "success" | "warning" | "scrim" | "solid" | "info" | "pale" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8" | "faint" | "success-solid" | "warning-solid" | "danger-solid" | "info-solid" | "secondary-solid";
@@ -206,9 +220,11 @@ interface BlockElements {
     controls?: string;
     /** Marks a button that opens a box beside it, such as the panel of a popover. It is only as wide as its words, with a small arrow after them that turns over while the box is open. With maxwidth it is that wide, such as a search button of a set width in a bar, and the brand sets the width of each step. */
     expands?: 'true' | 'false';
-    /** Whether a button that opens a box beside it draws the small arrow after its words. Show is the default. With none the button is as wide as its words only, and a screen reader still hears that it opens something and whether it is open. */
-    arrow?: "show" | "none";
+    /** Whether a button that opens a box beside it draws the small arrow after its words. Show is the default. It turns over while the box is open; with still it does not, such as an arrow that points to the side a submenu opens. With none the button is as wide as its words only, and a screen reader still hears that it opens something and whether it is open. */
+    arrow?: "show" | "none" | "still";
     maxwidth?: "tiny" | "short" | "narrow" | "regular" | "wide" | "full";
+    /** How wide it is, as a step of the extent scale. */
+    boxwidth?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "full";
     shadow?: "none" | "low" | "raised" | "floating" | "top";
     /** Keeps the label on one line and keeps the button its own width, so a button beside a block that grows is not squeezed until its words break. Without it the words wrap when the room is short. */
     nowrap?: 'true' | 'false';
@@ -227,12 +243,16 @@ interface BlockElements {
     waitingplace?: "over" | "beside";
     /** Says this button is the current or chosen one, to a screen reader too (aria-current), and marks it with currentmark, a bar unless told. */
     current?: 'true' | 'false';
-    /** How the current one (aria-current) is marked: bar, a bar down its start edge; line, a line under it; fill, a fill and heavier words. Each takes the colours of a navigation's current item. */
-    currentmark?: "bar" | "line" | "fill";
+    /** How the current one (aria-current) is marked: bar, a bar down its start edge; line, a line under it; fill, a fill and heavier words; solid, the action colour filled behind the words. Each takes the colours of a navigation's current item. */
+    currentmark?: "bar" | "line" | "fill" | "solid";
     /** Makes the button as wide as its place, such as a row of a list whose fill runs right across. */
     fullwidth?: 'true' | 'false';
     /** With burger, the icon is drawn as three lines that turn into a cross while the button says what it opens is open, or that it is pressed, such as the button of a menu. With swap, the icon turns in when it changes, such as menu lines that become a cross. Still for a person who asked for less motion. */
     motion?: "none" | "swap" | "burger";
+    /** With a picture, such as a swatch, the label is drawn beside it in one button. */
+    showlabel?: 'true' | 'false';
+    /** Keeps the brand's own button colours on a washed, dark or picture ground, such as a black button on a red card, where the button would otherwise take the ground's words and fill. It draws no ring of the ground's words round itself. The check refuses it where its words cannot be read there (IR528). */
+    ownlook?: 'true' | 'false';
     /** A fuller name a screen reader says in place of the words shown, such as "Read more about pricing" on a button that shows "Read more". It must hold those words, so a person who speaks to their computer can say what they see. */
     spokenlabel?: string;
     /** A second line under the words, such as what a plan holds. It is read after the name, as the control's description. */
@@ -263,8 +283,8 @@ interface BlockElements {
     picked?: 'true' | 'false';
     /** How the card answers a pointer and the keyboard. With lift, hovered or with focus inside it, its edge and shadow change and it rises, and pressed it settles, all from the brand's card hover settings. It does not move for a person who asked for less motion. Use it on a card that holds a link set to cover, so the whole card is one press target. With ring, the focus ring is drawn round the card while something in it has focus. The default is none. */
     react?: "none" | "lift" | "ring";
-    /** Makes the card a message in the page: a thin edge, and a wider one down its start side in the tone's colour, a brand setting, in place of its emphasis. Put something in it that says the tone too, such as an icon with the same tone and the tone in words, so it never rests on colour alone. The default is none. */
-    tone?: "none" | "info" | "success" | "warning" | "danger";
+    /** Makes the card a message in the page: a thin edge, and a wider one down its start side in the tone's colour, a brand setting, in place of its emphasis. Put something in it that says the tone too, such as an icon with the same tone and the tone in words, so it never rests on colour alone. With action the edge is in the action colour, for a quote or a card set apart rather than a message. The default is none. */
+    tone?: "none" | "info" | "success" | "warning" | "danger" | "action";
     /** A part inside the card that names it, as @handle.name, such as its headline. The card is then a named group, which a screen reader finds as one thing. */
     labelledby?: string;
     /** What a screen reader takes the card as, named as a card is, by label or labelledby. Article: one record in a list a person can step through. Status: a named area that says how something stands, such as one holding placeholder rows, with a label such as "Loading books"; it needs a name. Alert: a message said at once as it arrives, for what cannot wait. Log: a named run of entries with new ones added at the end, such as the messages of a chat, said as they arrive; it needs a name. Left out, a named card is a group. */
@@ -277,8 +297,10 @@ interface BlockElements {
     paddingend?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8" | `${string} ${string}`;
     maxwidth?: "tiny" | "short" | "narrow" | "regular" | "wide" | "full";
     shadow?: "none" | "low" | "raised" | "floating" | "top" | `${string} ${string}`;
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5" | `${string} ${string}`;
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5" | `${string} ${string}`;
     fill?: "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
+    /** Leaves out the top edge and squares the top corners, because what is above draws that line, such as a panel under a row of tabs that has its own rule. */
+    joinedabove?: 'true' | 'false';
     /** Where a card with a tone draws the tone's colour: a wide edge down its start side, a thin edge all round, such as a file that failed, or that edge dashed, such as a place to drop into. The default is start. Words or an icon inside still say the tone. */
     toneedge?: "start" | "around" | "dashed";
     /** With beam, a light goes twice round the card's edge as it is first drawn, then stops. Not for a person who asked for less motion. The default is none. */
@@ -307,7 +329,7 @@ interface BlockElements {
     tap?: "compact" | "roomy";
     controlsize?: "small" | "large";
     tone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
     leading?: "tight" | "snug" | "snug-plus" | "normal" | "normal-plus" | "loose";
     tracking?: "tight" | "normal" | "wide" | "wide-plus" | "wider";
@@ -320,20 +342,24 @@ interface BlockElements {
     icon?: string;
     /** The label is read aloud and not drawn, so only the box shows, as the box that picks a row of a data grid. It still names the box for a screen reader, and the box keeps its tap size. */
     labelunseen?: 'true' | 'false';
-    /** With card the whole card presses the box: what is in content sits above the label, the box is not drawn unless controlplace says where it goes, and a ticked card has a thicker edge and heavier words. With chip it is a round chip, filled and ticked when chosen. The default is none. */
-    look?: "none" | "card" | "chip";
+    /** With card the whole card presses the box: what is in content sits above the label, the box is not drawn unless controlplace says where it goes, and a ticked card has a thicker edge and heavier words. With chip it is a round chip, filled and ticked when chosen. With swatch only what is in content shows, such as a colour-area chip, or with nothing there a disc in its tone, and a ticked one has a ring and a tick; its label is read and not drawn. The default is none. */
+    look?: "none" | "card" | "chip" | "swatch";
     padding?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
     /** With look card, the chosen card is filled in the brand's chosen surface, with its words in the chosen words colour, on top of the thicker edge. */
     chosenfill?: 'true' | 'false';
     /** A symbol drawn in place of the box, by name from the brand's icon set: empty while off and its filled form, the name with -filled, while on, so the set must hold both. */
     markicon?: string;
-    iconsize?: "tiny" | "small" | "regular" | "large" | "huge";
+    iconsize?: "tiny" | "small" | "small-5" | "small-75" | "regular" | "regular-5" | "large" | "huge";
     /** How the in-between state looks: a filled box with a dash, which is the default, or a clear box with a small square in the action colour, drawn from the brand's settings. */
     mixedmark?: "dash" | "square";
     /** What Enter does on it in a form. Sends is the browser's own way and the default. With nothing, Enter is ignored, and Space still ticks it. */
     byenter?: "sends" | "nothing";
     wordstone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     chosentone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
+    /** With look chip and a chosentone, how a chosen chip is drawn: filled in the tone, the default, or outlined, its edge and words in the tone and no fill. */
+    chosenlook?: "fill" | "outline";
+    /** The fill it takes while chosen. */
+    chosenwash?: "muted" | "danger" | "clear" | "action" | "success" | "warning" | "scrim" | "solid" | "info" | "pale" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8" | "faint" | "success-solid" | "warning-solid" | "danger-solid" | "info-solid" | "secondary-solid";
     /** A fuller name a screen reader says in place of the words shown, such as "Read more about pricing" on a button that shows "Read more". It must hold those words, so a person who speaks to their computer can say what they see. */
     spokenlabel?: string;
     /** A second line under the words, such as what a plan holds. It is read after the name, as the control's description. */
@@ -364,10 +390,10 @@ interface BlockElements {
     was?: string;
     /** Framed, the default, has a surface, an edge and room. Bare has none, and words at body size. */
     look?: "framed" | "bare";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     tone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     padding?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
     /** The code to show. Line breaks and spaces are kept. */
     code: string;
     /** What a screen reader hears before a marked line. */
@@ -377,7 +403,7 @@ interface BlockElements {
     /** What a screen reader hears before a removed line, such as 'Removed'. */
     removedlabel?: string;
   }>;
-  /** One way of picking part of a colour: a square of shades, a ring of hues, a strip for one channel such as opacity, or a chip that shows a colour. The arrow keys move it and one press sets it, so nothing needs a drag. It sends nothing with a form. The colour-panel recipe joins several with a typed field and ready swatches. For the browser's own control use colour-field. */
+  /** One way of picking part of a colour: a square of shades, a ring of hues, a strip for one channel such as opacity, or a chip that shows a colour. The arrow keys move it and one press sets it, so nothing needs a drag. With name, xname or yname it is sent with a form. The colour-panel recipe joins several with a typed field and ready swatches. For the browser's own control use colour-field. */
   "ir-colour-area": BlockElement<{
     /** The name of the field on the page. A field-label, field-hint or field-error with the same "for" is tied to it. */
     field?: string;
@@ -389,8 +415,30 @@ interface BlockElements {
     disabled?: 'true' | 'false';
     /** It cannot be changed. It is drawn as usual and sent with its form. */
     readonly?: 'true' | 'false';
+    /** The name the whole colour is sent under with a form, written as format says. Left out, it is not sent. */
+    name?: string;
+    /** The name the number across is sent under: the saturation of a square, 0 to 100, or the channel of a strip or a ring. */
+    xname?: string;
+    /** The name the brightness of a square is sent under, 0 to 100. */
+    yname?: string;
+    /** On a strip or a ring, writes the channel's number with its unit beside it, such as 200° or 100%, in the page's way of writing numbers. */
+    showvalue?: 'true' | 'false';
+    /** The strip stands upright, with more upwards, at the brand's --slider-length. */
+    upright?: 'true' | 'false';
     /** A square of saturation across and brightness up, the default, a ring of hues, a strip for one channel, or a chip that only shows the colour. */
     shape?: "square" | "ring" | "strip" | "chip";
+    /** On a chip, two or more colours it shows as one gradient, each with how far along it is from 0 to 100, as gradient-field raises them. They are drawn left to right, and take the place of value on the chip. */
+    stops?: string;
+    /** The size of a chip, as a step of the control size scale. */
+    controlsize?: "small" | "large";
+    /** How wide it is, as a step of the extent scale. */
+    boxwidth?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "full";
+    /** The shape of the square, as its width to its height. */
+    ratio?: "square" | "wide" | "classic" | "tall" | "portrait" | "logo";
+    /** Where the number of showvalue stands: under the strip or the ring, the default, or at its side. */
+    valueplace?: "below" | "beside";
+    /** How round the corners are. */
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
     /** What a strip picks. Left out, hue. */
     channel?: "hue" | "saturation" | "brightness" | "lightness" | "red" | "green" | "blue" | "alpha";
     /** What a screen reader says for it, such as "Hue" or "Shade". For a chip, the name of the colour, or empty where words beside it say it. */
@@ -436,13 +484,15 @@ interface BlockElements {
     frame?: "narrow" | "regular" | "wide" | "wider";
     /** With proportions, the column that stays in view while the other scrolls past it, below any sticky bar at the top. Only while the columns sit side by side. The default is none. */
     stick?: "none" | "first" | "last";
+    /** With true a screen reader hears it as a list, each block one of its items, such as a wall of pictures. Give it blocks that have no role of their own, such as pictures, cards or stacks. */
+    list?: 'true' | 'false';
     gap?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8" | `${string} ${string}`;
     gapinline?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8" | `${string} ${string}`;
     gapblock?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8" | `${string} ${string}`;
     padding?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8" | `${string} ${string}`;
     paddinginline?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8" | `${string} ${string}`;
     paddingblock?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8" | `${string} ${string}`;
-    /** How many of twelve columns each block takes, one for each in order, starting again after the last, such as "8 4 4 8". "2+6" is six columns after two empty ones. One block may change by screen size, its parts joined by commas, such as "12,md:8 12,md:4". The blocks keep their written order. The gap, padding and frame settings work with it. */
+    /** How many of twelve columns each block takes, one for each in order, starting again after the last, such as "8 4 4 8". "2+6" is six columns after two empty ones. One block may change by screen size, its parts joined by commas, such as "12,md:8 12,md:4". The blocks keep their written order. In place of a number a block may be auto, as wide as what it holds, or grow, which takes the room the others leave, such as "3 auto grow"; the blocks then stand in wrapping lines. The gap, padding and frame settings work with it. */
     spans?: string;
     /** With spans, how many rows each block takes, one for each in order, starting again after the last, such as "2 1 1" for a quilt of pictures. Not with an offset in spans. */
     rowspans?: string;
@@ -464,7 +514,7 @@ interface BlockElements {
   "ir-data-tree": BlockElement<{
     /** The rows, nested. Bind it to the page's content or an answer. */
     items?: string;
-    /** A JSON object, shown as a tree of its keys and values. Text of JSON works too. */
+    /** A JSON object, shown as a tree of its keys and values. It may be bound to text of JSON too. */
     data?: string;
     /** Only the rows near what is seen are on the page, for a tree of thousands. Keys and typing still reach every row. Find in page finds only the rows on the page. Rows layout only. Give the tree a boxheight or let the page scroll. */
     longrows?: 'true' | 'false';
@@ -477,10 +527,16 @@ interface BlockElements {
     tick?: 'true' | 'false';
     ticked?: string;
     open?: string;
-    /** What folds a branch. Row, unless said. With arrow a press on its words chooses it and folds nothing. */
+    /** What folds a branch. Row, unless said. With arrow a press on its words chooses it and folds nothing. With tick and select too, the words of any row choose it, its box ticks it and its arrow folds it; Enter chooses and Space ticks. */
     foldby?: "row" | "arrow";
     /** With hover a pointer over a branch opens it too. A press and the arrows always do. */
     openon?: "press" | "hover";
+    /** A press or Enter on a branch chooses it as well as opening it, so any level can be the answer. With tick a branch is ticked by its box. */
+    choosebranch?: 'true' | 'false';
+    /** How many levels are shown, so in columns how many columns. A row at the last level has nothing to open. Left out, all of them. */
+    depth?: number | `${number}`;
+    /** A row's words can be changed in place: The button under the tree renames the row last pressed, and so do F2 and a double press. Enter keeps the words, Escape leaves them. It raises rename. */
+    rename?: 'true' | 'false';
     endrows?: string;
     /** Rows can be moved to another place or parent: by Alt with the arrows, by dragging, or by pressing the grip and then where it goes. */
     move?: 'true' | 'false';
@@ -506,28 +562,56 @@ interface BlockElements {
     /** It cannot be used. It stays in the Tab order and says why, in its reason. */
     disabled?: 'true' | 'false';
     density?: "compact" | "regular" | "roomy";
+    /** The room between the letters, as a step of the tracking scale. */
+    tracking?: "tight" | "normal" | "wide" | "wide-plus" | "wider";
     maxwidth?: "tiny" | "short" | "narrow" | "regular" | "wide" | "full";
     fullwidth?: 'true' | 'false';
     boxheight?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "full";
+    /** Whether a branch has an arrow before it. Show is the default. With none no arrow is drawn. Its two symbols, branchicon and openicon, say whether it is open, so both are needed. */
+    arrow?: "show" | "none";
+    /** Where the block at a row's end stands: at the far end, the default, or right after the row's words. */
+    endplace?: "end" | "words";
     /** The label is read and not shown. */
     labelunseen?: 'true' | 'false';
+    /** How large the symbol is, as a step of the icon scale. */
+    iconsize?: "tiny" | "small" | "small-5" | "small-75" | "regular" | "regular-5" | "large" | "huge";
     branchicon?: string;
     openicon?: string;
+    /** The arrow of a branch while it is folded, by name from the brand's icon set. */
+    expandicon?: string;
+    /** The arrow of a branch while it is open, by name from the brand's icon set. */
+    collapseicon?: string;
     leaficon?: string;
     aftericon?: string;
     arrowicon?: string;
     /** The field's own look, in place of the brand's, as a select takes it. */
     look?: "outlined" | "filled" | "underlined" | "bare";
+    /** The size of the words of the rows. */
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    /** The size of the tree's own label. */
+    labelsize?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    /** How wide the step in for each level is, beside the row's own gap. */
+    indent?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
+    /** The least height of a row, never under 24px. Left out, the brand's row height. */
+    tap?: "compact" | "roomy";
     /** What the tree or its field is called, such as "Files". Required. */
     label: string;
     /** Shown in the field while nothing is chosen. */
     placeholder?: string;
     /** Names a button that empties the field, such as "Clear". */
     clear?: string;
-    /** What a screen reader says after a row that can be moved, such as "Alt and the arrows move it." Needed with move. */
+    /** What a screen reader says after a row that can be moved or renamed, such as "Alt and the arrows move it. F2 renames it." Needed with move and with rename. */
     hint?: string;
     /** Said after a row's words when it has moved, such as "moved". Needed with move. */
     moved?: string;
+    /** Names the box a row's new words are typed in, such as "Name". Needed with rename. */
+    renamelabel?: string;
+    /** The words of the button under the tree that renames the row last pressed, such as "Rename". Needed with rename. */
+    renamebutton?: string;
+    /** What the button of a tag in the field says before the tag's words, such as "Remove". Given, each ticked or chosen row is a tag that can be taken away there. */
+    removelabel?: string;
+    /** Said when a tag is taken away, before its words, such as "Removed". Needed with removelabel. */
+    removed?: string;
     /** Shown in a branch while its rows are on their way. */
     loading?: string;
     /** Shown when there are no rows to show, such as "Nothing matches". */
@@ -536,15 +620,18 @@ interface BlockElements {
     outside?: string;
     /** Why the control is disabled. Shown beside it and read out with it. */
     reason?: string;
-    onselect?: (event: CustomEvent<{ value: string; values: string[] }>) => void;
-    ontick?: (event: CustomEvent<{ value: string; values: string[]; picked: { key: string; label: string }[] }>) => void;
+    onselect?: (event: CustomEvent<{ value: string; values: string[]; path: string[]; paths: string[][] }>) => void;
+    ontick?: (event: CustomEvent<{ value: string; values: string[]; picked: { key: string; label: string }[]; path: string[]; paths: string[][] }>) => void;
+    onrename?: (event: CustomEvent<{ value: string; label: string; items: Record<string, unknown>[] }>) => void;
     onopen?: (event: CustomEvent<{ value: string; open: boolean }>) => void;
     onmove?: (event: CustomEvent<{ value: string; parent: string; place: number; items: Record<string, unknown>[] }>) => void;
   }>;
   /** A field for one date. It is the first choice for a date in a form: the browser's own control, where a person types the day, the month and the year each in its own part, or opens the picker their device shows. For a start and an end, use the date-range recipe. To pick from days where some are closed, use the calendar recipe. An iPhone zooms the page in when a person enters a field whose words are under 16px, so where size is smaller on a wide screen keep 16px on a phone, such as "lede md:small"; the check warns (IR535). */
   "ir-date-field": BlockElement<{
-    /** Where the field's own label sits. Above is the default. Inside draws it as a floating label in the field's box, which lifts onto the border while the field has focus or something in it. Raised keeps it on the border. It needs the label words. Within is inside with the label lifted over the typed words, in the box and not on its border, as a filled or underlined field wants it. */
-    labelplace?: "above" | "inside" | "raised" | "within";
+    /** The colour of the field's own label. */
+    labeltone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
+    /** Where the field's own label sits. Above is the default. Beside puts it at the field's side, as wide as the brand's --field-label-width so the fields of a form line up, and above it by itself where there is no room for both. Inside draws it as a floating label in the field's box, which lifts onto the border while the field has focus or something in it. Raised keeps it on the border. It needs the label words. Within is inside with the label lifted over the typed words, in the box and not on its border, as a filled or underlined field wants it. */
+    labelplace?: "above" | "beside" | "inside" | "raised" | "within";
     /** The name of the field on the page. A field-label, field-hint or field-error with the same "for" is tied to it. */
     field: string;
     /** The name the value is sent under. */
@@ -558,13 +645,15 @@ interface BlockElements {
     /** The control cannot be used. It stays in the Tab order and says why, in its reason. */
     disabled?: 'true' | 'false';
     tap?: "compact" | "roomy";
+    /** The room at the two sides inside the field, as a step of the space scale. */
+    fieldpadding?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
     maxwidth?: "tiny" | "short" | "narrow" | "regular" | "wide" | "full";
     /** The field takes its whole maxwidth step in a row too, such as a 250px filter beside a button. Without it a field in a row is only as wide as what it holds, and maxwidth is only the most it may be. It still gets narrower where the row does. */
     fullwidth?: 'true' | 'false';
     /** This field's own look, in place of the brand's. Outlined has a line all round, filled has the brand's --field-filled-surface and a line under it, underlined has only the line under it. */
     look?: "outlined" | "filled" | "underlined";
     paddingblock?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure" | `${string} ${string}`;
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure" | `${string} ${string}`;
     /** What stands at the ends of the box is parted from what is typed by a line, as words joined before a field are. Column also stacks what is at the end with lines between, such as two step buttons. */
     endlook?: "ruled" | "column";
     /** Names the field, drawn by the field itself, where labelplace says. Left out, name it with a field-label. */
@@ -581,7 +670,7 @@ interface BlockElements {
     value: string;
     /** What is written: the date, the time or both, or the month and its year, as over a calendar. The default is date. */
     show?: "date" | "time" | "both" | "month";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
     face?: "body" | "heading" | "code" | "display";
     tone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
@@ -595,9 +684,9 @@ interface BlockElements {
   "ir-day-grid": BlockElement<{
     /** The month shown, such as 2026-12. Bind it to a value that the buttons beside the grid change, since the grid has none. Empty, it shows the month of the picked day, or of today. */
     month: string;
-    /** What a person picks: one day, the default, a first and a last day, several separate days, or a whole week in one press. */
-    pick?: "one" | "range" | "several" | "week";
-    /** The days picked with pick: several, such as ["2026-12-07", "2026-12-09"]. */
+    /** What a person picks: one day, the default, a first and a last day, several separate days, a whole week in one press, several whole weeks (weeks), or a first and a last week (weekrange). With weeks, days holds the first day of each. With weekrange, start and end are the first day of the first week and the last day of the last. */
+    pick?: "one" | "range" | "several" | "week" | "weeks" | "weekrange";
+    /** The days picked with pick: several, such as ["2026-12-07", "2026-12-09"]. With pick: weeks, a day of each week picked. */
     days?: string;
     /** The day picked, or the first day of a range, such as 2026-12-07. */
     start?: string;
@@ -617,6 +706,12 @@ interface BlockElements {
     outside?: 'true' | 'false';
     /** The days of the weekend, as the page's language and region have it, take the brand's --day-weekend-surface. */
     weekends?: 'true' | 'false';
+    /** How heavy the names of the weekdays are. */
+    headweight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
+    /** The colour of the names of the weekdays. The default is the muted colour. */
+    headtone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
+    /** How many weeks are drawn. Six, the default, whatever the month, so what stands under the grid does not move as the month changes. Month draws only the weeks that hold a day of the month, four to six of them. */
+    weekrows?: "six" | "month";
     /** A first column gives each week's ISO 8601 number. */
     weeknumbers?: 'true' | 'false';
     /** How many months are shown side by side, 1 by default. They stack where there is no room. */
@@ -625,6 +720,8 @@ interface BlockElements {
     disabled?: 'true' | 'false';
     /** The days picked are shown and read, and cannot be changed. The keys still move. */
     readonly?: 'true' | 'false';
+    /** How many months, quarters, years or decades stand in a row. Left out, three months, four quarters, five years or two decades. */
+    perrow?: "2" | "3" | "4" | "5";
     /** What a cell is and what is picked, day by default. A month is written 2026-12, a quarter 2026-Q4, a year 2026 and a decade by its first year, such as 2020. */
     unit?: "day" | "month" | "quarter" | "year" | "decade";
     /** A level above unit, shown to move about by: a press goes down a level, picks nothing and raises view. One of day, month, quarter, year and decade. Bind it to a value the heading button sets, from the view event. Empty or equal to unit, the grid picks. */
@@ -635,7 +732,19 @@ interface BlockElements {
     promptunseen?: 'true' | 'false';
     /** The grid takes the whole width it is given, and its cells share it. */
     fullwidth?: 'true' | 'false';
+    /** A ready pick, such as 2026-12 or, for a range, 2026-12-07/2026-12-13. Each time it is given anew it is picked and shown. Bind it to a value a button such as This month sets, and empty that value on change, so the same button picks again. The page gives only what can be picked. */
+    readypick?: string;
+    /** A second press on the picked day, week or period takes the pick away, and change is raised with an empty start. */
+    unpick?: 'true' | 'false';
+    /** The day of each block in the slot content, in the same order, such as ["2026-12-07", "2026-12-09"]. A day may be named more than once, and holds each of its blocks. */
+    contentdates?: string;
     tap?: "compact" | "roomy";
+    /** The size of the days' numbers, and of the months, quarters and years where those are picked. */
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    /** The size of the names of the weekdays. */
+    headsize?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    /** Why what is picked is wrong, such as "Choose a day after today". While it has words they are shown under the grid, read out, and the grid is marked invalid. Give none when the pick is right. */
+    error?: string;
     /** What the first quarter's cell says, such as "Q1". Left out, its months are written. */
     firstquarter?: string;
     /** The same for the second quarter. */
@@ -656,7 +765,7 @@ interface BlockElements {
     onmonth?: (event: CustomEvent<{ month: string; previous: string; next: string; year: string; monthofyear: string; title: string; above: string }>) => void;
     onview?: (event: CustomEvent<{ view: string; month: string }>) => void;
   }>;
-  /** A value picked round a circle: an angle, or an hour or minute on a clock face. The arrow keys, Home, End, Page Up and Page Down move it, a press on the face sets it, and the thumb can be dragged round. Use slider for a value on a straight line, colour-area with shape ring for a hue, and time-field for a time in a form, which a phone shows its own picker for. */
+  /** A value picked round a circle: an angle, or an hour or minute on a clock face. The arrow keys, Home, End, Page Up and Page Down move it, a press on the face sets it, and the thumb can be dragged round. change is raised as the value moves, and done once a press or drag on the face is let go, or Enter or Space is pressed on a clock face, so a page can move from hours to minutes there and not at the first arrow key. Use slider for a value on a straight line, colour-area with shape ring for a hue, and time-field for a time in a form, which a phone shows its own picker for. */
   "ir-dial": BlockElement<{
     /** The name of the field on the page. A field-label, field-hint or field-error with the same "for" is tied to it. */
     field: string;
@@ -680,12 +789,17 @@ interface BlockElements {
     disabled?: 'true' | 'false';
     /** The value is shown and read, and cannot be changed. */
     readonly?: 'true' | 'false';
+    /** On a ring, words or numbers written inside it at their own values. A screen reader hears a mark's words after the number. */
+    marks?: string;
     width?: "icon" | "avatar" | "thumb" | "card" | "full" | "logo" | "headshot";
     /** What a screen reader says for the dial, such as "Hour" or "Angle". */
     label: string;
+    /** The value with its unit or its words, with {value} where the number goes, such as "{value} degrees". It is said by a screen reader, and written in the middle with showvalue. */
+    valuewords?: string;
     /** Why the control is disabled. Shown beside it and read out with it. */
     reason?: string;
     onchange?: (event: CustomEvent<{ value: number }>) => void;
+    ondone?: (event: CustomEvent<{ value: number }>) => void;
   }>;
   /** Words that open to show more. The browser's own details and summary, so it works with the keyboard and a screen reader and needs no script. How it looks (its words, its room, its arrow and which way it points, and whether a stack of them is raised) is the brand's, in the --disclosure-* settings. For an arrow that points right while closed and down while open, the brand sets --disclosure-arrow-turn to -90deg and --disclosure-arrow-open-turn to 0deg. */
   "ir-disclosure": BlockElement<{
@@ -701,8 +815,16 @@ interface BlockElements {
     rank?: "2" | "3" | "4";
     /** Which side of the words the arrow is on. The default is the end. */
     arrowplace?: "start" | "end";
-    /** Filled fills the open part with the brand's --disclosure-filled-surface. Nested draws the open words in --disclosure-nested-tone and what opens on --disclosure-nested-surface, as a section of a side menu does. The default is plain. */
-    look?: "plain" | "filled" | "nested";
+    /** Filled fills the open part with the brand's --disclosure-filled-surface. Nested draws the open words in --disclosure-nested-tone and what opens on --disclosure-nested-surface, as a section of a side menu does. Filled-summary fills the summary alone while open, in --disclosure-filled-surface, and leaves what opens as it is. The default is plain. */
+    look?: "plain" | "filled" | "nested" | "filled-summary";
+    /** How this one's arrow turns, in place of the brand's turns: flip points down while closed and up while open, side points to the reading end while closed and down while open, and none does not turn. */
+    arrowturn?: "flip" | "side" | "none";
+    /** An icon in place of the arrow while it is closed, by name from the brand's icon set, such as add. Give collapseicon with it. Neither turns. */
+    expandicon?: string;
+    /** The icon in place of the arrow while it is open, such as remove. */
+    collapseicon?: string;
+    /** The room between the words and the arrow, as a step of the space scale. */
+    arrowgap?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
     /** With true what opens is a region named by the button, so a screen reader can move to it. It needs a rank. Use it for a few parts, since many regions make moving by them slow. */
     region?: 'true' | 'false';
     /** With true a press does not close it while it is open, as in a group where one part is always open. Its button says it is unavailable and reads the reason. Another of its group still takes its place. It needs a rank and a reason. */
@@ -737,7 +859,7 @@ interface BlockElements {
     /** The address framed: https: on a host in frameHosts in inregister.json. */
     src: string;
     ratio?: "square" | "wide" | "classic" | "tall" | "portrait" | "logo";
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
     boxwidth?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "full";
     boxheight?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "full";
     /** Its scripts run, with its own site's storage. Most maps and players need this. */
@@ -755,7 +877,7 @@ interface BlockElements {
   "ir-field-error": BlockElement<{
     /** The "field" setting of the field this belongs to. */
     for: string;
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     /** No symbol before the words. The words must then say what is wrong, since they are the sign beside the colour. */
     iconunseen?: 'true' | 'false';
     /** Says nothing until the form is sent and the browser finds the field wrong, then shows these words, or the browser's own when there are none, in place of the browser's bubble. The first field that is wrong takes focus. For errors under their fields with no list above them. */
@@ -765,7 +887,7 @@ interface BlockElements {
   }>;
   /** A set of fields that belong together, with a title. */
   "ir-field-group": BlockElement<{
-    labelsize?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    labelsize?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     labelweight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
     labeltone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     /** The name of the set on the page. A field-hint or field-error with the same "for" is the whole set's, and an error marks every field in it as not valid. */
@@ -791,7 +913,9 @@ interface BlockElements {
   "ir-field-hint": BlockElement<{
     /** The "field" setting of the field this belongs to. */
     for: string;
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    /** The colour of the hint's words. */
+    tone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     /** The help. */
     text: string;
   }>;
@@ -801,10 +925,12 @@ interface BlockElements {
     for: string;
     /** The field it names must be filled in, so the brand's required mark is drawn after the words (--required-mark). Set it with required on the field: the field is what a screen reader hears it from. */
     required?: 'true' | 'false';
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
     face?: "body" | "heading" | "code" | "display";
     tone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
+    /** How far apart the lines of words are. */
+    leading?: "tight" | "snug" | "snug-plus" | "normal" | "normal-plus" | "loose";
     align?: "start" | "center" | "end";
     /** The words are read aloud by a screen reader and not drawn, for a control that a person knows by its look, such as an icon or a slider with nothing beside it. The words are still required. */
     unseen?: 'true' | 'false';
@@ -817,6 +943,8 @@ interface BlockElements {
   "ir-figure": BlockElement<{
     /** The caption. */
     caption: string;
+    /** Words in a heavier weight after the caption, such as the name in "Photo by" and a name. */
+    captiontail?: string;
     /** Words in a heavier weight before the caption, such as who made the picture. */
     captionlead?: string;
   }>;
@@ -841,9 +969,11 @@ interface BlockElements {
     /** How it is drawn. Field, the default, is the browser's own file control. Plain is the same with its button drawn as plain words. Button draws a button with the button words in its place. Box draws a text field with the placeholder words until a file is chosen. Area draws a large dashed area with the button words and the hint, and a press anywhere in it opens the chooser. It still is the file control in each, so a press, Enter and Space open the chooser. */
     drawn?: "field" | "plain" | "button" | "box" | "area";
     emphasis?: "primary" | "secondary" | "quiet" | "danger" | "success" | "warning" | "text";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     /** An icon before the words, by name from the brand's icon set. It is hidden from a screen reader. Only with drawn set to button, box or area. */
     icon?: string;
+    /** How large the symbol is, as a step of the icon scale. */
+    iconsize?: "tiny" | "small" | "small-5" | "small-75" | "regular" | "regular-5" | "large" | "huge";
     icontone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     /** With an icon, only the icon shows, such as a paperclip to attach a file. The button words stay required: they are the control's name. */
     iconalone?: 'true' | 'false';
@@ -900,10 +1030,10 @@ interface BlockElements {
     onchange?: (event: CustomEvent<{ value: string; stops: { at: number; colour: string; key: string }[]; key: string; colour: string; more: { at: number; colour: string; key: string }[] }>) => void;
     onpick?: (event: CustomEvent<{ value: string; stops: { at: number; colour: string; key: string }[]; key: string; colour: string; more: { at: number; colour: string; key: string }[] }>) => void;
   }>;
-  /** A heading. Rank 1 is the page's own title, and a page has exactly one. The other ranks are for sections. The rank is where it sits in the outline; size, leading and the other looks are how it is drawn, so any rank can wear any step. With an icon, the icon is drawn before its words, in the same tone, and hidden from a screen reader. A pressable heading holds its words in a button. */
+  /** A heading. Rank 1 is the page's own title, and a page has exactly one. The other ranks are for sections. The rank is where it sits in the outline; size, leading and the other looks are how it is drawn, so any rank can wear any step. With an icon, the icon is drawn before its words, in the same tone, and hidden from a screen reader. A pressable heading holds its words in a button. A heading whose words are a link holds a link or an outside-link in its link slot and no text: it is heard as one heading holding one link, in the heading's own type, and with cover on that link a press anywhere on the card follows it. */
   "ir-heading": BlockElement<{
     rank?: "1" | "2" | "3" | "4" | "5" | "6";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure" | `${string} ${string}`;
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure" | `${string} ${string}`;
     weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
     face?: "body" | "heading" | "code" | "display";
     tone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
@@ -923,13 +1053,19 @@ interface BlockElements {
     pressable?: 'true' | 'false';
     /** The button covers the card it sits in, so a press anywhere on the card presses it. Other controls in the card can still be pressed on their own. */
     cover?: 'true' | 'false';
-    /** The words of the heading. */
-    text: string;
+    /** The words of the heading. Left out only where the link slot holds a link, whose label is then the heading's words. */
+    text?: string;
     onpress?: (event: CustomEvent<unknown>) => void;
   }>;
   /** Marks words as found or important. With find or terms it draws a whole text and marks only what is found in it, as one paragraph that wraps. */
   "ir-highlight": BlockElement<{
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    /** A colour of its own for each of terms, in the same order. A term with none takes wash. */
+    washes?: string;
+    /** Finds a word whether it is written with its accents or without, so cafe finds the word with an accent too. */
+    noaccents?: 'true' | 'false';
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    /** How far apart the lines of words are. */
+    leading?: "tight" | "snug" | "snug-plus" | "normal" | "normal-plus" | "loose";
     wash?: "muted" | "danger" | "clear" | "action" | "success" | "warning" | "scrim" | "solid" | "info" | "pale" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8" | "faint" | "success-solid" | "warning-solid" | "danger-solid" | "info-solid" | "secondary-solid";
     /** A phrase to find in the text, without regard to capitals. The whole text is drawn and each place it stands is marked. */
     find?: string;
@@ -946,7 +1082,7 @@ interface BlockElements {
     name?: string;
     /** Draws the symbol in the colour of a message's tone, a brand setting. With no name it draws the tone's own symbol, so a tone never rests on colour alone. Left out, or none, the symbol is in the colour of the words around it, and a name is needed (IR173). */
     tone?: "none" | "info" | "success" | "warning" | "danger";
-    iconsize?: "tiny" | "small" | "regular" | "large" | "huge";
+    iconsize?: "tiny" | "small" | "small-5" | "small-75" | "regular" | "regular-5" | "large" | "huge";
     icontone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     /** Draws the symbol in a soft square or circle, in the brand's avatar shape. For a symbol that leads a message, a figure or an empty page. wash fills it with a tint or, with solid, one flat fill of the action colour (action follows the brand's action wash, which may run to a second colour), fill with a full data colour, and the frame's size is the brand's --icon-frame-size. */
     framed?: 'true' | 'false';
@@ -954,7 +1090,7 @@ interface BlockElements {
     fill?: "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     /** What the icon does when the card it sits in is hovered or something in it has focus. With nudge it slides a little toward the reading end, by the brand's nudge, as an arrow does. With action it takes the action colour. The move does not run for a person who asked for less motion. The default is none. */
     cardhover?: "none" | "nudge" | "action";
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
     thickness?: "hairline" | "thin" | "regular" | "thick" | "heavy";
     /** Draws the symbol turned by that much. The default is none. */
     turn?: "none" | "quarter" | "half" | "three-quarters";
@@ -975,13 +1111,15 @@ interface BlockElements {
     stretch?: 'true' | 'false';
     /** With true the picture is drawn half seen, such as a file still being sent. Say the same in words beside it, since a faded look alone is not heard. */
     faded?: 'true' | 'false';
-    /** Draws the picture turned a quarter to the right, half way round or three quarters round, such as by a button in a full view. The room it keeps does not turn, so a quarter turn needs a ratio, with a square one and fit contain for a picture that stays whole. */
+    /** Draws the picture turned a quarter to the right, half way round or three quarters round, such as by a button in a full view. The room it keeps does not turn, so a quarter turn needs a ratio: the turned picture stays inside that shape, with fit contain for a picture that stays whole. */
     turn?: "none" | "quarter" | "half" | "three-quarters";
     /** Mirrors what is drawn, side to side, top to bottom or both. */
     flip?: "across" | "down" | "both";
     ratio?: "square" | "wide" | "classic" | "tall" | "portrait" | "logo";
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
     width?: "icon" | "avatar" | "thumb" | "card" | "full" | "logo" | "headshot";
+    /** Draws the picture as a square at a step of the icon scale, such as a small flag. */
+    iconsize?: "tiny" | "small" | "small-5" | "small-75" | "regular" | "regular-5" | "large" | "huge";
     maxheight?: "short" | "regular" | "tall";
     /** Where the picture sits in its box. A picture with a ratio, a width or a height cap is placed inside its frame, such as top for a screenshot cut from the top. A picture that keeps its own shape moves to the start, middle or end of its line, such as end for a logo in a corner. Start and end follow the reading direction. */
     place?: "center" | "top" | "bottom" | "start" | "end" | "top-start" | "top-end" | "bottom-start" | "bottom-end";
@@ -1002,21 +1140,21 @@ interface BlockElements {
   /** A word or two of code inside a sentence. */
   "ir-inline-code": BlockElement<{
     weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     wash?: "muted" | "danger" | "clear" | "action" | "success" | "warning" | "scrim" | "solid" | "info" | "pale" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8" | "faint" | "success-solid" | "warning-solid" | "danger-solid" | "info-solid" | "secondary-solid";
     /** The code to show. */
     code: string;
   }>;
   /** A keyboard key, such as Enter. */
   "ir-key": BlockElement<{
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     face?: "body" | "heading" | "code" | "display";
     weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
     tone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     wash?: "muted" | "danger" | "clear" | "action" | "success" | "warning" | "scrim" | "solid" | "info" | "pale" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8" | "faint" | "success-solid" | "warning-solid" | "danger-solid" | "info-solid" | "secondary-solid";
     /** With wash, draws a thin edge in the colour that matches it (--wash-<step>-edge), or in the line colour for a wash with none. */
     washedge?: 'true' | 'false';
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
     /** Whether the key has its raised edge. None, for a flat chip, needs a wash. Line is the default. */
     edge?: "line" | "none";
     /** A symbol drawn before the words, by name from the brand's icon set. */
@@ -1047,7 +1185,7 @@ interface BlockElements {
   "ir-link": BlockElement<{
     /** The route of the page to go to. */
     to: string;
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
     face?: "body" | "heading" | "code" | "display";
     tone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
@@ -1071,7 +1209,7 @@ interface BlockElements {
     iconalone?: 'true' | 'false';
     /** The icon drawn in place of icon while the link is the current one (aria-current), by name from the brand's icon set, such as the filled form of the same symbol. Give it with icon. */
     currenticon?: string;
-    iconsize?: "tiny" | "small" | "regular" | "large" | "huge";
+    iconsize?: "tiny" | "small" | "small-5" | "small-75" | "regular" | "regular-5" | "large" | "huge";
     icontone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     /** A count shown in a badge at the end of the link, or right after its words as badgeplace says, such as unread messages beside an item of a side navigation. Give badgelabel with it: the link is heard as its words, the count and those words, such as "Inbox 3 unread". With 0 nothing is shown. */
     badgecount?: number | `${number}`;
@@ -1079,14 +1217,14 @@ interface BlockElements {
     badgeplace?: "end" | "words" | "start";
     badgetone?: "muted" | "danger" | "clear" | "action" | "success" | "warning" | "scrim" | "solid" | "info" | "pale" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8" | "faint" | "success-solid" | "warning-solid" | "danger-solid" | "info-solid" | "secondary-solid";
     tap?: "compact" | "roomy";
-    /** How tall the link is. Tap keeps the tap height. Words makes it only as tall as its words, such as a name in a long table whose rows should not grow. That may be under 24px: WCAG 2.2 allows it only when a 24px circle round it touches no other target (2.5.8), and the WCAG gate measures that on every page. Tap is the default. */
+    /** How tall the link is. Tap keeps the tap height. Words makes it only as tall as its words, such as a name in a long table whose rows should not grow. Where its line is under 24px, unseen room above and below keeps other targets out of reach, as WCAG 2.2 asks (2.5.8). Tap is the default. */
     reach?: "tap" | "words";
     /** The link cannot be followed. It is still said as a link, stays in the Tab order and says why, in its reason. */
     disabled?: 'true' | 'false';
-    /** Whether a line stands under the words: always (line, the default), only under a pointer and the keyboard (hover), or never (none). Hover and none need a bold or heavy weight, so the link is still marked by more than colour (WCAG 1.4.1). */
+    /** Whether a line stands under the words: always (line, the default), only under a pointer and the keyboard (hover), or never (none). A link that stands alone, such as a card's title or a link of a navigation, may drop its line. Among words on one line, such as beside a text in a row, it keeps it unless its weight is bold or heavy (WCAG 1.4.1, IR197). */
     underline?: "line" | "hover" | "none";
-    /** How the current one (aria-current) is marked: bar, a bar down its start edge; line, a line under it; fill, a fill and heavier words. Each takes the colours of a navigation's current item. */
-    currentmark?: "bar" | "line" | "fill";
+    /** How the current one (aria-current) is marked: bar, a bar down its start edge; line, a line under it, at the foot of the link; underline, a line under the words themselves; beside, a bar before the link, outside it; fill, a fill and heavier words; solid, the action colour filled behind the words. The brand's --current-mark-width says how thick a line or bar is, and --current-mark-offset how far underline and beside stand from the words. Each takes the colours of a navigation's current item. */
+    currentmark?: "bar" | "line" | "fill" | "solid" | "underline" | "beside";
     /** A fuller name a screen reader says in place of the words shown, such as "Read more about pricing" on a button that shows "Read more". It must hold those words, so a person who speaks to their computer can say what they see. */
     spokenlabel?: string;
     /** A second line under the words, such as what a plan holds. It is read after the name, as the control's description. */
@@ -1106,11 +1244,13 @@ interface BlockElements {
     controlsize?: "small" | "large";
     /** How the items are drawn: one under another with a bullet, with a number or with nothing, or inline, in one line that wraps, with the separator between them. With inline-numbered the items run on in one line that wraps, each with its number before it. The default is bullets. */
     kind?: "bullets" | "numbered" | "bare" | "inline" | "inline-numbered";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     leading?: "tight" | "snug" | "snug-plus" | "normal" | "normal-plus" | "loose" | `${string} ${string}`;
     markertone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     separatortone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     tracking?: "tight" | "normal" | "wide" | "wide-plus" | "wider";
+    /** How heavy the words are. */
+    weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
     /** A look for the blocks placed in it, from a closed list (0055). With trail it is the way back up from a page: the items run on in one line, small and muted, the page being shown darker, with the brand's next symbol between two items, or the words of separator when the use gives them, which a screen reader skips. With pages it is links to the pages of a long list: square ghost links in one line that wraps, the page being shown with an edge in the text colour and semibold, a first link that is not a number with the brand's back symbol before its words and a last one with the next symbol after them. With steps it is the steps of a task, and every item is a button: one line that wraps with a short line between two steps, each button saying its number in a ring before its words, the ring of the current step filled, and a button told it is done showing the check in place of its number. Every value is a brand setting. The default is none. */
     look?: "none" | "trail" | "pages" | "steps";
     /** With the pages look, what a link to the page before or after shows. With icon-only only its symbol is seen, and with icon-only-narrow only below the small screen size. Its words are still required and a screen reader still reads them, so the link keeps its name. Words is the default. */
@@ -1119,6 +1259,8 @@ interface BlockElements {
     /** A part that names the list, as @handle.name, such as the heading over a group of links. A screen reader says that name with the list. */
     labelledby?: string;
     gap?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
+    /** The room above and below each part, as a step of the space scale. */
+    itempadding?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
     /** The shape of a bullet. The default is disc. */
     marker?: "disc" | "circle" | "square";
     /** With kind numbered, the number of the first item. */
@@ -1127,6 +1269,8 @@ interface BlockElements {
     reversed?: 'true' | 'false';
     /** With look steps, how large the ring round each number is. The default is small, the badge's height. */
     markersize?: "small" | "regular" | "large";
+    /** With look steps, what stands before each step's words: its number in a ring, the default, or a small dot, filled for the current step. A done step still shows the check. */
+    stepmarker?: "number" | "dot";
     /** With look steps, where each step's words sit. The default is beside its number. */
     labelplace?: "beside" | "below";
     /** With look steps, the list takes the whole width and the lines between the steps fill the room. */
@@ -1135,6 +1279,10 @@ interface BlockElements {
     thickness?: "hairline" | "thin" | "regular" | "thick" | "heavy";
     /** With look steps, what happens when the steps do not fit on one line. Wrap, the default, puts them on a second line. Scroll keeps them on one line that scrolls sideways. */
     overflow?: "wrap" | "scroll";
+    /** How round the page links and buttons are, with the pages look. */
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    /** With the pages look, every page link or button has an edge in the line colour, such as a row of outlined pages. The brand's --pages-edge is drawn where it sets one. The current page keeps its own edge. */
+    pageframe?: 'true' | 'false';
     /** With look steps, the steps share the width of the list, and the line between two takes what their words leave. */
     equal?: 'true' | 'false';
     /** With kind bare, the items stand in a grid this many across, such as a grid of pictures. A screen reader still hears one list and how many items it has. */
@@ -1146,6 +1294,8 @@ interface BlockElements {
   "ir-masonry": BlockElement<{
     /** How many columns, written the Tailwind way. Follows the screen ("1 md:2 xl:3"), the nearest container ("1 @md:2"), or a container named in the page or a composite ("1 @3xl/page:2"). */
     columns: string;
+    /** With true a screen reader hears it as a list, each block one of its items, such as a wall of pictures. Give it blocks that have no role of their own, such as pictures, cards or stacks. */
+    list?: 'true' | 'false';
     gap?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8" | `${string} ${string}`;
     /** Where the next block goes: in the column that ends highest, or in the next column along. Down fills the first column, then the next, so the order reads down each column. */
     fill?: "shortest" | "in-turn" | "down";
@@ -1162,7 +1312,7 @@ interface BlockElements {
   }>;
   /** A reading within a known range, such as storage used. */
   "ir-meter": BlockElement<{
-    value: number | `${number}`;
+    value?: number | `${number}`;
     min?: number | `${number}`;
     max?: number | `${number}`;
     /** Below this the reading counts as low. */
@@ -1177,7 +1327,7 @@ interface BlockElements {
     width?: "icon" | "avatar" | "thumb" | "card" | "full" | "logo" | "headshot";
     tone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     thickness?: "hairline" | "thin" | "regular" | "thick" | "heavy";
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
     /** What is under the value. The brand's line colour, the default, a pale share of the value's own colour, or, on a ring or an arc, nothing. */
     track?: "line" | "pale" | "none";
     /** How a bar's fill is drawn. Flat, the default, diagonal stripes, or a still gloss. A meter is a reading, so nothing on it moves. */
@@ -1189,7 +1339,7 @@ interface BlockElements {
     sections?: string;
     /** How far round an arc goes, the same each side of the top: a half circle, the default, 220 degrees or 270. */
     sweep?: "half" | "wide" | "three-quarters";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
     numbertone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     /** Where the words sit in an arc: at its foot, the default, or in its middle. */
@@ -1201,8 +1351,10 @@ interface BlockElements {
   }>;
   /** A field for a number. An iPhone zooms the page in when a person enters a field whose words are under 16px, so where size is smaller on a wide screen keep 16px on a phone, such as "lede md:small"; the check warns (IR535). */
   "ir-number-field": BlockElement<{
-    /** Where the field's own label sits. Above is the default. Inside draws it as a floating label in the field's box, which lifts onto the border while the field has focus or something in it. Raised keeps it on the border. It needs the label words. Within is inside with the label lifted over the typed words, in the box and not on its border, as a filled or underlined field wants it. */
-    labelplace?: "above" | "inside" | "raised" | "within";
+    /** The colour of the field's own label. */
+    labeltone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
+    /** Where the field's own label sits. Above is the default. Beside puts it at the field's side, as wide as the brand's --field-label-width so the fields of a form line up, and above it by itself where there is no room for both. Inside draws it as a floating label in the field's box, which lifts onto the border while the field has focus or something in it. Raised keeps it on the border. It needs the label words. Within is inside with the label lifted over the typed words, in the box and not on its border, as a filled or underlined field wants it. */
+    labelplace?: "above" | "beside" | "inside" | "raised" | "within";
     /** The name of the field on the page. A field-label, field-hint or field-error with the same "for" is tied to it. */
     field: string;
     /** The name the value is sent under. */
@@ -1217,8 +1369,10 @@ interface BlockElements {
     disabled?: 'true' | 'false';
     face?: "body" | "heading" | "code" | "display";
     tap?: "compact" | "roomy";
+    /** The room at the two sides inside the field, as a step of the space scale. */
+    fieldpadding?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
     maxwidth?: "tiny" | "short" | "narrow" | "regular" | "wide" | "full";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure" | `${string} ${string}`;
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure" | `${string} ${string}`;
     /** The field takes its whole maxwidth step in a row too, such as a 250px filter beside a button. Without it a field in a row is only as wide as what it holds, and maxwidth is only the most it may be. It still gets narrower where the row does. */
     fullwidth?: 'true' | 'false';
     /** This field's own look, in place of the brand's. Outlined has a line all round, filled has the brand's --field-filled-surface and a line under it, underlined has only the line under it. */
@@ -1236,7 +1390,7 @@ interface BlockElements {
     description?: string;
     onchange?: (event: CustomEvent<{ value: number }>) => void;
   }>;
-  /** One choice inside a select, a list of suggestions, a listbox or a combobox. In a select or a list of suggestions it is not shown: the block that holds it draws the choice. In a listbox or a combobox it is a row: the words typed so far are drawn heavier, and a chosen one has a tick. A row may hold an icon and a second line. A disabled one is still reached and read, cannot be chosen, and says why in the row. A title over a group of them is a text placed first in an option-group: it is not counted as a choice. */
+  /** One choice inside a select, a list of suggestions, a listbox or a combobox. In a select or a list of suggestions it is not shown: the block that holds it draws the choice. In a listbox or a combobox it is a row: the words typed so far are drawn heavier, and a chosen one has a tick. A row may hold an icon and a second line. With blocks in content, a row a site draws itself, such as a picture beside two lines: they are only looked at, and the label and description are still what a screen reader says, what is typed is matched against and what a field is given, so say in them what the row shows. Nothing in content can be pressed. A disabled one is still reached and read, cannot be chosen, and says why in the row. A title over a group of them is a text placed first in an option-group: it is not counted as a choice. */
   "ir-option": BlockElement<{
     /** What is sent when this choice is picked. */
     value: string;
@@ -1246,7 +1400,11 @@ interface BlockElements {
     hintlook?: "words" | "key";
     /** A hairline is drawn above this row when another row comes before it, in a list with the options look. Give it to every row for rules between them. */
     ruled?: 'true' | 'false';
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    /** The room between the letters, as a step of the tracking scale. */
+    tracking?: "tight" | "normal" | "wide" | "wide-plus" | "wider";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    /** How heavy the words are. */
+    weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
     /** The choice cannot be picked. It is still reached with the arrow keys and read, and says why in its reason. In a select, the browser's list shows the reason after the words. */
     disabled?: 'true' | 'false';
     /** What the choice says. */
@@ -1263,6 +1421,8 @@ interface BlockElements {
     /** Whether the options stand one under another (column) or side by side, wrapping when there is no room (row). The default is column. */
     direction?: "column" | "row";
     gap?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
+    /** A line over the group, in the brand's rule width and line colour, with a little room under it. It parts one group from the one before, so leave it off the first. */
+    ruleabove?: 'true' | 'false';
     /** The name of the group. A screen reader says it when focus first enters the group. */
     label: string;
   }>;
@@ -1280,36 +1440,46 @@ interface BlockElements {
     /** Where words that wrap sit. Start sets them at the start, with the icon beside their first line. Center is the default and draws the link as it always was. */
     align?: "center" | "start";
     tone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
+    /** The edge drawn round it. */
+    outline?: "none" | "faint" | "strong" | "tone";
+    /** Keeps the brand's own button colours on a washed, dark or picture ground, such as a black button on a red card, where the button would otherwise take the ground's words and fill. It draws no ring of the ground's words round itself. The check refuses it where its words cannot be read there (IR528). With the button look. */
+    ownlook?: 'true' | 'false';
     /** Asks the browser to save the file rather than show it. Browsers only do this for files on the same site. */
     download?: 'true' | 'false';
     /** Whether a link that opens a new window draws the brand's new window symbol after its words. A screen reader hears the newwindowlabel words either way. With none, a person who can see is not told, so say it in the words or around the link where that matters. The default is show. */
     newwindowmark?: "show" | "none";
     /** Where the link opens. Here, the default, is this window. New is a new window or tab: the link carries rel noopener noreferrer, a screen reader hears the newwindowlabel words after its name, and a block that shows icons draws the brand's new window symbol after its words. It needs newwindowlabel. */
     opens?: "here" | "new";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
+    /** The room between the letters, as a step of the tracking scale. */
+    tracking?: "tight" | "normal" | "wide" | "wide-plus" | "wider";
     face?: "body" | "heading" | "code" | "display";
     /** How the letters are drawn. The words stay as written for a screen reader. */
     case?: "none" | "upper" | "lower" | "title";
-    /** Whether the link look has a line under its words: always (line, the default), only under a pointer and the keyboard (hover), or never (none). Hover and none need a bold or heavy weight, so the link is still marked by more than colour (WCAG 1.4.1). The button look has no line. */
+    /** Whether a line stands under the words: always (line, the default), only under a pointer and the keyboard (hover), or never (none). A link that stands alone, such as a card's title or a link of a navigation, may drop its line. Among words on one line, such as beside a text in a row, it keeps it unless its weight is bold or heavy (WCAG 1.4.1, IR197). The button look has no line. */
     underline?: "line" | "hover" | "none";
     /** An icon drawn beside the label, by name from the brand's icon set. It is hidden from a screen reader, which reads the label. */
     icon?: string;
     /** Which side of the label the icon is drawn on. Start is the default. An arrow at the end turns round in a language read right to left. */
     iconplace?: "start" | "end";
-    iconsize?: "tiny" | "small" | "regular" | "large" | "huge";
+    iconsize?: "tiny" | "small" | "small-5" | "small-75" | "regular" | "regular-5" | "large" | "huge";
     icontone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     /** With icon-only only the icon is seen. The words are still required, and a screen reader still reads them, so the link keeps its name. The link stays the brand's tap size. Words is the default. */
     show?: "words" | "icon-only";
     /** With the button look, shows only the icon, in the frame a button's iconframe draws; the label stays as the name a screen reader says. square is at least the tap size each way, so it is a circle where its corners are round. padded is the tap height with room to the sides. Use it for a button that is a shape round an icon, such as a round one in a corner. For an icon with no frame of its own, use show icon-only. */
     iconframe?: "square" | "padded";
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
     /** The link covers the card it sits in, so a press anywhere on the card follows it. Other controls in the card can still be pressed on their own. Give a card one link set to cover at most. */
     cover?: 'true' | 'false';
     /** What the link does when the card it sits in is hovered or something in it has focus. With nudge it slides a little toward the reading end, by the brand's nudge. With action its words take the action colour. The move does not run for a person who asked for less motion. The default is none. */
     cardhover?: "none" | "nudge" | "action";
+    /** This link is where the person is, such as a page this site serves that has no page in the definition. It is said as the current page (aria-current) and marked as currentmark says. */
+    current?: 'true' | 'false';
+    /** How the current link is marked, as on link. Line is the default where current is true. */
+    currentmark?: "bar" | "line" | "fill" | "solid" | "underline" | "beside";
     leading?: "tight" | "snug" | "snug-plus" | "normal" | "normal-plus" | "loose" | `${string} ${string}`;
-    /** How tall the link is. Tap keeps the tap height. Words makes it only as tall as its words, such as a name in a long table whose rows should not grow. That may be under 24px: WCAG 2.2 allows it only when a 24px circle round it touches no other target (2.5.8), and the WCAG gate measures that on every page. Tap is the default. */
+    /** How tall the link is. Tap keeps the tap height. Words makes it only as tall as its words, such as a name in a long table whose rows should not grow. Where its line is under 24px, unseen room above and below keeps other targets out of reach, as WCAG 2.2 asks (2.5.8). Tap is the default. */
     reach?: "tap" | "words";
     tap?: "compact" | "roomy";
     /** The link cannot be followed. It is still said as a link, stays in the Tab order and says why, in its reason. */
@@ -1324,31 +1494,39 @@ interface BlockElements {
     spokenlabel?: string;
     onpress?: (event: CustomEvent<Record<string, unknown>>) => void;
   }>;
-  /** The browser's own modal window, drawn once and kept, with three parts for what it holds: a top, a body and a footer. It does only what the browser does: while open, the page behind it is out of reach, unless modal is false, and Escape closes it. It holds no open state of its own: the overlay stack does. Give it a handle, and it registers into the stack by that handle; the page opens it with { "open": "<handle>" }, and it asks the stack to close itself when the browser closes it, when it is dismissed, or on { "close": "<handle>" }. A second overlay opens on top of it only when marked stacking, such as a confirm. It has no title or close button of its own: put them in its top, and name it with a label, or with labelledby pointing at the handle of a heading inside it, and describe it with describedby pointing at the words that say more. It may be an alert window, for a question that must be answered, and may put first focus in its body, in its footer or on itself. When it holds more than fits, either the whole window scrolls with its top and footer stuck to its edges, or only its body scrolls, as a region the keyboard reaches; a fade at the end of what scrolls shows there is more, until it is scrolled to the end. A top or footer with nothing in it takes no room. Each part takes the padding step all round, and less where two parts meet. It may send every set of tabs inside back to its first tab each time it opens. It may stand against one side of the screen, come in by a named motion, and be drawn on a step of the surface scale. Its width is a step of the panel scale, its height a step of the panel height scale, its words a step of the size scale, its padding a step of the space scale, its corners a step of the radius scale, its edge one of a few named edges, and the page behind it may be blurred by a step of the blur scale. It moves in and out with the brand's motion, and stays still for a person who asked for less. A site's code opens and closes it by the same handle: overlayStack().open('<handle>') and .close('<handle>'). */
+  /** The browser's own modal window, drawn once and kept, with three parts for what it holds: a top, a body and a footer. It does only what the browser does: while open, the page behind it is out of reach, unless modal is false, and Escape closes it. It holds no open state of its own: the overlay stack does. Give it a handle, and it registers into the stack by that handle; the page opens it with { "open": "<handle>" }, and it asks the stack to close itself when the browser closes it, when it is dismissed, or on { "close": "<handle>" }. A second overlay opens on top of it only when marked stacking, such as a confirm. It has no title or close button of its own: put them in its top, or a close button in its corner slot, which stands in the top corner of the screen at the reading end, outside the window, on the scrim so it is always readable, still inside the window for the keyboard, and name it with a label, or with labelledby pointing at the handle of a heading inside it, and describe it with describedby pointing at the words that say more. It may be an alert window, for a question that must be answered, and may put first focus in its body, in its footer or on itself. When it holds more than fits, either the whole window scrolls with its top and footer stuck to its edges, or only its body scrolls, as a region the keyboard reaches; a fade at the end of what scrolls shows there is more, until it is scrolled to the end. A top or footer with nothing in it takes no room. Each part takes the padding step all round, and less where two parts meet. It may send every set of tabs inside back to its first tab each time it opens. It may stand against one side of the screen, come in by a named motion, and be drawn on a step of the surface scale. Its width is a step of the panel scale, its height a step of the panel height scale, its words a step of the size scale, its padding a step of the space scale, its corners a step of the radius scale, its edge one of a few named edges, and the page behind it may be blurred by a step of the blur scale. It moves in and out with the brand's motion, and stays still for a person who asked for less. A site's code opens and closes it by the same handle: overlayStack().open('<handle>') and .close('<handle>'). */
   "ir-overlay": BlockElement<{
-    /** Where a window with no side stands: the middle of the screen, or near its top, the brand's panel margin below the edge, at its own width. The default is center. */
-    place?: "center" | "top";
+    /** Where a window with no side stands: the middle of the screen, or near its top, the brand's panel margin below the edge, at its own width. An edge or a corner, such as bottom-end, stands it there, the panel margin off each edge it names, start and end following the reading direction. Beside stands beside what opened it, such as a pressed event, and in the middle where there is no room. The default is center. */
+    place?: "center" | "top" | "top-start" | "top-end" | "start" | "end" | "bottom-start" | "bottom" | "bottom-end" | "beside";
     /** With true an overlay on a side stands off the edge by the brand's panel margin, with every corner rounded. */
     float?: 'true' | 'false';
-    /** What covers the page behind it. Dim is the brand's backdrop, solid its backdrop colour with nothing through it, none leaves the page as it is, and scrim covers it with the brand's scrim wash, whose words read on it whatever is behind. The page is out of reach unless modal is false. The default is dim. */
-    backdrop?: "dim" | "solid" | "none" | "scrim";
+    /** What covers the page behind it. Dim is the brand's backdrop, solid its backdrop colour with nothing through it, none leaves the page as it is, and scrim covers it with the brand's scrim wash, whose words read on it whatever is behind. Faint and deep are the dimming at the strength of --dialog-backdrop-cover-faint or --dialog-backdrop-cover-deep, such as a deeper one behind a search window. The page is out of reach unless modal is false. The default is dim. */
+    backdrop?: "dim" | "solid" | "none" | "scrim" | "faint" | "deep";
     /** With false the page behind stays usable: a person reaches it with a pointer, the keyboard and a screen reader, it scrolls, and another window may open. Escape anywhere closes the window, so what it covers can always be seen, and it takes focus back only when it still holds it. Give backdrop none. The default is true. */
     modal?: 'true' | 'false';
     /** With true it has no surface, edge or shadow of its own, so only what it holds shows, such as a spinner or a picture with its tools. It needs the scrim backdrop, and what it holds takes the scrim's words colour. */
     bare?: 'true' | 'false';
     /** With true it moves aside while another window is open over it: a side by the brand's --drawer-push, and a centred one by drawing back a little. */
     giveway?: 'true' | 'false';
+    /** With true, a window on a side that gives way also draws back a little, smaller, as a sheet under another sheet does. A centred one draws back without it. */
+    drawback?: 'true' | 'false';
     /** Whether it is shown. The overlay stack sets it, and a page never does (IR147). Changing it to true opens it as the browser's modal window, and changing it to false closes it. */
     open?: 'true' | 'false';
     width?: "small" | "regular" | "large" | "half" | "full";
     height?: "fit" | "half" | "tall" | "full";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     padding?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8" | `${string} ${string}`;
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
     shadow?: "none" | "low" | "raised" | "floating" | "top";
     /** The edge round it. Card is the brand's card edge and shadow. Line is a thin edge in the brand's line colour. Strong is the card's edge in the brand's strong line colour, with the card's shadow. None draws no edge. The default is card. */
     edge?: "card" | "line" | "strong" | "none";
+    /** Where the edge of an overlay on a side is drawn. All is every side. Page is only the side that faces the page, across from the one it stands on, as a drawer that touches the edge of the screen often has. The default is all. */
+    edgeside?: "all" | "page";
     backdropblur?: "none" | "soft" | "strong";
+    /** The room below the window's top, as a step of the space scale. */
+    toppaddingend?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
+    /** The room at the end of the lines of the window's top, as a step of the space scale. */
+    toppaddinginlineend?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
     /** The id of the heading inside that names it, by that heading's handle: "@handle.title". Give this or a label (IR149). */
     labelledby?: string;
     /** The id of the words inside that describe it, by their handle: "@handle.description". A screen reader says them after its name. Words that are not drawn leave it undescribed. */
@@ -1357,6 +1535,8 @@ interface BlockElements {
     alert?: 'true' | 'false';
     /** Where focus goes as it opens. Start is the first thing in it, the browser's own way. Body and footer are the first thing to press in that part, such as the first field, or the answer a person is most likely to give. Window is the window itself, so a screen reader starts at its title. The default is start. */
     firstfocus?: "start" | "body" | "footer" | "window";
+    /** With true, when focus goes to a field as it opens, the words already in the field are picked out, so typing takes their place, such as the name in a rename window. The default is false: the words are kept and typing adds to them. */
+    selectfirst?: 'true' | 'false';
     /** With true it is as wide as what it holds, such as a picture shown full size, and never wider or taller than the screen less the brand's fifth space on each side. */
     hug?: 'true' | 'false';
     /** With true the footer is a bar of its own: the brand's --footer-surface under a thin line, with the room all round it, as a row of answers at the foot of a window. Without it the footer has the surface of the window. */
@@ -1382,14 +1562,14 @@ interface BlockElements {
     boxheight?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "full";
     /** The shape: a line of words, a block, a circle, a row as tall as the brand's placeholder height, so a page does not move when its rows arrive, or cover, as large as what it lies over in a layer. The default is line. */
     shape?: "line" | "block" | "circle" | "row" | "cover";
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
     wash?: "muted" | "danger" | "clear" | "action" | "success" | "warning" | "scrim" | "solid" | "info" | "pale" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8" | "faint" | "success-solid" | "warning-solid" | "danger-solid" | "info-solid" | "secondary-solid";
     /** How it shows that something is coming: it fades in and out, the default, a shine sweeps over it, or it stands still. It always stands still for a person who asked for less motion. */
     motion?: "pulse" | "sweep" | "still";
   }>;
   /** A chart: figures drawn as bars, lines, areas and points on one or two axes, as the slices of a whole, round a centre, as a funnel, a pyramid or tiles, as a grid of cells, as shapes on a map or as flows between places. The figures come from the page's content or an answer as rows, and each series names the field it draws. A screen reader gets a table of the same figures. The arrow keys and a pointer give each row's figures. Series differ by pattern, dashes and shape as well as by colour. */
   "ir-plot": BlockElement<{
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     /** The figures, one object for each place along the plot, such as a month. Bind it to the page's content or an answer. */
     rows: string;
     /** The field in each row that names it, such as month. */
@@ -1427,7 +1607,11 @@ interface BlockElements {
     endscale?: "even" | "log";
     /** How much of a row's room its bars take. */
     barwidth?: "thin" | "regular" | "wide";
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    /** With soft, plain bars that lie across are a light tint with a line round them. Each row's name is written where it starts and its figure where it ends, as in a list. */
+    barfill?: "solid" | "soft";
+    /** How tall each row of a plot drawn in rows is, as a step of the space scale. */
+    rowheight?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
     /** The lines behind the marks: at the figures, the default, at the rows, both or none. */
     grid?: "value" | "rows" | "both" | "none";
     /** Which axes are written: along the bottom, up the side, both or neither. */
@@ -1447,7 +1631,7 @@ interface BlockElements {
     keyplace?: "below" | "above";
     /** Which side the key stands to. */
     keyalign?: "start" | "center" | "end";
-    /** Leaves out the key of a grid of cells, whose lines are named beside them. */
+    /** Leaves out the key of a grid of cells, whose lines are named beside them, or of a plot on axes with one series. With more series there the key stays. */
     nokey?: 'true' | 'false';
     /** The note says a row in one line, or with a line for each series. */
     note?: "line" | "list";
@@ -1455,12 +1639,12 @@ interface BlockElements {
     follow?: 'true' | 'false';
     /** A person can narrow and move what is shown, by the buttons in the slots, the keys, a pinch or a drag. */
     zoom?: 'true' | 'false';
-    /** How large a cell is. Fit, the default, fills the room. */
+    /** How large a cell is. Fit, the default, fills the room. With a set size and no minheight, the plot is only as tall as its grid. */
     cellsize?: "fit" | "small" | "regular" | "large";
     /** The room between cells. */
     cellgap?: "none" | "small" | "regular";
-    /** A larger figure is a larger and fuller cell, or, with tint, a fuller cell of the same size with its figure written in it. */
-    shade?: "size" | "tint";
+    /** A larger figure is a larger and fuller cell. With tint, a fuller cell of the same size with its figure written in it. With bands, a cell of the same size with the pattern and strength of its band, which the key says. Every line of the grid then takes the first series' colour. */
+    shade?: "size" | "tint" | "bands";
     /** The field in each row that holds its GeoJSON geometry or feature, for a map. */
     shape?: string;
     /** How a map lays the round earth flat. */
@@ -1469,9 +1653,19 @@ interface BlockElements {
     source?: string;
     /** The field in each row that names where its flow ends. */
     target?: string;
+    /** The room between the letters, as a step of the tracking scale. */
+    tracking?: "tight" | "normal" | "wide" | "wide-plus" | "wider";
+    /** How large each mark in the key is. The default is the size of the key's words. */
+    iconsize?: "tiny" | "small" | "small-5" | "small-75" | "regular" | "regular-5" | "large" | "huge";
     maxwidth?: "tiny" | "short" | "narrow" | "regular" | "wide" | "full";
     /** The field in each row that holds the rows under it, for a sunburst. A row stands for their sum, or for its own figure when that is more. */
     within?: string;
+    /** A line up the side and along the bottom, with a tick at each figure and each label. */
+    axisline?: 'true' | 'false';
+    /** The lines behind the marks are dashed. */
+    griddash?: 'true' | 'false';
+    /** The first and the last row stand on the ends of the axis, as a line over time does. A plot with bars keeps a place for each row. */
+    flush?: 'true' | 'false';
     /** What the chart shows, such as "Sales by month". It names the drawing and the table. Required. */
     label: string;
     /** What series 1 is called, in the key, the note and the table. */
@@ -1509,6 +1703,8 @@ interface BlockElements {
   }>;
   /** How far along a task is, as a bar, a ring or an arc. How thick its line is comes from a thickness step, or the brand setting --meter-height. */
   "ir-progress": BlockElement<{
+    /** On a bar with sections, writes each part's name inside it. A name too long for its part is cut, and a screen reader still hears it whole. */
+    shownames?: 'true' | 'false';
     /** How far it has got. Leave it out when that is not known. */
     value?: number | `${number}`;
     /** The value that means finished. */
@@ -1519,19 +1715,19 @@ interface BlockElements {
     width?: "icon" | "avatar" | "thumb" | "card" | "full" | "logo" | "headshot";
     tone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     thickness?: "hairline" | "thin" | "regular" | "thick" | "heavy";
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
-    /** What is under the value. The brand's line colour, the default, a pale share of the value's own colour, or, on a ring or an arc, nothing. */
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    /** What is under the value. The brand's line colour, the default, a pale share of the value's own colour, or nothing. */
     track?: "line" | "pale" | "none";
     /** How a bar's fill is drawn. Flat, the default, diagonal stripes, stripes that move, a still gloss, or a shine that sweeps along it. Nothing moves for a person who asked for less motion, or once the bar is full. */
     finish?: "flat" | "stripes" | "flowing" | "gloss" | "shine";
     /** The bar stands upright and fills from the bottom. It is as tall as the boxheight step, or the thumbnail's width. */
     upright?: 'true' | 'false';
     boxheight?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "full";
-    /** Parts of a ring or an arc, each in its own colour, on up to four rings, one inside another. The value, when there is one, is a mark across the outer ring. Say in words beside it which colour is which, such as a list, since a colour alone says nothing. */
+    /** Parts of a ring, an arc or a bar, each in its own colour. A ring and an arc take up to four rings, one inside another, and the value, when there is one, is a mark across the outer ring. A bar draws its parts in a row. Say in words beside it which colour is which, such as a list, since a colour alone says nothing. */
     sections?: string;
     /** How far round an arc goes, the same each side of the top: a half circle, the default, 220 degrees or 270. */
     sweep?: "half" | "wide" | "three-quarters";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
     numbertone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     /** Where the words sit in an arc: at its foot, the default, or in its middle. */
@@ -1545,11 +1741,17 @@ interface BlockElements {
     /** Shown in the middle of a ring or an arc, such as the value written out. It is also what a screen reader says for the value. */
     words?: string;
   }>;
-  /** A QR code drawn from a value, such as an address for a phone to open. Put a link to the same address beside it, for a person who cannot scan it. Its dark and light are the brand settings --qr-ink and --qr-paper. */
+  /** A QR code drawn from a value, such as an address for a phone to open. Put a link to the same address beside it, for a person who cannot scan it. Its dark and light are the brand settings --qr-ink and --qr-paper, or a tone for each. For a picture in its middle, use the marked-code recipe. */
   "ir-qr-code": BlockElement<{
     /** What the code holds, such as an address. Up to about 2,300 bytes. */
     value: string;
     boxwidth?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "full";
+    /** How much of the code may be covered or lost and still read: about 7, 15, 25 or 30 in 100. Medium is the default. A picture in the middle needs high. */
+    correction?: "low" | "medium" | "quarter" | "high";
+    /** The colour of the squares. The check holds it readable on the ground. */
+    tone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
+    /** The colour behind the squares. */
+    ground?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     /** Drawn faint and passed over by a screen reader, to stand behind words that say the code is loading, used or out of date. */
     faded?: 'true' | 'false';
     /** What the code is for, such as "Code that opens the ticket". A screen reader hears it. */
@@ -1557,7 +1759,7 @@ interface BlockElements {
   }>;
   /** A quotation, with its source. */
   "ir-quote": BlockElement<{
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     /** The rule down the start side. Action, the default, is in the action colour. Line is in the brand's quiet line colour. None takes it off, such as in a panel that marks the quotation itself. */
     edge?: "action" | "line" | "none";
     weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
@@ -1589,7 +1791,7 @@ interface BlockElements {
     tap?: "compact" | "roomy";
     controlsize?: "small" | "large";
     tone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
     leading?: "tight" | "snug" | "snug-plus" | "normal" | "normal-plus" | "loose";
     tracking?: "tight" | "normal" | "wide" | "wide-plus" | "wider";
@@ -1609,13 +1811,21 @@ interface BlockElements {
     chosenfill?: 'true' | 'false';
     /** A symbol drawn in place of the box, by name from the brand's icon set: empty while off and its filled form, the name with -filled, while on, so the set must hold both. */
     markicon?: string;
-    iconsize?: "tiny" | "small" | "regular" | "large" | "huge";
+    iconsize?: "tiny" | "small" | "small-5" | "small-75" | "regular" | "regular-5" | "large" | "huge";
     /** With markicon, in a set side by side in one row: every symbol up to the chosen one is filled, as a star rating is, and under a mouse every symbol up to the one pointed at. Each is still one radio of the set, with its own words. */
     upto?: 'true' | 'false';
+    /** With upto, a press or Space on the chosen symbol lets it go, so a rating can go back to none. change then says an empty value. Left out, as in any set of radios, one that is chosen stays chosen until another is. */
+    clears?: 'true' | 'false';
+    /** The colour of the ring of a radio that is not chosen. */
+    emptytone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     /** With markicon, draws only that half of the symbol, so two radios side by side with no gap make one symbol with half steps. Each half is at least 24px wide. */
     markpart?: "first" | "second";
     wordstone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     chosentone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
+    /** With look chip and a chosentone, how a chosen chip is drawn: filled in the tone, the default, or outlined, its edge and words in the tone and no fill. */
+    chosenlook?: "fill" | "outline";
+    /** The fill it takes while chosen. */
+    chosenwash?: "muted" | "danger" | "clear" | "action" | "success" | "warning" | "scrim" | "solid" | "info" | "pale" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8" | "faint" | "success-solid" | "warning-solid" | "danger-solid" | "info-solid" | "secondary-solid";
     /** A fuller name a screen reader says in place of the words shown, such as "Read more about pricing" on a button that shows "Read more". It must hold those words, so a person who speaks to their computer can say what they see. */
     spokenlabel?: string;
     /** A second line under the words, such as what a plan holds. It is read after the name, as the control's description. */
@@ -1630,9 +1840,9 @@ interface BlockElements {
   "ir-ratio-box": BlockElement<{
     ratio?: "square" | "wide" | "classic" | "tall" | "portrait" | "logo";
     cap?: "none" | "screen";
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
   }>;
-  /** A named part of a page: header, navigation, main, side, footer, search, or a section of its own, such as a panel of filters. With look bar, its links are a header's, the current one with a line under it in the action colour. With look side, its links are rows of a side navigation, the current one with a fill, its words and a mark down its start side, each a brand setting (--nav-current-surface, -text, -mark; in a dark side bar --inverse-nav-current-surface and -mark). A link with no tone takes --side-link-text at rest, and --inverse-side-link-text in a dark side bar. The room inside a row is --side-item-room, and between its icon and words --side-item-gap. A side bar or a drawer of links uses it. paddingstart is room above what is inside and paddingend room below it; the sides are paddinginline. */
+  /** A named part of a page: header, navigation, main, side, footer, search, or a section of its own, such as a panel of filters. With look bar, its links are a header's, the current one with a line under it in the action colour. With look side, its links are rows of a side navigation, the current one with a fill, its words and a mark down its start side, each a brand setting (--nav-current-surface, -text, -mark; in a dark side bar --inverse-nav-current-surface and -mark). A link with no tone takes --side-link-text at rest, and --inverse-side-link-text in a dark side bar. The room inside a row is --side-item-room at its sides and --side-item-room-block above and below, and between its icon and words --side-item-gap. A side bar or a drawer of links uses it. paddingstart is room above what is inside and paddingend room below it; the sides are paddinginline. */
   "ir-region": BlockElement<{
     kind: "header" | "navigation" | "main" | "side" | "footer" | "search" | "section";
     /** A name a skip-link can jump to. */
@@ -1651,16 +1861,16 @@ interface BlockElements {
   }>;
   /** Paragraphs, headings, lists, quotations, code, rules, tables and pictures, with bold, emphasis, links, marks and line breaks, drawn from structured content, never from markup. It is also how a link sits among words, such as a line agreeing to terms: one paragraph whose parts carry the links, so each language puts them in its own order, and in a stack with align center it is centred. Its pictures may share one look: a backing, room round them, a corner and an edge. With tone every word takes one step of the brand's tones, such as muted for a note, and a link in it keeps its line, so it still reads as a link. */
   "ir-rich-text": BlockElement<{
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     tone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     leading?: "tight" | "snug" | "snug-plus" | "normal" | "normal-plus" | "loose" | `${string} ${string}`;
-    iconsize?: "tiny" | "small" | "regular" | "large" | "huge";
+    iconsize?: "tiny" | "small" | "small-5" | "small-75" | "regular" | "regular-5" | "large" | "huge";
     icontone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
-    /** The blocks. A block with only parts is a paragraph. `heading` (2 to 6) makes it a heading. `item` makes it an item of a bulleted or numbered list, and `depth` (1 to 3) puts it in a list inside the item before. A part with a `link` may take `opens`: `new` opens it in a new window, and needs the `newwindowlabel` words. `image` names a registered image. `leftOut` says, in plain words, what the source had that rich-text does not draw. A part may also be underline, strike (needs the strucklabel words), code, key or mark (with a wash step), and take a tone step. `quote` makes a paragraph of a quotation, `code` holds lines of code with their `language`, `rule` is a line, and `table` has a `caption`, a `head` and `rows` of cells, each a list of parts. */
+    /** The blocks. A block with only parts is a paragraph. `heading` (2 to 6) makes it a heading. `item` makes it an item of a bulleted or numbered list, and `depth` (1 to 3) puts it in a list inside the item before. A part with a `link` may take `opens`: `new` opens it in a new window, and needs the `newwindowlabel` words. `image` names a registered image. `leftOut` says, in plain words, what the source had that rich-text does not draw. A part may also be underline, strike (needs the strucklabel words), code, key, sub, sup or mark (with a wash step), and take a tone step. A block with `align` is set to `center`, `end` or `justify`. `quote` makes a paragraph of a quotation, `code` holds lines of code with their `language`, `rule` is a line, and `table` has a `caption`, a `head` and `rows` of cells, each a list of parts. */
     value: string;
     picturebacking?: "page" | "raised" | "overlay" | "inverse";
     picturepadding?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
-    pictureround?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    pictureround?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
     /** Draws the brand's thin rule round each picture, so a picture reads as a panel of its own. Off when left out. */
     pictureedge?: 'true' | 'false';
     /** Read out after a link that opens a new window. A link with opens set to new and no words opens here. */
@@ -1672,7 +1882,7 @@ interface BlockElements {
   "ir-rich-text-editor": BlockElement<{
     /** The document, in the shape rich-text takes. The page sets it from change. */
     value?: string;
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     /** The words are read and selected, not changed. */
     readonly?: 'true' | 'false';
     /** The box cannot be used. It stays in the Tab order and says why, in its reason. */
@@ -1690,7 +1900,7 @@ interface BlockElements {
     reason?: string;
     /** What is wrong. With words the box is drawn as wrong and they show under it; empty or left out, it is not. */
     invalid?: string;
-    onchange?: (event: CustomEvent<{ value: { parts?: { text?: string; bold?: boolean; emphasis?: boolean; underline?: boolean; strike?: boolean; code?: boolean; key?: boolean; mark?: boolean; wash?: string; tone?: string; link?: string; opens?: "here" | "new"; break?: boolean; leftOut?: string }[]; heading?: 2 | 3 | 4 | 5 | 6; item?: "bullets" | "numbered"; depth?: 1 | 2 | 3; image?: string; picture?: { src: string; alt: string; width?: number; height?: number }; quote?: boolean; code?: string; language?: "javascript" | "typescript" | "json" | "css" | "html" | "shell" | "python" | "sql"; rule?: boolean; table?: { caption?: string; head?: { text?: string; bold?: boolean; emphasis?: boolean; underline?: boolean; strike?: boolean; code?: boolean; key?: boolean; mark?: boolean; wash?: string; tone?: string; link?: string; opens?: "here" | "new"; break?: boolean; leftOut?: string }[][]; rows: { text?: string; bold?: boolean; emphasis?: boolean; underline?: boolean; strike?: boolean; code?: boolean; key?: boolean; mark?: boolean; wash?: string; tone?: string; link?: string; opens?: "here" | "new"; break?: boolean; leftOut?: string }[][][] }; leftOut?: string }[] }>) => void;
+    onchange?: (event: CustomEvent<{ value: { parts?: { text?: string; bold?: boolean; emphasis?: boolean; underline?: boolean; strike?: boolean; code?: boolean; key?: boolean; mark?: boolean; sub?: boolean; sup?: boolean; wash?: string; tone?: string; link?: string; opens?: "here" | "new"; break?: boolean; leftOut?: string }[]; heading?: 2 | 3 | 4 | 5 | 6; item?: "bullets" | "numbered"; depth?: 1 | 2 | 3; image?: string; picture?: { src: string; alt: string; width?: number; height?: number }; quote?: boolean; align?: "center" | "end" | "justify"; code?: string; language?: "javascript" | "typescript" | "json" | "css" | "html" | "shell" | "python" | "sql"; rule?: boolean; table?: { caption?: string; head?: { text?: string; bold?: boolean; emphasis?: boolean; underline?: boolean; strike?: boolean; code?: boolean; key?: boolean; mark?: boolean; sub?: boolean; sup?: boolean; wash?: string; tone?: string; link?: string; opens?: "here" | "new"; break?: boolean; leftOut?: string }[][]; rows: { text?: string; bold?: boolean; emphasis?: boolean; underline?: boolean; strike?: boolean; code?: boolean; key?: boolean; mark?: boolean; sub?: boolean; sup?: boolean; wash?: string; tone?: string; link?: string; opens?: "here" | "new"; break?: boolean; leftOut?: string }[][][] }; leftOut?: string }[] }>) => void;
   }>;
   /** Places blocks side by side when there is room, and stacks them when there is not. A row on a wide screen that is a stack on a phone is narrow stack: below 24rem of its own width each item takes a full line. With overlap small pictures sit partly over each other, such as the people on a task. paddingstart is room above what is inside and paddingend room below it; the sides are paddinginline. */
   "ir-row": BlockElement<{
@@ -1704,6 +1914,8 @@ interface BlockElements {
     equal?: 'true' | 'false';
     /** With look segments, the segments sit on a muted track and the chosen one is raised off it. */
     raised?: 'true' | 'false';
+    /** Which way the items run: along the line, or down it, one under another. It may change by screen size, such as "down md:along". The written order is kept, so it is read and tabbed through as it is seen. Left out, along. */
+    direction?: "along" | "down" | `${string} ${string}`;
     /** Where the items sit along the row and how the room left over is shared: at the start, in the centre or at the end, or spread apart (the first and last at the edges), around (equal room round each item) or evenly (equal room between each item and the edges). The default is start. It fights grow, because a growing item takes the room spread would share out. */
     spread?: "start" | "center" | "end" | "apart" | "around" | "evenly" | `${string} ${string}`;
     /** How the items line up across the row: by their tops, their middles, their bottoms, the first line of their words, or stretched to the tallest. Left out, a row with grow set to first lines up by the bottoms (a field beside its button) and any other row by the middles. */
@@ -1714,12 +1926,24 @@ interface BlockElements {
     narrow?: "stack" | "wrap" | "keep";
     /** With last-end the last item sits at the end of the line it is on, such as a close button after a few words. No empty block is needed to push it, so nothing takes a line of its own when the row wraps. The default is none. */
     push?: "none" | "last-end";
+    /** With hover it is unseen until a mouse is over what holds it, or focus is in it, such as the actions in the corner of a block of code. It is still read and still in the tab order, and where there is no pointer to hover with it is always seen. Left out, always. */
+    shown?: "always" | "hover";
     gap?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8" | `${string} ${string}`;
+    /** The room above and below each part, as a step of the space scale. */
+    itempadding?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
     overlap?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
     /** Makes the row as wide as what it holds, for a group inside another row, such as a bar's actions. It is then no size container, so nothing inside it measures it. Left out, the row takes the width its parent gives it and is a size container, except in a box as wide as what it holds, such as a card in a row or a bar, or a box in a centred stack, where it is not one, so its words are not squeezed. */
     fit?: 'true' | 'false';
-    /** A look for the blocks placed in it, from a closed list (0055). With brand it holds a site's name and mark: the words in the heading face, semibold, and a link in it not underlined. With segments it holds radios drawn as joined segments, one line as wide as what it holds, the picked one with a thick inside edge and heavier words so it does not rest on colour; a button placed in it is joined as a toggle button is, anything else is not shown, and the row's own layout settings do nothing. With tabs, pills, cards or outline it is the row of a set of tabs (with select-one): its buttons are quiet tabs, muted until hovered, and the chosen one is darker and semibold, so it never rests on colour; tabs sits them on a thin rule and marks the chosen one with a bar in the action colour, pills fills the chosen one with the highlight surface; track sits all the tabs in one muted rounded track and lifts the chosen one onto the surface; cards stands each tab as a card on a thin rule, the chosen one edged on three sides and open below; outline gives each tab an edge of its own, the chosen one thicker and in the action colour. With bar it is a bar of menus side by side, as an editor's File and Edit, held in one edge in the line colour, the button of each menu drawn at the bar's own height, room and corners. With a tabs look, overflow, numbers, tabpadding, numbergap and numbertone shape the row, and its other layout settings do nothing. With joined, what is in it is one line with no room between, the edges shared and the corners square where two meet, such as a field and its button, words before a field, or a group of buttons; the outer corners are each part's own. Every value is a brand setting. The default is none. */
-    look?: "none" | "brand" | "segments" | "tabs" | "pills" | "track" | "cards" | "outline" | "bar" | "joined";
+    /** A look for the blocks placed in it, from a closed list (0055). With brand it holds a site's name and mark: the words in the heading face, semibold, and a link in it not underlined. With segments it holds radios drawn as joined segments, one line as wide as what it holds, the picked one with a thick inside edge and heavier words so it does not rest on colour; a button placed in it is joined as a toggle button is, anything else is not shown, and the row's own layout settings do nothing. With tabs, pills, cards or outline it is the row of a set of tabs (with select-one): its buttons are quiet tabs, muted until hovered, and the chosen one is darker and semibold, so it never rests on colour; tabs sits them on a thin rule and marks the chosen one with a bar in the action colour, pills fills the chosen one with the highlight surface; track sits all the tabs in one muted rounded track and lifts the chosen one onto the surface; cards stands each tab as a card on a thin rule, the chosen one edged on three sides and open below; outline gives each tab an edge of its own, the chosen one thicker and in the action colour. With steps its buttons are drawn as the steps of a task, a number in a ring over each one's words and a line to the next, the chosen one's ring filled and a done one's a check, so tabs that may be switched off until reached keep that picture. With bar it is a bar of menus side by side, as an editor's File and Edit, held in one edge in the line colour, the button of each menu drawn at the bar's own height, room and corners. With a tabs look, overflow, numbers, tabpadding, numbergap and numbertone shape the row, and its other layout settings do nothing. With joined, what is in it is one line with no room between, the edges shared and the corners square where two meet, such as a field and its button, words before a field, or a group of buttons; the outer corners are each part's own. Every value is a brand setting. With field it is one field's box: a field's edge and surface round its parts, such as a button that opens a list beside a clear button and a busy mark. The first part takes the room, the buttons inside have no edge of their own, and the edge turns to the danger colour while a part inside is not valid. The default is none. */
+    look?: "none" | "brand" | "segments" | "tabs" | "pills" | "track" | "cards" | "outline" | "bar" | "joined" | "field" | "steps";
+    /** How heavy the words of a tab are. */
+    tabweight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
+    /** How heavy the words of the chosen tab are. */
+    chosenweight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
+    /** How thick the bar under the chosen tab is. */
+    barthickness?: "hairline" | "thin" | "regular" | "thick" | "heavy";
+    /** How thick the rule the tabs sit on is. None draws no rule. */
+    railthickness?: "none" | "hairline" | "thin" | "regular" | "thick" | "heavy";
     /** With a tabs look, what the row does when its tabs do not fit on one line, as on a phone. Wrap puts them on a second line. Scroll keeps them on one line that scrolls sideways, and select-one brings the chosen tab into view. The default is wrap. */
     overflow?: "wrap" | "scroll";
     /** With a tabs look, each tab shows its place, 01, 02, 03, before its words, in the muted colour or the numbertone step. The number is part of the tab's name, so a screen reader says what is shown. */
@@ -1749,7 +1973,7 @@ interface BlockElements {
     /** Why the controls in the row are disabled. Shown once and read out with each. */
     reason?: string;
   }>;
-  /** Events on a grid of time, by their start and end, over one to seven days or over several resources on one day, or with view as a timeline, a span of days or a month. Events that overlap stand side by side. The grid is one stop of the Tab key, the arrows go from event to event, and End goes to a free time. With edit, an event is moved and made longer or shorter by dragging, by Alt with the arrows or by the buttons in its slots, and empty time makes a new one. For one month of days to pick from, use the calendar recipe. view timeline puts a row for each resource, or each day, with the hours across; view days puts a row for each resource with the days across, span of them, and each event a bar as long as it runs; view month puts a week in each row. In those the arrows are turned: left and right go along time, up and down between rows. An event with allday stands in a row over the time grid, and end names its last day. An event that lists others in after has a line from each in a timeline or days view, and moves when they are moved. */
+  /** Events on a grid of time, by their start and end, over one to seven days or over several resources on one day, or with view as a timeline, a span of days or a month. Events that overlap stand side by side. The grid is one stop of the Tab key, the arrows go from event to event, and End goes to a free time. With edit, an event is moved and made longer or shorter by dragging, by Alt with the arrows or by the buttons in its slots, and empty time makes a new one. For one month of days to pick from, use the calendar recipe. view timeline puts a row for each resource, or each day, with the hours across; view days puts a row for each resource with the days across, span of them, and each event a bar as long as it runs; view month puts a week in each row. In those the arrows are turned: left and right go along time, up and down between rows. An event with allday stands in a row over the time grid, and end names its last day. An event that lists others in after has a line from each in a timeline or days view, and moves when they are moved. A resource may stand under another by parent, and in a timeline or days view the resources are then a tree that opens and closes. A timeline takes days with resources, each day with its hours. In a month, firstday starts the weeks and daypress makes each day's number a thing to press. weekends tints the days of the weekend. */
   "ir-schedule": BlockElement<{
     /** The events. Bind it to the page's content or an answer. */
     events: string;
@@ -1763,6 +1987,12 @@ interface BlockElements {
     from?: number | `${number}`;
     /** The hour the grid ends at, 1 to 24. 18, unless said. */
     to?: number | `${number}`;
+    /** The day the weeks of a month start on. Left out, the page's language and region decide. */
+    firstday?: "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday";
+    /** The days of the weekend, as the page's language and region have it, take the brand's --day-weekend-surface. */
+    weekends?: 'true' | 'false';
+    /** In a month, each day's number is a thing to press and an item of the grid, which raises day with its date, such as to show that day. */
+    daypress?: 'true' | 'false';
     /** The step a drag, a key or a button moves by. Half an hour, unless said. */
     step?: "quarter" | "half" | "hour";
     /** Events are drawn as a pale tint of their data colour, with its own words and an edge in that colour, in place of the full colour. */
@@ -1777,24 +2007,55 @@ interface BlockElements {
     now?: 'true' | 'false';
     /** A 12 hour clock with a part for before and after noon, or 24 hours. Left out, the page's region decides. */
     hourcycle?: "12" | "24";
-    /** How the column heads of the time view are drawn. Number sets the day's number large under its weekday, filled in a circle on today. */
-    headlook?: "plain" | "number";
+    /** How the column heads of the time view are drawn. Number sets the day's number large under its weekday, filled in a circle on today. Line sets the weekday and the number on one line, such as Mon 15. */
+    headlook?: "plain" | "number" | "line";
+    /** The number of the week, counted from Monday as ISO 8601 does, at the corner of the time view. */
+    weeknumbers?: 'true' | 'false';
     boxheight?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "full";
-    /** Each event's title and time are one line, cut where they do not fit. The whole of both is shown under the pointer and in focus, and a screen reader always has it. */
+    /** Each event's title and time are one line each, cut where they do not fit. The whole of both is shown under the pointer and in focus, and a screen reader always has it. */
     cut?: 'true' | 'false';
     /** How tall an hour is, and a row of a timeline. Large gives a one hour event room for its two lines. */
     hourheight?: "regular" | "large" | "xlarge";
+    /** The room between the columns of the time view. Step 0 joins them, with one line between two. */
+    columngap?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
+    /** The size of the words that head the columns of the time view and of a month. */
+    headsize?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    /** How heavy the words that head the columns of the time view and of a month are. */
+    headweight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
+    /** The size of the words of an event. */
+    eventsize?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    /** How heavy an event's title is. */
+    eventweight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
+    /** How round the corners of an event are. */
+    eventround?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    /** The room inside an event. */
+    eventpadding?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
+    /** Events show their title only. A screen reader still hears the time. */
+    notime?: 'true' | 'false';
+    /** The colour of the words that head the columns of the time view and of a month. */
+    headtone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
+    /** A line under the names of the days of a month. */
+    headrule?: 'true' | 'false';
+    /** How many weeks a month draws. Month, the default, draws the weeks that hold a day of the month. Six draws six, so what stands under it does not move as the month changes. */
+    weekrows?: "six" | "month";
+    /** Where a day's number stands in its cell of a month. Center, unless said. */
+    dayalign?: "start" | "center" | "end";
     /** What the schedule shows, such as "Room bookings". It names the grid. Required. */
     label: string;
     /** What a screen reader says after an event or a free time that can be changed, such as "Alt and arrows move it. Alt, Shift and up or down change its end. End goes to a free time." Needed with edit. */
     hint?: string;
+    /** What the row of whole days is called, such as "All day". It is drawn at the start of the row. */
+    allday?: string;
+    /** Heads the column of resource names in a timeline or days view, such as "Team". */
+    resourcehead?: string;
     /** What a screen reader says before the names of the events one follows, such as "Follows". Give it where events have after. */
     follows?: string;
     onmove?: (event: CustomEvent<{ id: string; start: string; end: string; resource: string }>) => void;
     onmake?: (event: CustomEvent<{ start: string; end: string; resource: string }>) => void;
     onopen?: (event: CustomEvent<{ id: string }>) => void;
+    onday?: (event: CustomEvent<{ date: string }>) => void;
   }>;
-  /** An area that scrolls inside itself. With follow it starts at its end and stays there as rows are added, unless the person has scrolled up, as a chat or a log does. It may fade its words out above its end, in the colour of the surface it sits on, until it is scrolled to the end. With look bare it has no frame and no padding. How tall it may grow is --scroll-max, set in brands/shared.css or in every brand; it may follow the height of the screen, such as min(60dvh, 32rem). A group of rows in a card that would squeeze on a phone goes in one with look bare, height all and a contentwidth: it scrolls sideways, by touch or with the arrow keys once it has focus, and the page does not. */
+  /** An area that scrolls inside itself. With follow it starts at its end and stays there as rows are added, unless the person has scrolled up, as a chat or a log does. It may fade its words out above its end, in the colour of the surface it sits on, until it is scrolled to the end. With fade, a box that scrolls sideways also fades at each side that has more, while it does not hold the focus. With look bare it has no frame and no padding. How tall it may grow is --scroll-max, set in brands/shared.css or in every brand; it may follow the height of the screen, such as min(60dvh, 32rem). A group of rows in a card that would squeeze on a phone goes in one with look bare, height all and a contentwidth: it scrolls sideways, by touch or with the arrow keys once it has focus, and the page does not. */
   "ir-scroll-box": BlockElement<{
     boxwidth?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "full";
     boxheight?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "full";
@@ -1808,6 +2069,8 @@ interface BlockElements {
     fadestart?: 'true' | 'false';
     /** The browser's own scroll bar. Thin, the default. Auto is the browser's usual width. Hover is thin and seen only under a pointer or with focus inside; the box still scrolls by keyboard and touch. */
     scrollbar?: "thin" | "auto" | "hover";
+    /** How long a scroll bar shown on hover stays after the pointer or focus has gone: the brand's --scrollbar-stay-short or --scrollbar-stay-long. Left out, it goes at once. */
+    scrollbarstays?: "short" | "long";
     /** Whether the box is a Tab stop. Always, the default. Needed: only while what it holds overflows it and nothing in it can be reached with the keyboard, such as a box of options or links. */
     tabstop?: "always" | "needed";
     /** Starts scrolled to its end and stays there as rows are added or words grow, unless the person has scrolled up; scrolling back to the end follows again. For a chat or a log. To have new rows read out too, add the live-region behaviour. */
@@ -1827,8 +2090,8 @@ interface BlockElements {
     holds?: "date" | "time" | "date-time";
     /** A start and an end in one edge. */
     range?: 'true' | 'false';
-    /** The end of a range, written as value is. */
-    end?: string;
+    /** The end of a range, written as value is. The slot "end" is the part after the box. */
+    endvalue?: string;
     /** The name the end of a range is sent under. */
     endname?: string;
     /** The order of a date's parts. Left out, as the page's language and region write it. */
@@ -1837,6 +2100,8 @@ interface BlockElements {
     separator?: "slash" | "dot" | "hyphen" | "space";
     /** A 12 hour clock with a part for before and after noon, or 24 hours. Left out, the page's region decides. */
     hourcycle?: "12" | "24";
+    /** Whether a month, a day or an hour under ten has a zero before it. Drop writes 6, not 06. Minutes and seconds always keep theirs, and the value that is sent does not change. Keep is the default. */
+    leadingzero?: "keep" | "drop";
     /** The time has a part for seconds. */
     seconds?: 'true' | 'false';
     /** How far Up and Down move the minutes. Any minute can still be typed. */
@@ -1852,14 +2117,18 @@ interface BlockElements {
     /** The value is shown and read, and cannot be changed. */
     readonly?: 'true' | 'false';
     tap?: "compact" | "roomy";
+    /** The room between the letters, as a step of the tracking scale. */
+    tracking?: "tight" | "normal" | "wide" | "wide-plus" | "wider";
+    /** The colour of the field's own label. */
+    labeltone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     maxwidth?: "tiny" | "short" | "narrow" | "regular" | "wide" | "full";
     /** The field takes its whole maxwidth step in a row too, such as a 250px filter beside a button. Without it a field in a row is only as wide as what it holds, and maxwidth is only the most it may be. It still gets narrower where the row does. */
     fullwidth?: 'true' | 'false';
     /** This field's own look, in place of the brand's. Outlined has a line all round, filled has the brand's --field-filled-surface and a line under it, underlined has only the line under it. */
     look?: "outlined" | "filled" | "underlined";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure" | `${string} ${string}`;
-    /** Where the field's own label sits. Above is the default. Inside rests it in the box while nothing is filled in, and lifts it onto the border with focus or a filled part. Raised keeps it on the border. Within lifts it inside the box, over the parts. It needs the label words. */
-    labelplace?: "above" | "inside" | "raised" | "within";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure" | `${string} ${string}`;
+    /** Where the field's own label sits. Above is the default. Beside puts it at the field's side, as wide as the brand's --field-label-width so the fields of a form line up, and above it by itself where there is no room for both. Inside rests it in the box while nothing is filled in, and lifts it onto the border with focus or a filled part. Raised keeps it on the border. Within lifts it inside the box, over the parts. It needs the label words. */
+    labelplace?: "above" | "beside" | "inside" | "raised" | "within";
     /** What stands at the ends of the box is parted from what is typed by a line, as words joined before a field are. Column also stacks what is at the end with lines between, such as two step buttons. */
     endlook?: "ruled" | "column";
     /** Each end of a range shows its startlabel or endlabel before its parts. */
@@ -1878,6 +2147,8 @@ interface BlockElements {
     minuteplaceholder?: string;
     /** Shown in an empty second part, such as "ss". Left out, dashes. */
     secondplaceholder?: string;
+    /** Shown in an empty part for before or after noon, such as "am". Left out, dashes. */
+    periodplaceholder?: string;
     /** What a screen reader says for a part with nothing in it, such as "Empty". */
     emptylabel: string;
     /** The name of the first end of a range, such as "Start". Needed with range. */
@@ -1892,6 +2163,8 @@ interface BlockElements {
   }>;
   /** Pick one from a list. To start with nothing chosen and no words, give value "" and no placeholder. An iPhone zooms the page in when a person enters a field whose words are under 16px, so where size is smaller on a wide screen keep 16px on a phone, such as "lede md:small"; the check warns (IR535). */
   "ir-select": BlockElement<{
+    /** The colour of the field's own label. */
+    labeltone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     /** The name of the field on the page. A field-label, field-hint or field-error with the same "for" is tied to it. */
     field: string;
     /** The name the value is sent under. */
@@ -1907,21 +2180,27 @@ interface BlockElements {
     /** The field must be filled in before the form is sent. */
     required?: 'true' | 'false';
     density?: "compact" | "regular" | "roomy";
+    /** The room above and below inside it, as a step of the space scale. */
+    paddingblock?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
     /** The control cannot be used. It stays in the Tab order and says why, in its reason. */
     disabled?: 'true' | 'false';
     tap?: "compact" | "roomy";
+    /** The room at the two sides inside the field, as a step of the space scale. */
+    fieldpadding?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
     maxwidth?: "tiny" | "short" | "narrow" | "regular" | "wide" | "full";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure" | `${string} ${string}`;
+    /** How wide it is, as a step of the extent scale. */
+    boxwidth?: "xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl" | "full";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure" | `${string} ${string}`;
     /** The field takes its whole maxwidth step in a row too, such as a 250px filter beside a button. Without it a field in a row is only as wide as what it holds, and maxwidth is only the most it may be. It still gets narrower where the row does. */
     fullwidth?: 'true' | 'false';
     /** This field's own look, in place of the brand's. Outlined has a line all round, filled has the brand's --field-filled-surface and a line under it, underlined has only the line under it. Bare has no edge and no fill at rest, for a composer inside a panel or a small list of choices in a line of words. The edge comes back under a pointer, in use and for an error. */
     look?: "outlined" | "filled" | "underlined" | "bare";
     /** The icon drawn as the arrow at the end, by name from the brand's icon set, such as a filled triangle, in place of the brand's down symbol. */
     arrowicon?: string;
-    iconsize?: "tiny" | "small" | "regular" | "large" | "huge";
+    iconsize?: "tiny" | "small" | "small-5" | "small-75" | "regular" | "regular-5" | "large" | "huge";
     icontone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
-    /** Where the select's own label sits. Above is the default. Inside draws it in the select's box, resting while the placeholder is picked and lifting onto the border once there is a choice. Raised keeps it on the border. It is then the select's name, so use no field-label for it. Within is inside with the label lifted over the typed words, in the box and not on its border, as a filled or underlined field wants it. */
-    labelplace?: "above" | "inside" | "raised" | "within";
+    /** Where the select's own label sits. Above is the default. Beside puts it at the field's side, as wide as the brand's --field-label-width so the fields of a form line up, and above it by itself where there is no room for both. Inside draws it in the select's box, resting while the placeholder is picked and lifting onto the border once there is a choice. Raised keeps it on the border. It is then the select's name, so use no field-label for it. Within is inside with the label lifted over the typed words, in the box and not on its border, as a filled or underlined field wants it. */
+    labelplace?: "above" | "beside" | "inside" | "raised" | "within";
     controlsize?: "small" | "large";
     /** What stands at the ends of the box is parted from what is typed by a line, as words joined before a field are. Column also stacks what is at the end with lines between, such as two step buttons. */
     endlook?: "ruled" | "column";
@@ -1947,7 +2226,7 @@ interface BlockElements {
   "ir-slider": BlockElement<{
     tone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     controlsize?: "small" | "large";
-    /** How far Page Up, Page Down and an arrow with Shift move. Left out, the browser moves a tenth of the line for the page keys. */
+    /** How far Page Up, Page Down and an arrow with Shift move. Left out, the browser moves a tenth of the line for the page keys, and an arrow with Shift moves ten steps. */
     bigstep?: number | `${number}`;
     /** The line stands upright, with more upwards, at the brand's --slider-length. */
     upright?: 'true' | 'false';
@@ -1999,7 +2278,11 @@ interface BlockElements {
     offset?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
     /** With wash, draws a thin edge in the colour that matches it (--wash-<step>-edge), or in the line colour for a wash with none. */
     washedge?: 'true' | 'false';
+    /** With hover it is unseen until a mouse is over what holds it, or focus is in it, such as the actions in the corner of a block of code. It is still read and still in the tab order, and where there is no pointer to hover with it is always seen. Left out, always. */
+    shown?: "always" | "hover";
     gap?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8" | `${string} ${string}`;
+    /** The room above and below each part, as a step of the space scale. */
+    itempadding?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
     push?: "none" | "last-down";
     /** Where each block sits across the stack. Start, the default, gives each block the whole width. Center and end draw each at its own width there, its words with it. Fit draws each at its own width at the start. */
     align?: "start" | "center" | "end" | "fit" | `${string} ${string}`;
@@ -2012,6 +2295,10 @@ interface BlockElements {
     padding?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8" | `${string} ${string}`;
     paddinginline?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8" | `${string} ${string}`;
     paddingblock?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8" | `${string} ${string}`;
+    /** The room at the start of the lines only, as a step of the space scale. */
+    paddinginlinestart?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
+    /** The room at the end of the lines only, as a step of the space scale. */
+    paddinginlineend?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
     paddingstart?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8" | `${string} ${string}`;
     paddingend?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8" | `${string} ${string}`;
     wash?: "muted" | "danger" | "clear" | "action" | "success" | "warning" | "scrim" | "solid" | "info" | "pale" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8" | "faint" | "success-solid" | "warning-solid" | "danger-solid" | "info-solid" | "secondary-solid";
@@ -2020,11 +2307,15 @@ interface BlockElements {
     washwords?: 'true' | 'false';
     /** With wash scrim, the light scrim in place of the dark one, by the brand's --wash-scrim-light settings. Its words are dark. */
     scrim?: "light";
+    /** With wash scrim, how much this one scrim lays over its picture: soft is the brand's --wash-scrim-soft-strength and strong its --wash-scrim-strong-strength. Left out, --wash-scrim-strength. The words keep their contrast over any picture at every step. */
+    scrimstrength?: "soft" | "strong";
+    /** With washedge, leaves out the top edge and squares the top corners, because what is above draws that line, such as a panel under a row of tabs that has its own rule. */
+    joinedabove?: 'true' | 'false';
     /** With wash scrim, the scrim runs to its solid colour toward the top or the bottom. */
     scrimfade?: "up" | "down";
     backdropblur?: "none" | "soft" | "strong";
     surface?: "page" | "raised" | "overlay" | "inverse";
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5" | `${string} ${string}`;
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5" | `${string} ${string}`;
     shadow?: "none" | "low" | "raised" | "floating" | "top" | `${string} ${string}`;
     /** Where the blocks sit down the stack and how the room left over is shared, when the stack is taller than what it holds, such as with boxheight or height screen. */
     spread?: "start" | "center" | "end" | "apart" | "around" | "evenly" | `${string} ${string}`;
@@ -2042,14 +2333,16 @@ interface BlockElements {
   }>;
   /** A small mark for online, away or offline. The marks differ in shape, never in colour alone. */
   "ir-status-dot": BlockElement<{
+    /** The words beside the mark already say what it means, so a screen reader passes over it. The label still says what it stands for. */
+    decorative?: 'true' | 'false';
     state: "online" | "away" | "offline";
     fill?: "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     tone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
-    iconsize?: "tiny" | "small" | "regular" | "large" | "huge";
+    iconsize?: "tiny" | "small" | "small-5" | "small-75" | "regular" | "regular-5" | "large" | "huge";
     ring?: "none" | "thin" | "thick";
     /** With pulse, a ring spreads from the mark while something is going on. Still for a person who asked for less motion. */
     motion?: "none" | "pulse";
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
     width?: "icon" | "avatar" | "thumb" | "card" | "full" | "logo" | "headshot";
     /** What a screen reader says. Required, because nothing else names it. */
     label: string;
@@ -2075,7 +2368,7 @@ interface BlockElements {
     field?: string;
     /** The control cannot be used. It stays in the Tab order and says why, in its reason. */
     disabled?: 'true' | 'false';
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
     leading?: "tight" | "snug" | "snug-plus" | "normal" | "normal-plus" | "loose";
     tracking?: "tight" | "normal" | "wide" | "wide-plus" | "wider";
@@ -2163,6 +2456,10 @@ interface BlockElements {
     headlook?: "plain" | "muted";
     /** A checkbox with labelunseen in a column head, such as the box that picks every row, takes no more height than a line of words, so the head is as tall as one of words. The box keeps its tap size, which reaches into the room above and below. */
     headfit?: 'true' | 'false';
+    /** The columns whose cells are each row's headers, counted from 1 and written with spaces, such as "1 3", for a bordered list of names and values with two names in a row. Give it in place of rowheader and rowheadercolumn. */
+    rowheadercolumns?: string;
+    /** The number of columns of a table with no column heads at all, such as a list of names and values whose names are its row headers. No head is drawn or read. Give no headers, and say which columns head the rows with rowheadercolumns. With headers given, this says nothing. */
+    columncount?: number | `${number}`;
     /** Makes the first cell of every row its header, so a screen reader names the row. For a column other than the first, give rowheadercolumn, the column's number, in its place; the check refuses both. */
     rowheader?: 'true' | 'false';
     /** How the table is drawn. Plain is the default. Grid draws a data grid: a frame with the corners of a control, a header and rows of the brand's grid heights, the room at the sides of a cell the brand's grid room, a thin mark at the end of each header cell, and a rule under every row. */
@@ -2196,10 +2493,10 @@ interface BlockElements {
     washedge?: 'true' | 'false';
     fill?: "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     tone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     face?: "body" | "heading" | "code" | "display";
     weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
     /** Whether a filled tag has an edge. None takes it off, and is allowed only with a fill: a data fill is held at 3:1 against the page, so the fill still marks the tag. Line is the default. */
     edge?: "line" | "none";
     paddinginline?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
@@ -2220,8 +2517,8 @@ interface BlockElements {
   }>;
   /** Pairs of a name and its value. */
   "ir-term-list": BlockElement<{
-    /** Where each name sits. Beside is the default: a column of names on a wide block, and the value under its name on a narrow one. Above puts each name over its value at every width, as for a card on a narrow screen. It is still a list of names and values to a screen reader. Inline keeps each name beside its value however narrow the block is. */
-    nameplace?: "beside" | "above" | "inline";
+    /** Where each name sits. Beside is the default: a column of names on a wide block, and the value under its name on a narrow one. Above puts each name over its value at every width, as for a card on a narrow screen. It is still a list of names and values to a screen reader. Inline keeps each name beside its value however narrow the block is, in a column of names. Fit puts each value straight after its name, each name only as wide as its own words, at every width. */
+    nameplace?: "beside" | "above" | "inline" | "fit";
     /** Which leads. Names, the default, are heavier and in the ink colour. With values the names are muted and regular and the values are in the ink colour. */
     emphasis?: "names" | "values";
     gap?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
@@ -2230,7 +2527,7 @@ interface BlockElements {
   "ir-text": BlockElement<{
     /** With shimmer, a brighter band crosses the words while something runs, both shades readable. Still for a person who asked for less motion. The default is none. */
     motion?: "none" | "shimmer";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure" | `${string} ${string}`;
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure" | `${string} ${string}`;
     weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
     face?: "body" | "heading" | "code" | "display";
     tone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
@@ -2246,7 +2543,7 @@ interface BlockElements {
     /** Draws the words struck through, for words that no longer hold, such as an old price. Give strucklabel with it: a screen reader hears those words first. */
     struck?: 'true' | 'false';
     measure?: "narrow" | "regular" | "wide" | "none";
-    /** The words are read aloud by a screen reader and not drawn, for a control that a person knows by its look, such as an icon or a slider with nothing beside it. The words are still required. */
+    /** The words are read aloud by a screen reader and not drawn, and are no paragraph, for a control that a person knows by its look, such as an icon or a slider with nothing beside it. The words are still required. */
     unseen?: 'true' | 'false';
     /** With clamp, keeps room for that many lines when the words fill fewer, so titles or summaries in a row of cards line up. */
     keeplines?: 'true' | 'false';
@@ -2265,9 +2562,11 @@ interface BlockElements {
   }>;
   /** Several lines of typed input. It grows with what is typed. An iPhone zooms the page in when a person enters a field whose words are under 16px, so where size is smaller on a wide screen keep 16px on a phone, such as "lede md:small"; the check warns (IR535). */
   "ir-text-area": BlockElement<{
+    /** The colour of the field's own label. */
+    labeltone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     face?: "body" | "heading" | "code" | "display";
-    /** Where the field's own label sits. Above is the default. Inside draws it as a floating label in the field's box, which lifts onto the border while the field has focus or something in it. Raised keeps it on the border. It needs the label words. Within is inside with the label lifted over the typed words, in the box and not on its border, as a filled or underlined field wants it. */
-    labelplace?: "above" | "inside" | "raised" | "within";
+    /** Where the field's own label sits. Above is the default. Beside puts it at the field's side, as wide as the brand's --field-label-width so the fields of a form line up, and above it by itself where there is no room for both. Inside draws it as a floating label in the field's box, which lifts onto the border while the field has focus or something in it. Raised keeps it on the border. It needs the label words. Within is inside with the label lifted over the typed words, in the box and not on its border, as a filled or underlined field wants it. */
+    labelplace?: "above" | "beside" | "inside" | "raised" | "within";
     /** The name of the field on the page. A field-label, field-hint or field-error with the same "for" is tied to it. */
     field: string;
     /** The name the value is sent under. */
@@ -2293,14 +2592,18 @@ interface BlockElements {
     /** The control cannot be used. It stays in the Tab order and says why, in its reason. */
     disabled?: 'true' | 'false';
     tap?: "compact" | "roomy";
+    /** The room at the two sides inside the field, as a step of the space scale. */
+    fieldpadding?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
     maxwidth?: "tiny" | "short" | "narrow" | "regular" | "wide" | "full";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure" | `${string} ${string}`;
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure" | `${string} ${string}`;
     /** The field takes its whole maxwidth step in a row too, such as a 250px filter beside a button. Without it a field in a row is only as wide as what it holds, and maxwidth is only the most it may be. It still gets narrower where the row does. */
     fullwidth?: 'true' | 'false';
     /** This field's own look, in place of the brand's. Outlined has a line all round, filled has the brand's --field-filled-surface and a line under it, underlined has only the line under it. Bare has no edge and no fill while it is empty, and a line under it once it has words, for a composer inside a panel or a small list of choices in a line of words. The edge comes back under a pointer, in use and for an error. It needs a placeholder, so an empty field can still be seen. */
     look?: "outlined" | "filled" | "underlined" | "bare";
     /** Words that start with one of these characters are underlined as they are typed, such as "@#" for names and tags. The field stays plain text. Pair it with the mentions behaviour. */
     signs?: string;
+    /** With tokens, each word that starts with one of the signs is filled and is one piece: once it has been left, Backspace and Delete take all of it, the arrows pass over it whole, and a press on it selects it. The word being typed is still deleted a letter at a time. */
+    signlook?: "tokens";
     /** Where start and end stand in the frame. Beside, the default, is at the two sides of what is typed. Around puts start over it and end under it, such as a count of characters or a row of buttons. */
     slotplace?: "beside" | "around";
     /** Names the field, drawn by the field itself, where labelplace says. Left out, name it with a field-label. */
@@ -2317,8 +2620,10 @@ interface BlockElements {
   }>;
   /** One line of typed input, such as a name or a search box. It is drawn filled, or with only a line under it, by brand settings: --field-surface is its fill, --field-border-width "0 0 1px 0" leaves only the line below, and --field-line is that line, which the check holds at 3 to 1. Its label is read aloud by screen readers. It validates what is typed with no code: required, an email or web address by its kind, at least or at most so many characters (minlength, maxlength) and digits only, and it says the invalid words. A rule the field cannot say itself, such as a second password that must match the first, is a constraint: the action names it in "must" (find "validate a field"). It raises change only when a person leaves the field or presses Enter. To filter or search as a person types, add the live-value behaviour and answer its value event. What goes in start and end stands inside the field's box: an icon, a unit such as a currency symbol as a text, or a button. For a password a person can show, keep the choice in local state, set kind with the match helper, and put a button in end that changes it. An iPhone zooms the page in when a person enters a field whose words are under 16px, so where size is smaller on a wide screen keep 16px on a phone, such as "lede md:small"; the check warns (IR535). */
   "ir-text-field": BlockElement<{
+    /** The colour of the field's own label. */
+    labeltone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     controlsize?: "small" | "large";
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
     name: string;
     /** What the field holds to start with. What a person types is kept until the page gives a new value. */
     value?: string;
@@ -2351,18 +2656,20 @@ interface BlockElements {
     wraps?: 'true' | 'false';
     /** An unfinished masked value goes back to the last finished one as the person leaves, and the invalid words are read out. */
     restore?: 'true' | 'false';
-    /** With format thousands, how many decimals a number has. No more are typed, and they are filled in as the person leaves. */
+    /** With a number format, how many decimals a number has. No more are typed, and they are filled in as the person leaves. */
     decimals?: number | `${number}`;
-    /** With format thousands, the Up and Down keys move the number by this much, and it says it is a spin button. */
+    /** With a number format, the Up and Down keys move the number by this much, and it says it is a spin button. */
     step?: number | `${number}`;
     /** The least the keys step to. */
     min?: number | `${number}`;
     /** The most the keys step to. */
     max?: number | `${number}`;
-    /** The shape of what is typed, such as "(###) ###-####" or "AA ## ##": # is a digit, A a letter, * either, and anything else is a mark the field puts in as a person types. What does not fit is left out, a paste lands in place, and the value sent is what was typed, with no marks. An unfinished one is refused with the invalid words. Say the shape in a field-hint or a placeholder. */
+    /** The shape of what is typed, such as "(###) ###-####" or "AA ## ##": # is a digit, A a letter, * either, and anything else is a mark the field puts in as a person types, as is #, A or * between apostrophes, so "'#'******" with maskletters abcdef is a hex colour. What does not fit is left out, a paste lands in place, and the value sent is what was typed, with no marks. An unfinished one is refused with the invalid words. Say the shape in a field-hint or a placeholder. */
     mask?: string;
-    /** A named way of writing what is typed. Thousands groups a number as the page's language does, such as 1,234,567.5, and sends it plain, as 1234567.5. For money, put the currency symbol as a text in start. Date reads a day typed as words, in the order or the month names of the page's language with a four digit year, writes it as that language's medium date on leaving, or as dateshows says, and sends it as 2027-01-31. It needs the invalid words. */
-    format?: "thousands" | "date";
+    /** A named way of writing what is typed. Thousands groups a number as the page's language does, such as 1,234,567.5, and sends it plain, as 1234567.5. Money writes it in the currency, with the sign where the language puts it and the currency's decimals, and percent writes the percent sign the same way; both send the number alone, so 45 percent is sent as 45. Date reads a day typed as words, in the order or the month names of the page's language with a four digit year, writes it as that language's medium date on leaving, or as dateshows says, and sends it as 2027-01-31. It needs the invalid words. */
+    format?: "thousands" | "money" | "percent" | "date";
+    /** With format money, the three letter code of the currency, such as NZD or EUR. */
+    currency?: string;
     /** How a day is written once the field is left, as the date formatter names it: date with the month in letters, or numeric, such as 31/01/2027. Left out, the language's medium date. The value sent stays 2027-01-31. */
     dateshows?: "date" | "numeric";
     /** The month's name with dateshows date: short, the default, or long. */
@@ -2380,6 +2687,8 @@ interface BlockElements {
     readonly?: 'true' | 'false';
     tap?: "compact" | "roomy";
     face?: "body" | "heading" | "code" | "display";
+    /** The room at the two sides inside the field, as a step of the space scale. */
+    fieldpadding?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
     maxwidth?: "tiny" | "short" | "narrow" | "regular" | "wide" | "full";
     /** The field takes its whole maxwidth step in a row too, such as a 250px filter beside a button. Without it a field in a row is only as wide as what it holds, and maxwidth is only the most it may be. It still gets narrower where the row does. */
     fullwidth?: 'true' | 'false';
@@ -2388,19 +2697,19 @@ interface BlockElements {
     /** The label is read aloud and not drawn, so only the field shows, such as the two ends of a range under one title. The label is still required, and still names the field. A placeholder shows what goes in it. Where a field-label for its field stands on the page, that names it and this label stands down, so the name is said once. Use that for a label beside the field, in a tone, or above a line of help. */
     labelunseen?: 'true' | 'false';
     paddingblock?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
-    labelsize?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    labelsize?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
     labelweight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
     labelleading?: "tight" | "snug" | "snug-plus" | "normal" | "normal-plus" | "loose";
     gap?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure" | `${string} ${string}`;
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure" | `${string} ${string}`;
     tracking?: "tight" | "normal" | "wide" | "wide-plus" | "wider";
-    /** Where the label sits. Above is the default. Inside draws it as a floating label in the field's own box, which lifts onto the border while the field has focus or words, so the field is as tall as the brand draws it and the label is still a real label tied to it. Raised is inside with the label kept on the border, over an empty field too, so its placeholder shows. Within is inside with the label lifted over the typed words, in the box and not on its border, as a filled or underlined field wants it. */
-    labelplace?: "above" | "inside" | "raised" | "within";
+    /** Where the label sits. Above is the default. Beside puts it at the field's side, as wide as the brand's --field-label-width so the fields of a form line up, and above it by itself where there is no room for both. Inside draws it as a floating label in the field's own box, which lifts onto the border while the field has focus or words, so the field is as tall as the brand draws it and the label is still a real label tied to it. Raised is inside with the label kept on the border, over an empty field too, so its placeholder shows. Within is inside with the label lifted over the typed words, in the box and not on its border, as a filled or underlined field wants it. */
+    labelplace?: "above" | "beside" | "inside" | "raised" | "within";
     /** What stands at the ends of the box is parted from what is typed by a line, as words joined before a field are. Column also stacks what is at the end with lines between, such as two step buttons. */
     endlook?: "ruled" | "column";
     /** The field is as wide as this many characters, for a value of a known length such as a year or one part of a code. */
     characters?: "2" | "3" | "4" | "5" | "6" | "8" | "10" | "12" | "16" | "20";
-    iconsize?: "tiny" | "small" | "regular" | "large" | "huge";
+    iconsize?: "tiny" | "small" | "small-5" | "small-75" | "regular" | "regular-5" | "large" | "huge";
     icontone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     /** Names the field. Required, so a field can never be unlabelled. */
     label: string;
@@ -2416,8 +2725,8 @@ interface BlockElements {
   }>;
   /** A field for a time. It uses the browser's own time control. An iPhone zooms the page in when a person enters a field whose words are under 16px, so where size is smaller on a wide screen keep 16px on a phone, such as "lede md:small"; the check warns (IR535). */
   "ir-time-field": BlockElement<{
-    /** Where the field's own label sits. Above is the default. Inside draws it as a floating label in the field's box, which lifts onto the border while the field has focus or something in it. Raised keeps it on the border. It needs the label words. Within is inside with the label lifted over the typed words, in the box and not on its border, as a filled or underlined field wants it. */
-    labelplace?: "above" | "inside" | "raised" | "within";
+    /** Where the field's own label sits. Above is the default. Beside puts it at the field's side, as wide as the brand's --field-label-width so the fields of a form line up, and above it by itself where there is no room for both. Inside draws it as a floating label in the field's box, which lifts onto the border while the field has focus or something in it. Raised keeps it on the border. It needs the label words. Within is inside with the label lifted over the typed words, in the box and not on its border, as a filled or underlined field wants it. */
+    labelplace?: "above" | "beside" | "inside" | "raised" | "within";
     /** The name of the field on the page. A field-label, field-hint or field-error with the same "for" is tied to it. */
     field: string;
     /** The name the value is sent under. */
@@ -2431,13 +2740,15 @@ interface BlockElements {
     /** The control cannot be used. It stays in the Tab order and says why, in its reason. */
     disabled?: 'true' | 'false';
     tap?: "compact" | "roomy";
+    /** The room at the two sides inside the field, as a step of the space scale. */
+    fieldpadding?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
     maxwidth?: "tiny" | "short" | "narrow" | "regular" | "wide" | "full";
     /** The field takes its whole maxwidth step in a row too, such as a 250px filter beside a button. Without it a field in a row is only as wide as what it holds, and maxwidth is only the most it may be. It still gets narrower where the row does. */
     fullwidth?: 'true' | 'false';
     /** This field's own look, in place of the brand's. Outlined has a line all round, filled has the brand's --field-filled-surface and a line under it, underlined has only the line under it. */
     look?: "outlined" | "filled" | "underlined";
     paddingblock?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
-    size?: "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure" | `${string} ${string}`;
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure" | `${string} ${string}`;
     /** What stands at the ends of the box is parted from what is typed by a line, as words joined before a field are. Column also stacks what is at the end with lines between, such as two step buttons. */
     endlook?: "ruled" | "column";
     /** Names the field, drawn by the field itself, where labelplace says. Left out, name it with a field-label. */
@@ -2456,10 +2767,12 @@ interface BlockElements {
     mark?: "tick" | "none" | "filled";
     /** A symbol drawn before the label, by name from the brand's icon set. It is hidden from a screen reader, which reads the label. */
     icon?: string;
-    iconsize?: "tiny" | "small" | "regular" | "large" | "huge";
+    iconsize?: "tiny" | "small" | "small-5" | "small-75" | "regular" | "regular-5" | "large" | "huge";
     icontone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     pressedtone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     pressedwash?: "muted" | "danger" | "clear" | "action" | "success" | "warning" | "scrim" | "solid" | "info" | "pale" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8" | "faint" | "success-solid" | "warning-solid" | "danger-solid" | "info-solid" | "secondary-solid";
+    /** The colour it is filled with while pressed. */
+    chosentone?: "text" | "muted" | "secondary" | "action" | "accent" | "danger" | "success" | "warning" | "disabled" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8";
     density?: "compact" | "regular" | "roomy";
     /** The control cannot be used. It stays in the Tab order and says why, in its reason: beside it, or with iconalone in a box shown on focus, under a pointer or on a touch press. Not for a save under way: while the action a press runs is running, the button waits by itself. */
     disabled?: 'true' | 'false';
@@ -2470,8 +2783,10 @@ interface BlockElements {
     outline?: "none" | "faint" | "strong" | "tone";
     /** With true and an icon, given by name or placed in it, only the icon shows. The label stays as the name a screen reader says, so it is still required. At the compact density, or with a tap step, the button is then a square of that height with no room round the icon, for a mark in a long list: never under 24px in any brand. */
     iconalone?: 'true' | 'false';
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
     paddinginline?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
+    /** The room above and below inside it, as a step of the space scale. */
+    paddingblock?: "0" | "1" | "1-5" | "2" | "2-5" | "3" | "3-5" | "4" | "4-5" | "5" | "6" | "7" | "panel" | "8";
     /** Goes back to how it started when the form round it is sent or reset, and says it changed, so a shown password hides again. */
     withform?: 'true' | 'false';
     restwash?: "muted" | "danger" | "clear" | "action" | "success" | "warning" | "scrim" | "solid" | "info" | "pale" | "data-1" | "data-2" | "data-3" | "data-4" | "data-5" | "data-6" | "data-7" | "data-8" | "faint" | "success-solid" | "warning-solid" | "danger-solid" | "info-solid" | "secondary-solid";
@@ -2497,7 +2812,7 @@ interface BlockElements {
     cap?: "none" | "screen";
     fit?: "cover" | "contain";
     ratio?: "square" | "wide" | "classic" | "tall" | "portrait" | "logo";
-    round?: "none" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
+    round?: "none" | "small" | "medium" | "control" | "card" | "round" | "none-2" | "none-4" | "none-5";
     /** What a screen reader says. Required, because nothing else names it. */
     label: string;
     /** The name of the captions in the player. */
@@ -2505,6 +2820,20 @@ interface BlockElements {
   }>;
   /** Words tilted and repeated over all the room it is given, behind what they mark. It is decoration that a screen reader passes over, so say what it means in text too. */
   "ir-watermark": BlockElement<{
+    /** How the mark leans. Rising, the default, is a gentle slope up. */
+    angle?: "rising" | "steep" | "level" | "falling";
+    /** How much room is left round each mark. */
+    spacing?: "close" | "normal" | "wide";
+    /** The size of the words of the mark. */
+    size?: "tiny" | "small" | "small-plus" | "body" | "lede" | "lede-plus" | "title" | "title-plus" | "heading" | "display" | "figure";
+    /** How heavy the words of the mark are. */
+    weight?: "regular" | "medium" | "semibold" | "bold" | "heavy";
+    /** The typeface of the words of the mark. */
+    face?: "body" | "heading" | "code" | "display";
+    /** A registered picture drawn above the words in each mark, faint, such as a logo. */
+    picture?: string;
+    /** A second line under the words, such as a name or a date. */
+    more?: string;
     /** The mark, such as "Draft". Keep it short. */
     words: string;
   }>;
